@@ -1,0 +1,5 @@
+﻿account,invoice,line,row,source_parcel,source_track,parcel,track,fee,amount,amount_cents,currency,bill_date,method,proof,revision,allocations,rate
+AC1,INV11,NOV-01,2,P01,T01,P01,T01,BASE,6.00,600,USD,2026-11-25,PARCEL,,1,"[[""H1001"", ""L01"", 2]]",V1
+AC1,INV11,NOV-02,3,P02,T02,P02,T02,BASE,6.00,600,USD,2026-11-25,PARCEL,,1,"[[""H1001"", ""L01"", 1]]",V1
+AC1,INV11,NOV-03,4,P02,T02,P02,T02,REMOTE,2.00,200,USD,2026-11-25,PARCEL,,1,"[[""H1001"", ""L01"", 1]]",V1
+AC1,INV11,NOV-04,5,P02,T02,P02,T02,BASE,6.00,600,USD,2026-11-25,PARCEL,,1,"[[""H1001"", ""L01"", 1]]",V1

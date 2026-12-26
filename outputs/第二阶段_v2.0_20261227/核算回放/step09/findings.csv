@@ -1,0 +1,4 @@
+﻿parcel,fee,ship_day,actual_cents,due_cents,delta_cents,code,rate,clause,zone_proof,lines,source_rows
+P01,BASE,2026-11-18,600,,,RATE_MISSING,,,Z01,"[""NOV-01""]",2
+P02,BASE,2026-11-18,1200,,,RATE_MISSING,,,Z02,"[""NOV-02"", ""NOV-04""]","3,5"
+P02,REMOTE,2026-11-18,200,,,RATE_MISSING,,,Z02,"[""NOV-03""]",4

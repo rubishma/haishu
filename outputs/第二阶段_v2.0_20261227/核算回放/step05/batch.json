@@ -1,0 +1,100 @@
+{
+  "actual_rows": 4,
+  "as_of": "2026-12-07",
+  "baseline": "run-20261226T234439546803Z-bac36b8e",
+  "charge_action": "REPLAY",
+  "control_passed": true,
+  "controls": [
+    {
+      "_row": 2,
+      "account": "AC1",
+      "coverage": "COMPLETE",
+      "currency": "USD",
+      "invoice": "INV11",
+      "issued": "2026-11-25",
+      "rows": "4",
+      "sum": "20.00"
+    }
+  ],
+  "currency": "USD",
+  "historical": false,
+  "inputs": {
+    "controls": {
+      "bytes": 97,
+      "name": "controls.csv",
+      "rows": 1,
+      "sha256": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4"
+    },
+    "credits": {
+      "bytes": 217,
+      "name": "credits.csv",
+      "rows": 2,
+      "sha256": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea"
+    },
+    "invoice": {
+      "bytes": 274,
+      "name": "invoice.csv",
+      "rows": 4,
+      "sha256": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"
+    },
+    "items": {
+      "bytes": 107,
+      "name": "items.csv",
+      "rows": 2,
+      "sha256": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c"
+    },
+    "orders": {
+      "bytes": 96,
+      "name": "orders.csv",
+      "rows": 1,
+      "sha256": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0"
+    },
+    "parcels": {
+      "bytes": 169,
+      "name": "parcels.csv",
+      "rows": 2,
+      "sha256": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a"
+    },
+    "rates": {
+      "bytes": 181,
+      "name": "rates.csv",
+      "rows": 2,
+      "sha256": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d"
+    },
+    "receipts": {
+      "bytes": 121,
+      "name": "receipts.csv",
+      "rows": 1,
+      "sha256": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    }
+  },
+  "issue_count": 0,
+  "new_charge_count": 0,
+  "normalized_inputs": "86efc6865483da3f0d8be6989a69ed5783c13869c1e30183b752d0e4b8fa3ca2",
+  "outcome": "COMPLETE",
+  "replay": true,
+  "rows": {
+    "balances": 1,
+    "charges": 4,
+    "findings": 3,
+    "fulfillment": 1,
+    "rejected": 0
+  },
+  "rule_version": "2.0.0",
+  "run_id": "run-20261226T234440255429Z-8afd6b67",
+  "summary": {
+    "applied_cents": 400,
+    "confirmed_cents": 600,
+    "corrected": 0,
+    "delta_cents": 600,
+    "due_cents": 1400,
+    "excess_cents": 600,
+    "net_cents": 1600,
+    "outstanding_cents": 200,
+    "raw_cents": 2000,
+    "reversed": false,
+    "short_cents": 0,
+    "status": "部分抵扣",
+    "unresolved_cents": 0
+  }
+}

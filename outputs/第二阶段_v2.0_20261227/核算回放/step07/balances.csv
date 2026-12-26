@@ -1,0 +1,2 @@
+﻿account,invoice,line,receipt,confirmed_cents,applied_cents,outstanding_cents,status,credits,as_of
+AC1,INV11,NOV-04,ACK6,600,400,200,重开,DEC-07|DEC-08|撤销:DEC-08/U2,2026-12-19
