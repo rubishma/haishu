@@ -82,6 +82,7 @@ def reconcile(args, out):
     t, files, errors = load(args.source,args.invoice,args.correction)
     if not blocked(errors):
         validate_scope(t,args.as_of,errors)
+    controls_ok = not blocked(errors)
     summary,results,replay = {},{},False
     if not blocked(errors):
         scope, signature, replay = compare(t,out,ledger,errors)
@@ -104,7 +105,7 @@ def reconcile(args, out):
                 outcome='BLOCKED' if failed else ('REVIEW' if errors else 'COMPLETE'),
                 replay=replay,inputs=files,summary=summary,issue_count=len(errors),
                 rows={k:len(v) for k,v in results.items()},controls=t['controls'],
-                actual_rows=len(t['invoice']),control_passed=not failed,
+                actual_rows=len(t['invoice']),control_passed=controls_ok,
                 normalized_inputs=digest({k:sorted(digest({f:v for f,v in r.items() if f!='_row'})
                                                    for r in rows) for k,rows in t.items()}))
     if not failed:
