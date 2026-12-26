@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "edge": "159.0.4402.78",
+    "pages": 5,
+    "checks": [
+      "fee detail",
+      "note blank rejection",
+      "assign",
+      "return",
+      "approve",
+      "receipt",
+      "no proof block",
+      "amount block",
+      "partial",
+      "close",
+      "reverse",
+      "export",
+      "resend proof",
+      "missing rate",
+      "4 import previews",
+      "no viewport overflow"
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "edge": "159.0.4402.78",
+    "pages": 5,
+    "checks": [
+      "fee detail",
+      "note blank rejection",
+      "assign",
+      "return",
+      "approve",
+      "receipt",
+      "no proof block",
+      "amount block",
+      "partial",
+      "close",
+      "reverse",
+      "export",
+      "resend proof",
+      "missing rate",
+      "4 import previews",
+      "no viewport overflow"
+    ],
+    "errors": []
+  }
+]

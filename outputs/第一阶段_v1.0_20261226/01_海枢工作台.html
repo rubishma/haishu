@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>海枢 / 运费核查工作台</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 'Microsoft YaHei',sans-serif;background:#f2f5f6;color:#193748;font-variant-numeric:tabular-nums}header,.row,.flex,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:16px max(5%,(100% - 1190px)/2);background:#103745;color:#e2f7f3}header b{font-size:21px;letter-spacing:2px}header span{font-size:13px;color:#bcd7df}svg{width:34px}header button{background:#275060;border:1px solid #65808a;color:white}main,nav{width:min(1190px,92%);margin:auto}nav{gap:25px;border-bottom:1px solid #d6dfe0;flex-wrap:nowrap;overflow:auto}nav button{background:none;border:0;border-radius:0;color:#536776;padding:14px 2px;border-bottom:3px solid transparent;white-space:nowrap}nav .on{color:#007367;border-color:#028977;font-weight:bold}button,input,select,textarea{font:inherit;font-size:14px;border-radius:7px;border:1px solid #c7d6d9;padding:8px 13px;color:#115855;background:white;max-width:100%}button,select{cursor:pointer}button:hover{filter:brightness(.94);text-decoration:underline}button.primary{background:#007266;color:white;border-color:transparent;font-weight:bold}button:disabled{cursor:default;opacity:.55}a{color:#096b64}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 14px}p{margin:8px 0 15px}.row{justify-content:space-between;margin:24px 0 17px}.dim,small{color:#536d7a;font-size:13px}.tag{display:inline-block;font-size:13px;font-weight:bold;border-radius:5px;background:#fff0cd;color:#855009;padding:3px 10px}.ok{background:#ddf3ec;color:#0d665d}.card,section{border:1px solid #dae3e5;border-radius:13px;background:white;padding:22px;margin-bottom:18px;min-width:0}.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:18px;align-items:start}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dbe4e6;overflow:hidden;padding:0}.stats div{padding:17px 24px;background:white}.stats b{font:600 27px/1.5 'Segoe UI',sans-serif;display:block}.stats div:last-child{background:#fef5df;color:#824306}.sc{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:left}td,th{border-bottom:1px solid #e3ebed;padding:12px 10px}th{background:#f1f6f6;color:#4d6671;font-weight:500}td:last-child,th:last-child{text-align:right}.sel{background:#fff6e2}.link{color:#036960;border:none;padding:0;background:transparent;font-weight:bold;text-decoration:underline;text-underline-offset:4px}.hint{background:#edf6f4;border-left:3px solid #238978;padding:13px 16px;margin:15px 0 0;font-size:14px}.dark{background:#143e4e;color:white;border:none}.dark small{color:#b8e6db}.dark p{color:#dfefef}.dark button{background:#b4f1dc;font-weight:bold;color:#144844;border:none}.dark button+button{background:transparent;border:1px solid #719098;color:white}.line{padding:10px 0;border-bottom:1px solid #e1e9ea;display:flex;gap:12px;justify-content:space-between}.track{display:flex;gap:5px;margin:15px 0}.track i{height:5px;border-radius:4px;background:#416474;flex:1}.track .done{background:#7de1c7}footer{padding:8px 0 24px;color:#58717a;font-size:13px}footer a{display:inline-block;margin-right:14px}.warn{color:#99400b;background:#fff4df;padding:10px 15px;margin-bottom:12px;border-radius:6px}textarea{width:100%;resize:vertical}b{font-weight:600}#msg:empty{display:none}input{width:140px}.space{flex:1}.log{padding:13px 0;border-bottom:1px solid #e1e9ea;overflow-wrap:anywhere}.log small{display:inline-block;min-width:75px}
+@media(max-width:840px){.grid{display:block}.stats{grid-template-columns:1fr 1fr}.stats div{padding:12px}.stats b{font-size:21px}.card,section{padding:15px}.stats{padding:0}h1{font-size:21px}nav{gap:16px}body{font-size:14px}header{gap:6px}header span{display:none}.row{margin:16px 0}.flex{gap:7px}td,th{padding:11px 8px}.sc:after{content:'表格可左右滑动';font-size:12px;color:#57717d}button{padding:7px 10px}}
+</style><header><svg viewBox="0 0 40 40" fill="none" stroke="#90eace" stroke-width="3"><path d="M3 12L20 3l17 9-17 9zM3 20l17 9 17-9M3 28l17 9 17-9"/></svg><b>海枢</b>运费核查<span>／　S1 店铺　 W1 仓</span><div class="space"></div><span>离线模拟</span><button onclick="reset()">重置演练</button></header>
+<nav></nav><main><div id="title"></div><div id="msg" role="status" class="warn"></div><div id="view"></div>
+<footer>本地交互原型　·　仅使用内置模拟单据，无真实登录及外部操作。刷新或重置会清空本次记录。<br>
+<a href="02_产品需求.docx">产品需求</a><a href="03_数据模型.md">数据模型</a><a href="04_模拟对账底稿.xlsx">Excel 底稿</a><a href="05_阶段验收.md">阶段验收</a></footer></main>
+<script>
+const el=s=>document.querySelector(s),tabs=['导入检查','今日待办','费用依据','财务复核','运行记录'],steps=['待核实','待主管审核','待回执','待抵扣','部分抵扣','已结清','冲回重开','待补映射','待排除审核','已排除','缺少价卡'],money=n=>n==null?'待核实':'$'+n.toFixed(2),names=['跟单','主管','财务','财务','财务','财务','财务','跟单','主管','主管','合同负责人'],proof=['P01　出库 2 件，普通区 Z01。11 月 18 日出库，V1 基础费 $6。','P02　出库 1 件，追踪号 T02。按 V1 只计一次基础费 $6。','P02　区域记录 Z02 有效，条款 C1-2 允许另收 $2。','P02　与 NOV-02 指向同一包裹，同一费项出现两次。需查仓单与服务商更正依据。'];
+const btn=(id,label,primary=false)=>'<button id="'+id+'" class="'+(primary?'primary':'')+'" onclick="act(this.id)">'+label+'</button>',line=(k,v)=>'<div class="line"><span>'+k+'</span><b>'+v+'</b></div>',group=a=>'<div class="flex">'+a+'</div>',card=(h,s,cls='')=>'<section class="'+cls+'"><h2>'+h+'</h2>'+s+'</section>',table=(heads,rows)=>'<div class="sc"><table><thead><tr>'+heads.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map((a,i)=>'<tr class="'+(a[0].includes('pick('+sel+')')?'sel':'')+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+let page,s,sel,hist,mode,claimed,note
+function reset(){s=0;page=2;sel=3;mode=0;claimed=false;note='';hist=['系统　预置 INV11，4 行 $20.00，发现 1 项疑点'];draw()}
+function pick(i){sel=i;draw()}
+function go(i){page=i;draw();scrollTo(0,0)}
+const safe=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function act(id){
+ let msg='',next={submit:1,approve:2,back:0,ack:3,undo:6,wh:7,map:8,exclude:9,restore:0,missing:10,deny:7}
+ if(id==='jump')return go(2)
+ if(id==='finance')return go(3)
+ if(id==='history')return go(4)
+ if(id==='claim'){claimed=true;msg='跟单　已认领 H1001'}
+ if(id==='save'){let temp=el('textarea').value.trim();if(!temp)return warn('请先填写复核说明');note=temp;msg='跟单　备注已保存　'+note}
+ if(id==='run'){msg=['系统　改名重传，4 行重合，新增 0，原结果不变','系统　控制额 $20，实际 $14，缺一行，暂停发布','系统　NOV-04 同键金额改为 $8，待查版本，保留原值','系统　混入 EUR，整批隔离，未换算'][mode]}
+ if(id in next){msg=names[s]+'　'+el('#'+id).innerText;s=next[id];if(s===3)page=3}
+ if(id==='pay'){
+ let a=el('#amt').value.trim(),expected=s===3?4:2;
+ if(!el('#checked').checked)return warn('请先核实关联结算凭据。')
+ if(!/^\d+(\.\d{1,2})?$/.test(a)||Number(a)!==expected)return warn('金额须与本笔已核实凭据一致，本例为 $'+expected+'。未记账。')
+ msg='财务　核销 DEC-0'+(s===3?7:8)+'，抵扣 '+money(expected);s++}
+ if(id==='export'){
+ let blob=new Blob([['海枢模拟记录 H1001',...hist].join('\n')],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='H1001_模拟记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);return}
+ if(msg)hist.push(msg);draw(msg)
+}
+function warn(x){el('#msg').textContent=x;el('#msg').scrollIntoView({block:'nearest'})}
+function draw(message=''){
+ let ack=s>=3&&s<=6,paid=s===5?6:(s===4||s===6)?4:0,due=s===10?null:s===9?20:14,tag='<span class="tag '+([9,5].includes(s)?'ok':'')+'">'+steps[s]+'</span>'
+ el('nav').innerHTML=tabs.map((x,i)=>'<button class="'+(i===page?'on':'')+'" onclick="go('+i+')">'+x+'</button>').join('')
+ el('nav .on').scrollIntoView({block:'nearest',inline:'nearest'})
+ el('#title').innerHTML='<div class="row"><div><div class="dim">模拟业务　 /　2026 年 11 月账单　 /　USD</div><h1>'+['导入批次预检','工作清单','H1001　基础运费复核','抵扣与冲回','本次演练记录'][page]+'</h1></div>'+tag+'</div>'
+ el('#msg').textContent=message
+ const stats='<section class="stats">'+[['账单原额',20],['合同应计',due],['已核实抵扣',paid],[ack?'确认未抵扣':'疑似多收',ack?6-paid:due==null?null:20-due]].map(([t,v])=>'<div><small>'+t+'</small><b>'+money(v)+'</b></div>').join('')+'</section>'
+ let actions=[
+ ['先查第三笔基础费','请仓库核实是否补发。两条路径互斥，可重置后尝试另一条。',btn('submit','无补发 · 提交仓库回执')+btn('wh','有补发 · 补入 W3')+btn('missing','模拟缺少价卡')],
+ ['核对异议依据','WH-NO-RESEND 已排除补发。审核后只登记模拟提交，系统不会外发。',btn('approve','批准并登记模拟提交')+btn('back','退回重查')],
+ ['核对服务商回执','ACK6 认可 NOV-04 多收 $6。财务确认后才能分配贷项。',btn('ack','确认 ACK6 · $6')],
+ ['等待第一笔抵扣','认可 $6，尚无核实抵扣。',btn('finance','查看结算明细')],
+ ['还差 $2','SET4 已抵扣 $4，等待第二张凭据。',btn('finance','核对第二笔')],
+ ['已完成核销','两笔抵扣共 $6，累计净收费 $14。',btn('finance','查看核销与冲回')],
+ ['重新核实 SET2','第二笔抵扣被撤销。保留两次核销和冲回记录，等待新凭证。',btn('history','查操作记录')],
+ ['仅有仓单不足以改判','W3 证明有 P03，但 NOV-04 仍指向 P02。需服务商更正行号和包裹的对应关系。',btn('map','补入 MAP3 并送审')],
+ ['确认更正映射','MAP3 将 NOV-04 更正到 P03 / T03。补发包按 V1 新增 $6，审核后应计 $20。',btn('exclude','批准更正并排除')+btn('deny','退回补证')],
+ ['收费依据已补齐','W3 与 MAP3 同时成立，历史原行仍保留。',btn('history','查看改判记录')],
+ ['暂停计费','缺少出库日适用版本，不能将 $20 判为多收。',btn('restore','补回 V1 价卡')]][s]
+ let side=card(actions[0],'<small>当前经办　'+names[s]+'</small><p>'+actions[1]+'</p>'+group(actions[2]),'dark')
+ let rows=[['P01','T01','基础费',6],['P02','T02','基础费',6],['P02','T02','偏远费',2],['P02','T02','基础费',6]].map(([p,t,k,v],i)=>['<button class="link" onclick="pick('+i+')">NOV-0'+(i+1)+'</button>',p,t,k,money(v)])
+ let bill=card('INV11　原始收费行',table('点击查依据|包裹|追踪号|费项|实收',rows)+'<div class="hint"><b>NOV-0'+(sel+1)+'</b>　'+(s===10?'V1 缺失，暂停判断。':sel===3&&s===9?'原记录 P02 / T02 由 MAP3 更正为 P03 / T03，补发基础费成立。':proof[sel])+'</div>')
+ let summary=card('合同复算',s===10?'缺失 V1，需合同负责人补证。':line('C1-1　基础费　'+(s===9?3:2)+' 包 × $6',money(due-2))+line('C1-2　偏远费　P02','$2.00')+line('账单原额 − 应计',money(20-due))+'<p class="dim">出库日 11 月 18 日，按 V1 计价。12 月 1 日起使用 V2，每包 $7。'+(s===9?'补发包出库日 11 月 23 日。':'')+'</p>')
+ let grid=(l,r)=>'<div class="grid"><div>'+l+'</div><div>'+r+'</div></div>'
+ let v=''
+ if(page===2)v=stats+grid(bill+card('跟进备注','<textarea maxlength="140" placeholder="只记录本次模拟复核说明">'+safe(note)+'</textarea>'+group(btn('save','保存备注')+btn('history','查看记录'))),side+summary)
+ if(page===0)v=grid(card('新批次　/　内置文件预检','<select aria-label="切换批次" onchange="mode=Number(this.value);draw()">'+['改名并调序重传','缺失 NOV-04','同键金额修订','混入其他币种'].map((x,i)=>'<option value="'+i+'" '+(mode===i?'selected':'')+'>'+x+'</option>').join('')+'</select>'+line('结算账户','AC1 / INV11')+line('控制行数及金额','4 行 / $20.00')+line('候选输入',['4 行 / $20.00','3 行 / $14.00','4 行 / $22.00','USD 与 EUR'][mode])+'<p>本页只模拟批次预检，不读取外部文件。原账单始终保留。</p>'+btn('run','运行预检',true)),card('现行批次','11 月 25 日　已发布'+line('有效收费行','4 条')+line('原账单','$20.00')+'<br>'+btn('jump','查看原始行')))
+ if(page===1)v=stats+card('S1 店铺　/　1 条事项',table('订单|争议行|跟单|截止日|状态|操作',[['H1001','NOV-04',claimed?'已认领':'未分配','未提供',tag,btn('jump','打开事项',true)]])+group((claimed||[5,9].includes(s)?'':'<br>'+btn('claim','认领事项'))))
+ if(page===3){
+ let pay=s===3||s===4,nd=s===3?'DEC-07 / SET4':'DEC-08 / SET2'
+ v=stats+grid(card('财务凭据',line('服务商认可　ACK6',ack?'$6.00':'未确认')+line('DEC-07　12 月 7 日',paid?'已核销 $4':'未核销')+line('DEC-08　12 月 18 日',s===5?'已核销 $2':s===6?'已冲回 $2':'未核销')+line('累计净收费',money(20-paid))+'<p class="dim">11 月原账单保持 $20。按财务实际核实日计入抵扣。</p>'+btn('jump','返回费用依据')),pay?card('核实 '+nd,'<p>本次模拟按单张凭据全额分配。请核对原行 NOV-04。</p><label>抵扣 USD　<input id="amt" inputmode="decimal" " value="'+(s===3?4:2)+'"></label><p><label><input id="checked" type="checkbox" style="width:auto"> 已核对账户、归属和入账证明</label></p>'+btn('pay','确认核销',true)):s===5?card('模拟撤销 SET2','<p>撤销后将重开事项，恢复 $2 待抵扣。</p>'+btn('undo','冲回第二笔 $2')):ack?side:card('尚不可核销','先完成补证、主管审核及财务确认。<br><br>'+btn('jump','核对收费行')))}
+ if(page===4)v=card('H1001　操作记录',hist.map((x,i)=>'<div class="log"><small>事件 '+(i+1)+'</small>'+safe(x)+'</div>').join('')+'<br>'+group(btn('export','导出记录',true)+btn('jump','返回费用依据')))
+ el('#view').innerHTML=v
+}
+reset()
+</script></html>
