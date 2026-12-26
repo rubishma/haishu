@@ -18,3 +18,13 @@
 **/secrets/
 **/真实资料/
 **/企业原件/
+# Local run data can contain raw business identifiers. Never ship by default.
+/runs/
+/input/
+/data/
+**/.writer.sqlite*
+**/run-*/
+**/.preparing-run-*/
+**/latest.json
+**/inputs.json
+**/identities.json

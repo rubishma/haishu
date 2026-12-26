@@ -119,3 +119,90 @@ class Replay(unittest.TestCase):
         (self.src/'controls.csv').unlink()
         self.run_cli(rc=2)
         self.assertTrue(read(self.run_dir/'rejected.csv'))
+
+    def test_future_credit_cannot_change_month_end(self):
+        rows = read(self.src/'credits.csv')
+        rows[0]['currency']='EUR'
+        write(self.src/'credits.csv',rows)
+        self.assertEqual(self.run_cli('2026-11-30')['summary']['outstanding_cents'],600)
+        self.run_cli('2026-12-07',rc=2)
+
+    def test_new_package_evidence_dates(self):
+        a=read(self.src/'alternative.csv')
+        a[0].update(known_on='2026-11-26')
+        write(self.src/'alternative.csv',a)
+        args=['--correction',self.src/'alternative.csv']
+        self.assertEqual(self.run_cli('2026-11-25',*args)['summary']['due_cents'],1400)
+        self.assertEqual(self.run_cli('2026-11-26',*args)['summary']['due_cents'],2000)
+        a[0].update(fee_line='NOV-03')
+        write(self.src/'alternative.csv',a)
+        b=self.run_cli('2026-11-26',*args)
+        self.assertEqual(b['summary']['corrected'],0)
+        self.assertEqual(b['outcome'],'REVIEW')
+
+    def test_missing_tracking_and_ambiguous_reassignment(self):
+        lines=read(self.src/'invoice.csv')
+        lines[0].update(parcel='')
+        write(self.src/'invoice.csv',lines)
+        self.assertEqual(self.run_cli()['summary']['due_cents'],1400)
+        self.assertEqual(read(self.run_dir/'charges.csv')[0]['method'],'TRACK')
+        write(self.src/'tracking.csv',[dict(parcel='P02',track='T01',
+              valid_from='2026-11-01',valid_to='2026-11-19')])
+        b=self.run_cli()
+        self.assertIsNone(b['summary']['due_cents'])
+        self.assertEqual(b['summary']['unresolved_cents'],600)
+        self.assertIn('AMBIGUOUS',{i['code'] for i in read(self.run_dir/'rejected.csv')})
+
+    def test_two_items_in_one_box(self):
+        orders=read(self.src/'orders.csv')
+        orders[0]['qty']='2'
+        orders.append(dict(orders[0],item='L02',sku='CABLE',qty='1'))
+        items=read(self.src/'items.csv')
+        items[0]['units']='1'
+        items.append(dict(items[0],item='L02'))
+        write(self.src/'items.csv',items)
+        write(self.src/'orders.csv',orders)
+        self.assertEqual(self.run_cli()['summary']['due_cents'],1400)
+        self.assertEqual([r['shipped'] for r in read(self.run_dir/'fulfillment.csv')],['2','1'])
+
+    def test_unpriced_area_blocks_confirmation_on_same_box(self):
+        p=read(self.src/'parcels.csv')
+        p[1]['proof']=''
+        write(self.src/'parcels.csv',p)
+        b=self.run_cli('2026-12-07')
+        self.assertIsNone(b['summary']['due_cents'])
+        self.assertIsNone(b['summary']['confirmed_cents'])
+        self.assertEqual(b['summary']['applied_cents'],0)
+
+    def test_conflicting_mapping_with_same_tracking(self):
+        a=read(self.src/'alternative.csv')
+        a[0].update(track='T02')
+        write(self.src/'alternative.csv',a)
+        b=self.run_cli('2026-11-26','--correction',self.src/'alternative.csv')
+        self.assertEqual(b['summary']['corrected'],0)
+        self.assertEqual(b['outcome'],'REVIEW')
+
+    def test_no_formula_or_html_execution(self):
+        p=read(self.src/'invoice.csv')
+        p[0]['line']='=12+34'
+        p[1]['line']='<b>unexpected</b>'
+        write(self.src/'invoice.csv',p)
+        self.run_cli()
+        self.assertIn("'=12+34",{r['line'] for r in read(self.run_dir/'charges.csv')})
+        self.assertNotIn('<b>unexpected</b>',(self.run_dir/'report.html').read_text(encoding='utf-8'))
+
+    def test_statement_cutoff_and_control(self):
+        self.run_cli('2026-11-24',rc=2)
+        ctrl=read(self.src/'controls.csv')
+        ctrl[0]['coverage']='PARTIAL'
+        write(self.src/'controls.csv',ctrl)
+        self.run_cli(rc=2)
+        self.assertFalse((self.out/'latest.json').exists())
+
+    def test_correction_cannot_add_charge_after_invoice(self):
+        a=read(self.src/'alternative.csv')
+        a[0].update(shipped_at='2026-11-26T15:00:00-08:00')
+        write(self.src/'alternative.csv',a)
+        b=self.run_cli('2026-11-26','--correction',self.src/'alternative.csv')
+        self.assertEqual(b['summary']['corrected'],0)
+        self.assertEqual(b['outcome'],'REVIEW')

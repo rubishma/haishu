@@ -66,7 +66,8 @@ def correct(t, cutoff, packages, sources, errors):
                 or line['parcel']!=origin or line['fee']!='BASE' or not a['track']
                 or (line['track'] and line['track']!=parent['track'])
                 or any(p['track']==a['track'] for p in packages.values())
-                or a['shipped_at'][:10]>cutoff or moment(a['shipped_at'])<moment(parent['shipped_at'])
+                or a['shipped_at'][:10]>min(cutoff,line['bill_date'],a.get('known_on') or cutoff)
+                or moment(a['shipped_at'])<moment(parent['shipped_at'])
                 or len(sources[origin])!=1 or int(a['units'])>sources[origin][0][2]
                 or a['remote']!='0'):
             errors.append(issue('alternative',a['_row'],'CORRECTION_PENDING',
@@ -111,6 +112,10 @@ def match(t, packages, sources, changes, errors):
             how = 'AMBIGUOUS' if len(options)>1 else 'UNMATCHED'
             errors.append(issue('invoice',r['_row'],how,'包裹与追踪记录不唯一、无归属或冲突'))
             pid = ''
+            uncertain = True
+        elif packages[pid]['shipped_at'][:10]>r['bill_date']:
+            how = 'UNMATCHED'
+            errors.append(issue('invoice',r['_row'],how,'收费日期早于出库日期，需确认是否预收'))
             uncertain = True
         elif r['fee'] not in ('BASE','REMOTE'):
             how = 'UNSUPPORTED_FEE'
@@ -162,6 +167,13 @@ def price(t, packages, groups, errors, uncertain):
                                  clause=rate['clause'] if rate else '',zone_proof=p['proof'],
                                  lines=json.dumps([r['line'] for r in rows],ensure_ascii=False),
                                  source_rows=','.join(str(r['_row']) for r in rows)))
+    # Missing tariff / area evidence suspends recognition for the entire parcel.
+    held = {f['parcel'] for f in findings if f['due_cents'] is None}
+    if held:
+        for group, rows in groups.items():
+            if group[0] in held:
+                for row in rows:
+                    limits.pop((row['account'],row['invoice'],row['line']), None)
     return findings, limits
 
 

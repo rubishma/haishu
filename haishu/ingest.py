@@ -117,7 +117,7 @@ def load(source, invoice=None, correction=None):
                     continue
                 r = dict(zip(cols, (s.strip() for s in values)))
                 r['_row'] = i
-                if 'currency' in r and r['currency']!='USD':
+                if name not in ('receipts','credits') and 'currency' in r and r['currency']!='USD':
                     issues.append(issue(name,i,'CURRENCY','仅支持 USD，整批隔离',True))
                     continue
                 if name not in ('receipts','credits','reversals'):
