@@ -111,13 +111,20 @@ def ledger(c,tid):
 
 def detail(c,u,tid):
     t=tickets(c,u,tid)
-    cand=batch(c,u,t['batch_id'])['payload']['candidates']
-    a=ledger(c,tid)
+    return dict(ticket=t,events=events(c,u,tid),**settlement(c,u,t))
+
+def settlement(c,u,t):
+    # Keep the full immutable invoice in PostgreSQL on the single-ticket path.
+    row=c.execute("""SELECT payload->'candidates' AS candidates FROM imports
+                     WHERE tenant=%s AND shop=%s AND id=%s""",(*scope(u),t['batch_id'])).fetchone()
+    require(row,'未找到该批次',404)
+    cand=row['candidates']
+    a=ledger(c,t['id'])
     used={r['credit'] for r in a}
     rs=[r for r in cand['receipts'] if r['ticket_key']==t['key']]
     cs=[r for r in cand['credits'] if r['ticket_key']==t['key'] and r['credit'] not in used
         and (not t['line'] or r['ref_line']==t['line'])]
-    return dict(ticket=t,events=events(c,u,tid),allocations=a,receipts=rs,credits=cs)
+    return dict(allocations=a,receipts=rs,credits=cs)
 
 def publish(c,u,bid,note,hook=lambda point:None):
     allow(u,'clerk','supervisor')
@@ -193,8 +200,7 @@ def change(c,u,tid,op,body):
     lock=c.execute('SELECT id FROM jobs WHERE tenant=%s AND shop=%s AND id=%s FOR UPDATE',
                    (*scope(u),tid)).fetchone()
     require(lock,'未找到该工单',404)
-    d=detail(c,u,tid)
-    t=d['ticket']
+    t=tickets(c,u,tid)
     require(t['batch_state']=='active' and t['status']!='frozen','历史工单仅供查看')
     require(type(body.get('version')) is int and body['version']==t['version'])
     status,owner,submitter=t['status'],t['owner'],t['submitter']
@@ -219,7 +225,7 @@ def change(c,u,tid,op,body):
         elif op=='exclude':
             status='excluded'
         else:
-            r=next((r for r in d['receipts'] if r['receipt']==body.get('receipt')),None)
+            r=next((r for r in settlement(c,u,t)['receipts'] if r['receipt']==body.get('receipt')),None)
             require(r and 0<r['amount_cents']<=t['cap_cents'],'请选择当前工单的有效回执')
             require(r['amount_cents']==t['cap_cents'],'部分认可尚有未决差额，转人工复核')
             c.execute('''INSERT INTO acknowledgments(job_id,tenant,shop,account,actor,receipt,line,basis,accepted)
@@ -229,7 +235,7 @@ def change(c,u,tid,op,body):
             status='approved'
     elif op=='apply':
         require(status in ('approved','partial'))
-        r=next((r for r in d['credits'] if r['credit']==body.get('credit')),None)
+        r=next((r for r in settlement(c,u,t)['credits'] if r['credit']==body.get('credit')),None)
         require(r and 0<r['amount_cents']<=t['outstanding_cents'],'贷项已使用、超额或不属于该回执')
         c.execute('''INSERT INTO allocations(job_id,tenant,shop,account,actor,credit,proof,amount_cents)
                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s)''',
@@ -237,7 +243,7 @@ def change(c,u,tid,op,body):
         status='closed' if r['amount_cents']==t['outstanding_cents'] else 'partial'
         ref=r['credit']+' / '+str(r['amount_cents'])+' 美分'
     elif op=='reverse':
-        a=next((r for r in d['allocations'] if str(r['id'])==str(body.get('allocation_id'))),None)
+        a=next((r for r in ledger(c,tid) if str(r['id'])==str(body.get('allocation_id'))),None)
         require(a and not a['reversed'],'不存在该笔有效核销或已冲回')
         c.execute('INSERT INTO reversals(allocation_id,actor,note) VALUES(%s,%s,%s)',(a['id'],name,note))
         status='partial' if t['applied_cents']>a['amount_cents'] else 'approved'

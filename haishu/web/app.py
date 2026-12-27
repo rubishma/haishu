@@ -120,10 +120,14 @@ def desk(req:Request):
         c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
         return s.desk(c,identity(c,req)[0])
 
+def batch_response(data):
+    # The payload came from JSONB. Only database metadata needs date conversion.
+    return JSONResponse({k:v.isoformat() if isinstance(v,date) else v for k,v in data.items()})
+
 @app.get('/api/batches/{bid}')
 def batch(req:Request,bid:int):
     with connect() as c:
-        return s.public_batch(s.batch(c,identity(c,req)[0],bid))
+        return batch_response(s.public_batch(s.batch(c,identity(c,req)[0],bid)))
 
 @app.get('/api/tickets/{tid}')
 def ticket(req:Request,tid:int):
@@ -188,7 +192,7 @@ def wait_result(req,tid,preview=False):
             job=tasks.task(c,u,tid)
             if job['status']=='done':
                 bid=job['batch_id']
-                return s.public_batch(s.batch(c,u,bid)) if preview else dict(id=bid)
+                return batch_response(s.public_batch(s.batch(c,u,bid))) if preview else dict(id=bid)
             if job['status']=='failed':
                 s.require(False,job['last_error'],job['http_code'])
         time.sleep(.18)
