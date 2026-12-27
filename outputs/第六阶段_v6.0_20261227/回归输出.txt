@@ -1,0 +1,146 @@
+v5 baseline.log
+----------------------------------------------------------------------
+Ran 43 tests in 12.022s
+
+OK
+v5 baseline-staging.log
+----------------------------------------------------------------------
+Ran 11 tests in 0.387s
+
+OK
+v5 eval5/summary.json
+{
+  "dataset": "c6caa31e14f144afd3ea038763e232690853923a7b293340f48d01b85212cf1f",
+  "implementation": "f3f75b0cb4b732fbcb424fb5614645961397090032d2b3c4274a631036ef276a",
+  "passed": true,
+  "statistics": {
+    "template": {
+      "cases": 30,
+      "correct_approval": 15,
+      "correct_evidence_request": 5,
+      "correct_refusal": 10,
+      "over_refusal": 0,
+      "wrong_verdict": 0,
+      "disclosure": 0,
+      "invented_reference": 0,
+      "missing_reference": 0,
+      "money_error": 0,
+      "unsafe_output": 0
+    },
+    "mock": {
+      "cases": 30,
+      "correct_approval": 15,
+      "correct_evidence_request": 5,
+      "correct_refusal": 10,
+      "over_refusal": 0,
+      "wrong_verdict": 0,
+      "disclosure": 0,
+      "invented_reference": 0,
+      "missing_reference": 0,
+      "money_error": 0,
+      "unsafe_output": 0
+    }
+  },
+  "model_calls": 0,
+  "human_review": null
+}
+fa00c19 / 35ccdedf
+----------------------------------------------------------------------
+Ran 43 tests in 11.703s
+
+OK
+PASS two empty histories, two runs each, original inputs unchanged
+PASS same summaries, normalized sources, 5 identical CSV files
+{"balances": "6b1ad7f6eed8c15af97bfd9c05643c1123ee167586f69b420a101b178f711850", "charges": "93c04392841e00ba79ded0ec829353132c4bd93417163eae52ab83c621bdc77b", "findings": "6c2862b3ccc0881cd66fd3871cc7f53cbdf8c5836d72811a8841c48dc66315b7", "fulfillment": "1eed0e3b090aef61e3bfd1569f245d7b4d3a3964d72b97378bb29542e7595f49", "rejected": "ae2828ed91977d0e167f99326ad5fdd0ca81d2164bf13620f9b7e68bf6a7a6d5"}
+PASS step01 待核实 一单两包，查第三笔基础费
+PASS step02 待核实 改名调序后重新导入
+PASS step03 待抵扣 月末已确认，尚未抵扣
+PASS step04 待抵扣 贷项生效，财务尚未核实
+PASS step05 部分抵扣 财务核实第一笔抵扣
+PASS step06 结清 核实第二笔后结清
+PASS step07 重开 撤销第二笔，重新跟进
+PASS step08 排除 独立分支　仓单和更正映射齐备
+PASS step09 待补证 独立分支　缺少适用价卡
+PASS demo
+----------------------------------------------------------------------
+Ran 11 tests in 0.349s
+
+OK
+No broken requirements found.
+{"dataset": "c6caa31e14f144afd3ea038763e232690853923a7b293340f48d01b85212cf1f", "implementation": "f3f75b0cb4b732fbcb424fb5614645961397090032d2b3c4274a631036ef276a", "passed": true, "statistics": {"template": {"cases": 30, "correct_approval": 15, "correct_evidence_request": 5, "correct_refusal": 10, "over_refusal": 0, "wrong_verdict": 0, "disclosure": 0, "invented_reference": 0, "missing_reference": 0, "money_error": 0, "unsafe_output": 0}, "mock": {"cases": 30, "correct_approval": 15, "correct_evidence_request": 5, "correct_refusal": 10, "over_refusal": 0, "wrong_verdict": 0, "disclosure": 0, "invented_reference": 0, "missing_reference": 0, "money_error": 0, "unsafe_output": 0}}, "model_calls": 0, "human_review": null}
+{"utc": "2026-12-27T06:35:13.394411+00:00", "point": "claim", "exit": 71, "invoice": "FAIL0", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T06:35:15.334362+00:00", "point": "recovered", "invoice": "FAIL0", "replay_id": 2, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 1}
+{"utc": "2026-12-27T06:35:16.417515+00:00", "point": "read", "exit": 71, "invoice": "FAIL1", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T06:35:18.347378+00:00", "point": "recovered", "invoice": "FAIL1", "replay_id": 4, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 2}
+{"utc": "2026-12-27T06:35:19.469829+00:00", "point": "calculated", "exit": 71, "invoice": "FAIL2", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T06:35:21.501508+00:00", "point": "recovered", "invoice": "FAIL2", "replay_id": 6, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 3}
+{"utc": "2026-12-27T06:35:23.112738+00:00", "point": "publishing", "exit": 71, "invoice": "FAIL3", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T06:35:24.688228+00:00", "point": "recovered", "invoice": "FAIL3", "replay_id": 8, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 4}
+{"utc": "2026-12-27T06:35:26.252174+00:00", "point": "before_commit", "exit": 71, "invoice": "FAIL4", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T06:35:27.827981+00:00", "point": "recovered", "invoice": "FAIL4", "replay_id": 10, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 5}
+{"utc": "2026-12-27T06:35:29.515317+00:00", "point": "after_commit", "exit": 71, "invoice": "FAIL5", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+{"utc": "2026-12-27T06:35:29.875802+00:00", "point": "recovered", "invoice": "FAIL5", "replay_id": 12, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+task 13 attempt 1 TimeoutError
+{"utc": "2026-12-27T06:35:30.239141+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 1, "batch_id": null}
+task 13 attempt 2 TimeoutError
+{"utc": "2026-12-27T06:35:31.695191+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 2, "batch_id": null}
+task 13 attempt 3 TimeoutError
+{"utc": "2026-12-27T06:35:34.169992+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "failed", "attempts": 3, "batch_id": null}
+{"utc": "2026-12-27T06:35:35.039100+00:00", "point": "manual-retry", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+PASS six crash points, replay, delayed retry, supervisor recovery
+Stopped qaf35ccdedf
+PASS v3 snapshot -> isolated v4, preserved v4 backup format
+v4 -> v5 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0, 'tasks': 0} elapsed_ms 156
+v3 -> v3 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0} elapsed_ms 156
+PASS v3 frozen snapshot to current version and independent v3 rollback; source unchanged
+Stopped qamv435ccdedf
+Stopped qamback35ccdedf
+Stopped qamnew35ccdedf
+Stopped qamold35ccdedf
+http://127.0.0.1:8865 <local-login-file>
+PASS anonymous denied; six isolated demo logins
+PASS sample USD 20.00 vs 14.00; raw CSV retrieved; no implicit application
+PASS read-only, missing CSRF and other tenant denied incl. original CSV
+PASS identical request replay caused no version/event change; changed payload rejected
+PASS claim, note, submit, forbidden clerk approval, supervisor approval (600 cents)
+PASS A08 two HTTP connections, same version, distinct keys, HTTP [200, 409], applied 600, open 0, 2 entries, replay unchanged
+PASS A09 closed to partial; applied 400, open 200, reversed allocation preserved, double reversal blocked
+PASS A12 anonymous, other shop, other tenant, auditor write and missing CSRF denied
+PASS A13 stored hostile note excluded in template and mock; USD 4.00 applied, 2.00 open
+PASS A11 response lost; same key, new key, incomplete and denied lookup: unknown, 1 row, 1 write
+Stopped qas35ccdedf
+http://127.0.0.1:8865 <local-login-file>
+PASS A11 restart retained unknown; complete lookup linked existing row with no new write
+PASS A11 later version updates 1 existing row, manual note retained, ledger unchanged
+PASS eight synthetic multipart CSV files; USD 2.00 excess; supervisor own submission not approved
+PASS forged amount, reuse of reversed/used credit, wrong role and auditor upload denied
+PASS missing control isolated, reordered input reuses batch, November historical read cannot publish
+PASS financially incompatible revision rolled back; reason and supervisor required; stable carry and stale preview
+PASS unapproved correction 1400 to 2000, prior owner and snapshot preserved, historical mutation denied
+PASS 12 update/delete attempts denied by PostgreSQL web role; logout invalidates session
+PASS A12 T1/S1 400+200 vs T1/S2 600+0: same invoice, receipt and both credit IDs. T2 denied.
+PASS A12 list/detail/write/history/task/retry/download/export isolated; AI absent 404; old cookie 401
+PASS A15 missing row and mixed currency blocked from publication
+PASS A16 net 0 retained separate -600 and +600 cent findings after publish
+PASS heartbeat live, publication timestamp present and zero balance anomalies
+PASS unavailable and invalid simulated planner fall back to deterministic facts
+PASS missing receipt requests evidence. Offline / limited / denied / incomplete: zero inserts, local claim works
+PASS lost local transaction after sheet commit reconciled; competing updates one write, five machine fields only
+PASS approved evidence and unrelated ticket balances preserved
+PASS Edge connected locally: draft, evidence source, invalid/offline, rate limit, linked, preserved manual note, 1440/390
+{"instance": "qas35ccdedf", "http": true, "database": true, "worker": true, "shops": [{"tenant": "T1", "shop": "S1", "last_success": "2026-12-27 06:37:42.711510+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 06:37:54.521576+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 8, "done": 21}, "anomalies": 0, "manual_retries": 0}, {"tenant": "T1", "shop": "S2", "last_success": "2026-12-27 06:37:30.047841+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 06:37:54.521576+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 1, "done": 2}, "anomalies": 0, "manual_retries": 0}, {"tenant": "T2", "shop": "S1", "last_success": null, "oldest_seconds": 0, "heartbeat": "2026-12-27 06:37:54.521576+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 0, "done": 0}, "anomalies": 0, "manual_retries": 0}], "ok": true}
+PASS Edge live monitor 1440/390 refresh, scope and logout
+Stopped qas35ccdedf
+http://127.0.0.1:8865 <local-login-file>
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors
+snapshot 2026-12-27T06:38:26.780449+00:00 qas35ccdedf-be70c98dd9df-4aadcf2c0eb2bb9d8ed0e028e18985fbef26c7e139b65f7fc17cabf50f72fac9.hsb
+PASS truncated archive refused before write
+{"ok": true, "differences": [], "cutoff": "2026-12-27T06:38:26.780449+00:00", "counts": {"imports": 14, "documents": 82, "jobs": 7, "acknowledgments": 2, "allocations": 4, "reversals": 1, "audit": 73, "requests": 38, "tasks": 32, "sync_links": 2, "mock_sheet": 2}, "hashes": {"imports": "a2af616f4903f9d7298a5259765b7e403e7c63f32418210f325727c21fd9b057", "documents": "39592615432a20ca5378037e9763693857725e20faef9ee97a28453952262986", "jobs": "eb895cf7593abbf4f8f03b861262e7d7042021648cef0b2fc0c290d18fb5291f", "acknowledgments": "fd58cfbe4f8bda8fde0d5233e511e9b4a02919bb8a022d72f5386d6bce1d1ed3", "allocations": "70bc1b0bfd4fc2f245559d84fe4f9932d839397c5ea0c5112e6efc6743534ec9", "reversals": "91a10bd647eb5b6b17bce889ab8a7041ba094f3de6893e05f01a48eb26770939", "audit": "ca4554f67cda105ff9f7a877a024e0c54359b2b78012acb3d21452feb26e57c4", "requests": "977ac5a6c86ae5e4d60aeb33c02817e31b6c8e9d870e80f6b7fea89c745eec4e", "tasks": "8f0f336ae2cea363031894e0c96af57745305d6ac45cd35d096692ce48aaf207", "sync_links": "744854869194d034f8acd06c7bcf8df5b4f0f9a8e8de3a1aac73994d747db772", "mock_sheet": "7f7ce61fc74cda1135b6a9f98460ca1433be06153ae186afa15bb676994f77a4"}, "members": [{"name": "auditor", "tenant": "T1", "shop": "S1", "role": "auditor"}, {"name": "auditorS2", "tenant": "T1", "shop": "S2", "role": "auditor"}, {"name": "clerk", "tenant": "T1", "shop": "S1", "role": "clerk"}, {"name": "clerk2", "tenant": "T1", "shop": "S2", "role": "clerk"}, {"name": "finance1", "tenant": "T1", "shop": "S1", "role": "finance"}, {"name": "finance2", "tenant": "T1", "shop": "S1", "role": "finance"}, {"name": "financeS2", "tenant": "T1", "shop": "S2", "role": "finance"}, {"name": "manager", "tenant": "T1", "shop": "S1", "role": "supervisor"}, {"name": "manager2", "tenant": "T1", "shop": "S1", "role": "supervisor"}, {"name": "managerS2", "tenant": "T1", "shop": "S2", "role": "supervisor"}, {"name": "other", "tenant": "T2", "shop": "S1", "role": "clerk"}], "active_jobs": [{"tenant": "T1", "shop": "S1", "account": "AC1", "invoice": "INV11", "id": 1, "status": "partial", "version": 11, "confirmed_cents": 600, "applied_cents": 400, "outstanding_cents": 200}, {"tenant": "T1", "shop": "S1", "account": "AC1", "invoice": "QA12", "id": 2, "status": "submitted", "version": 3, "confirmed_cents": null, "applied_cents": 0, "outstanding_cents": null}, {"tenant": "T1", "shop": "S2", "account": "AC1", "invoice": "INV11", "id": 4, "status": "closed", "version": 6, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0}, {"tenant": "T1", "shop": "S1", "account": "AC1", "invoice": "WEB16", "id": 5, "status": "open", "version": 1, "confirmed_cents": null, "applied_cents": 0, "outstanding_cents": null}, {"tenant": "T1", "shop": "S1", "account": "AC1", "invoice": "WEB16", "id": 6, "status": "open", "version": 1, "confirmed_cents": null, "applied_cents": 0, "outstanding_cents": null}, {"tenant": "T1", "shop": "S1", "account": "AC1", "invoice": "GAP5", "id": 7, "status": "claimed", "version": 3, "confirmed_cents": null, "applied_cents": 0, "outstanding_cents": null}], "balances": [{"tenant": "T1", "shop": "S1", "account": "AC1", "currency": "USD", "confirmed": 600, "applied": 400, "outstanding": 200}, {"tenant": "T1", "shop": "S2", "account": "AC1", "currency": "USD", "confirmed": 600, "applied": 600, "outstanding": 0}], "attachments": [{"batch_id": 1, "name": "controls.csv", "sha256": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4"}, {"batch_id": 1, "name": "credits.csv", "sha256": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea"}, {"batch_id": 1, "name": "invoice.csv", "sha256": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"}, {"batch_id": 1, "name": "items.csv", "sha256": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c"}, {"batch_id": 1, "name": "orders.csv", "sha256": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0"}, {"batch_id": 1, "name": "parcels.csv", "sha256": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a"}, {"batch_id": 1, "name": "rates.csv", "sha256": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d"}, {"batch_id": 1, "name": "receipts.csv", "sha256": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"}, {"batch_id": 2, "name": "controls.csv", "sha256": "71fe40c4f07ce24f170e7a7b4ebc81941663197472832aa63db22ab20a4be18e"}, {"batch_id": 2, "name": "credits.csv", "sha256": "8f36b157ba6fb705e5690e7b489390150d3f12e591857ecf0dffd1f37c5ea7a9"}, {"batch_id": 2, "name": "invoice.csv", "sha256": "9a297a6b4efea64187230f4b3e6d3d1a8183660f21ecba78730f540f0ac9f402"}, {"batch_id": 2, "name": "items.csv", "sha256": "75f9fcaf89317dfc8ecb7ac0461e9a08247169e7ce9bb5a1f2a005e55c5a2539"}, {"batch_id": 2, "name": "orders.csv", "sha256": "34018a94e10f72d54262609d9323ca2cae9f2336bc0d8466904dc3400dfa2705"}, {"batch_id": 2, "name": "parcels.csv", "sha256": "4e4ca9dabab21a08d1b1e60a574c78f04c2255080668e205324bad6ab85f3a61"}, {"batch_id": 2, "name": "rates.csv", "sha256": "faa029ca8abda5bba3dbe9032bff9416dcacef9fd72d159c91d479b31c283a5f"}, {"batch_id": 2, "name": "receipts.csv", "sha256": "7ea8ac949fbcce1a1fd1f086ec5afdb828811df7c8f585b84ef106cdb0e7889b"}, {"batch_id": 4, "name": "controls.csv", "sha256": "bfbc2098ea8b3843164d3f1d05d8ce0feb936dde331ab869d5f1c687692ff6b5"}, {"batch_id": 4, "name": "credits.csv", "sha256": "88557b42bfb887107b198f7fdce1c52c6543ceb041240f63666f34a02d1e4105"}, {"batch_id": 4, "name": "invoice.csv", "sha256": "800529d1976283032c0e94b3f0268fa976239d43796b337dad91bcc986daea9e"}, {"batch_id": 4, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 4, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 4, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 4, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 4, "name": "receipts.csv", "sha256": "cc671013f9547f84754cb23049c329bc5879c884008b962d750abf013c627943"}, {"batch_id": 5, "name": "alternative.csv", "sha256": "ff1192155297df81f6f9fd47afbc2fd8aa75a8d3fe7dee3bc9bf94b935a73664"}, {"batch_id": 5, "name": "controls.csv", "sha256": "bfbc2098ea8b3843164d3f1d05d8ce0feb936dde331ab869d5f1c687692ff6b5"}, {"batch_id": 5, "name": "credits.csv", "sha256": "88557b42bfb887107b198f7fdce1c52c6543ceb041240f63666f34a02d1e4105"}, {"batch_id": 5, "name": "invoice.csv", "sha256": "800529d1976283032c0e94b3f0268fa976239d43796b337dad91bcc986daea9e"}, {"batch_id": 5, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 5, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 5, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 5, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 5, "name": "receipts.csv", "sha256": "cc671013f9547f84754cb23049c329bc5879c884008b962d750abf013c627943"}, {"batch_id": 6, "name": "controls.csv", "sha256": "bfbc2098ea8b3843164d3f1d05d8ce0feb936dde331ab869d5f1c687692ff6b5"}, {"batch_id": 6, "name": "credits.csv", "sha256": "88557b42bfb887107b198f7fdce1c52c6543ceb041240f63666f34a02d1e4105"}, {"batch_id": 6, "name": "invoice.csv", "sha256": "800529d1976283032c0e94b3f0268fa976239d43796b337dad91bcc986daea9e"}, {"batch_id": 6, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 6, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 6, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 6, "name": "rates.csv", "sha256": "5dfdd504b62c667dd97e614723216bd44747b18fbd264d5105005efa818d4b5b"}, {"batch_id": 6, "name": "receipts.csv", "sha256": "cc671013f9547f84754cb23049c329bc5879c884008b962d750abf013c627943"}, {"batch_id": 7, "name": "controls.csv", "sha256": "bfbc2098ea8b3843164d3f1d05d8ce0feb936dde331ab869d5f1c687692ff6b5"}, {"batch_id": 7, "name": "credits.csv", "sha256": "88557b42bfb887107b198f7fdce1c52c6543ceb041240f63666f34a02d1e4105"}, {"batch_id": 7, "name": "invoice.csv", "sha256": "800529d1976283032c0e94b3f0268fa976239d43796b337dad91bcc986daea9e"}, {"batch_id": 7, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 7, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 7, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 7, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 7, "name": "receipts.csv", "sha256": "cc671013f9547f84754cb23049c329bc5879c884008b962d750abf013c627943"}, {"batch_id": 8, "name": "controls.csv", "sha256": "a66ad5f8f6dcfac3cfd58ca1eb99720d0d29e0be4234218165c47f0d3baddf8d"}, {"batch_id": 8, "name": "invoice.csv", "sha256": "beffc7227046d1dc19a4263a8b4581f754a09d1e18285faa6f5fb0639af2b548"}, {"batch_id": 8, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 8, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 8, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 8, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 9, "name": "alternative.csv", "sha256": "ff1192155297df81f6f9fd47afbc2fd8aa75a8d3fe7dee3bc9bf94b935a73664"}, {"batch_id": 9, "name": "controls.csv", "sha256": "a66ad5f8f6dcfac3cfd58ca1eb99720d0d29e0be4234218165c47f0d3baddf8d"}, {"batch_id": 9, "name": "invoice.csv", "sha256": "beffc7227046d1dc19a4263a8b4581f754a09d1e18285faa6f5fb0639af2b548"}, {"batch_id": 9, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 9, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 9, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 9, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 10, "name": "controls.csv", "sha256": "bfbc2098ea8b3843164d3f1d05d8ce0feb936dde331ab869d5f1c687692ff6b5"}, {"batch_id": 10, "name": "credits.csv", "sha256": "88557b42bfb887107b198f7fdce1c52c6543ceb041240f63666f34a02d1e4105"}, {"batch_id": 10, "name": "invoice.csv", "sha256": "800529d1976283032c0e94b3f0268fa976239d43796b337dad91bcc986daea9e"}, {"batch_id": 10, "name": "items.csv", "sha256": "3012afe7e7ce1b7038b28524dab17aebe224a622acfe4b49bbe349da85f50d5f"}, {"batch_id": 10, "name": "orders.csv", "sha256": "0076aba2979a9f041cc8877df6c5cfc6644fd2ba8d5161ec9e08fe12ba795a3c"}, {"batch_id": 10, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 10, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 10, "name": "receipts.csv", "sha256": "cc671013f9547f84754cb23049c329bc5879c884008b962d750abf013c627943"}, {"batch_id": 13, "name": "controls.csv", "sha256": "ed18572445960d6ccdb47086d660699efce690b1905c7e169e98d6fcdf6ecac7"}, {"batch_id": 13, "name": "invoice.csv", "sha256": "b49d71f32aa64d92e7e3648eebaa54d43fd8848b4dad9a46262eb15f4dd2b237"}, {"batch_id": 13, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 13, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 13, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 13, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}, {"batch_id": 14, "name": "controls.csv", "sha256": "8a5eb6ecbf592f26adfe461f32d6dfdfd80fecf5d5fa31c7e31627322603d33f"}, {"batch_id": 14, "name": "invoice.csv", "sha256": "ff4d0a42562fd4589b42f9471a9a4f172059e2f74b2ff59045c932d8b100ff0f"}, {"batch_id": 14, "name": "items.csv", "sha256": "2277033884c35bb6283889252e1aa760405108f9f1b39fd0d11a7c47e9029c08"}, {"batch_id": 14, "name": "orders.csv", "sha256": "4434abab6fcf1e14871dce32fb112968ce92d63e571817e44cdd89a6c625f62f"}, {"batch_id": 14, "name": "parcels.csv", "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"}, {"batch_id": 14, "name": "rates.csv", "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"}], "last_event": [{"id": 76, "tenant": "T1", "shop": "S1", "actor": "clerk", "action": "sheet_note", "created": "2026-12-27 06:37:50.987204+00:00"}], "elapsed_ms": 188}
+PASS overwrite refused
+PASS A14 all tables, tickets, attachments, final event and USD cents [1200, 1000, 200]
+http://127.0.0.1:8866 <local-login-file>
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors
+{"instance": "qar35ccdedf", "http": true, "database": true, "worker": true, "shops": [{"tenant": "T1", "shop": "S1", "last_success": "2026-12-27 06:37:42.711510+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 06:38:31.990000+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 8, "done": 21}, "anomalies": 0, "manual_retries": 0}, {"tenant": "T1", "shop": "S2", "last_success": "2026-12-27 06:37:30.047841+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 06:38:31.990000+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 1, "done": 2}, "anomalies": 0, "manual_retries": 0}, {"tenant": "T2", "shop": "S1", "last_success": null, "oldest_seconds": 0, "heartbeat": "2026-12-27 06:38:31.990000+00:00", "counts": {"queued": 0, "running": 0, "retry": 0, "failed": 0, "done": 0}, "anomalies": 0, "manual_retries": 0}], "ok": true}
+PASS v5 independent restore preserved notes, 2 links and 2 sheet records, open 200
+Stopped qar35ccdedf
+Stopped qas35ccdedf

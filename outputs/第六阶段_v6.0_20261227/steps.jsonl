@@ -1,0 +1,41 @@
+{"cmd": ["python.exe", "-B", "-m", "unittest", "discover", "-s", "tests", "-q"], "instance": "", "start": 1798353281.326234, "end": 1798353293.3188243, "code": 0}
+{"cmd": ["python.exe", "-B", "tools/accept_phase2.py"], "instance": "", "start": 1798353293.3198297, "end": 1798353295.8828762, "code": 0}
+{"cmd": ["python.exe", "-B", "-m", "unittest", "qa.test_staging", "-q"], "instance": "", "start": 1798353295.8838735, "end": 1798353296.4025297, "code": 0}
+{"cmd": ["python.exe", "-m", "pip", "check"], "instance": "", "start": 1798353296.403531, "end": 1798353297.1893733, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/evaluate5.py", "comparison"], "instance": "", "start": 1798353297.1903844, "end": 1798353297.9768403, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "init", "--instance", "qaf35ccdedf", "--port", "8861", "--pg-port", "55561"], "instance": "", "start": 1798353297.9778917, "end": 1798353311.3936722, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/faults4.py"], "instance": "qaf35ccdedf", "start": 1798353311.3946729, "end": 1798353335.159168, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qaf35ccdedf", "--port", "8861", "--pg-port", "55561"], "instance": "", "start": 1798353335.160827, "end": 1798353335.7492366, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "db", "--instance", "qamold35ccdedf", "--port", "8862", "--pg-port", "55562"], "instance": "", "start": 1798353335.7508702, "end": 1798353343.627718, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "init", "--instance", "qamnew35ccdedf", "--port", "8863", "--pg-port", "55563"], "instance": "", "start": 1798353343.628719, "end": 1798353356.3234103, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "db", "--instance", "qamback35ccdedf", "--port", "8864", "--pg-port", "55564"], "instance": "", "start": 1798353356.3244092, "end": 1798353364.0169446, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "db", "--instance", "qamv435ccdedf", "--port", "8867", "--pg-port", "55567"], "instance": "", "start": 1798353364.0179675, "end": 1798353371.7206237, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/migration4.py", "qamold35ccdedf", "qamnew35ccdedf", "qamback35ccdedf", "qamv435ccdedf"], "instance": "", "start": 1798353371.7211351, "end": 1798353379.7827206, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qamv435ccdedf", "--port", "8867", "--pg-port", "55567"], "instance": "", "start": 1798353379.783787, "end": 1798353380.196327, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qamback35ccdedf", "--port", "8864", "--pg-port", "55564"], "instance": "", "start": 1798353380.197273, "end": 1798353380.613284, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qamnew35ccdedf", "--port", "8863", "--pg-port", "55563"], "instance": "", "start": 1798353380.6147416, "end": 1798353380.998354, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qamold35ccdedf", "--port", "8862", "--pg-port", "55562"], "instance": "", "start": 1798353380.998354, "end": 1798353381.383061, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "start", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353381.383061, "end": 1798353395.6176286, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http_accept.py", "http://127.0.0.1:8865", "<local-login-file>"], "instance": "", "start": 1798353395.6186302, "end": 1798353404.4042645, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http5.py", "8865", "<local-login-file>"], "instance": "", "start": 1798353404.4052708, "end": 1798353410.4647496, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353410.4647496, "end": 1798353415.304727, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "start", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353415.3057196, "end": 1798353424.2579803, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http5.py", "8865", "<local-login-file>", "--verify-only"], "instance": "", "start": 1798353424.2591035, "end": 1798353426.6496558, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http_accept.py", "http://127.0.0.1:8865", "<local-login-file>", "--self-review"], "instance": "", "start": 1798353426.6502633, "end": 1798353429.1274645, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/revisions.py", "8865"], "instance": "qas35ccdedf", "start": 1798353429.1274645, "end": 1798353445.2613673, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/matrix4.py", "8865", "<local-login-file>"], "instance": "", "start": 1798353445.2613673, "end": 1798353460.0401413, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/extra5.py", "8865"], "instance": "qas35ccdedf", "start": 1798353460.0420344, "end": 1798353466.0643654, "code": 0}
+{"cmd": ["node", "qa/edge5.cjs", "qas35ccdedf", "8865"], "instance": "", "start": 1798353466.065333, "end": 1798353473.796269, "code": 0}
+{"cmd": ["python.exe", "-B", "tools/ops4.py", "qas35ccdedf"], "instance": "", "start": 1798353473.797279, "end": 1798353474.7659361, "code": 0}
+{"cmd": ["node", "qa/monitor4.cjs", "qas35ccdedf", "8865"], "instance": "", "start": 1798353474.7659361, "end": 1798353478.9573157, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353478.95799, "end": 1798353483.7900088, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "start", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353483.7910109, "end": 1798353492.745323, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http_accept.py", "http://127.0.0.1:8865", "<local-login-file>", "--verify-only"], "instance": "", "start": 1798353492.7463257, "end": 1798353493.6875062, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "init", "--instance", "qar35ccdedf", "--port", "8866", "--pg-port", "55566"], "instance": "", "start": 1798353493.6883876, "end": 1798353506.2264955, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/backup_checks.py", "qas35ccdedf", "qar35ccdedf"], "instance": "", "start": 1798353506.2275064, "end": 1798353507.419313, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "start", "--instance", "qar35ccdedf", "--port", "8866", "--pg-port", "55566"], "instance": "", "start": 1798353507.4203196, "end": 1798353511.5129647, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/http_accept.py", "http://127.0.0.1:8866", "<local-login-file>", "--verify-only"], "instance": "", "start": 1798353511.5129647, "end": 1798353512.4979036, "code": 0}
+{"cmd": ["python.exe", "-B", "tools/ops4.py", "qar35ccdedf"], "instance": "", "start": 1798353512.4984775, "end": 1798353513.4011543, "code": 0}
+{"cmd": ["python.exe", "-B", "qa/extra5.py", "8866", "--recovered"], "instance": "qar35ccdedf", "start": 1798353513.4011543, "end": 1798353515.0696235, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qar35ccdedf", "--port", "8866", "--pg-port", "55566"], "instance": "", "start": 1798353515.0696235, "end": 1798353519.8529868, "code": 0}
+{"cmd": ["python.exe", "-B", "local_web.py", "stop", "--instance", "qas35ccdedf", "--port", "8865", "--pg-port", "55565"], "instance": "", "start": 1798353519.8539915, "end": 1798353524.799549, "code": 0}
