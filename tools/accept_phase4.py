@@ -8,7 +8,8 @@ VP=ROOT/'work'/'phase3'/'venv'/'Scripts'/'python.exe'
 PY=sys.executable
 offset=int(os.environ.get('HS_QA_OFFSET','0'))
 prefix=secrets.token_hex(4)
-log=ROOT/'work'/'phase4'/prefix
+stage=5 if os.environ.get('HS_REHEARSAL')=='5' else 4
+log=ROOT/'work'/('phase'+str(stage))/prefix
 log.mkdir(parents=True,exist_ok=False)
 env=dict(os.environ,PYTHONUTF8='1',PYTHONUNBUFFERED='1',PYTHONDONTWRITEBYTECODE='1',PIP_NO_INDEX='1')
 def event(**fields):
@@ -54,15 +55,32 @@ def main():
     run(PY,'-B','tools/accept_phase2.py')
     run(PY,'-B','-m','unittest','qa.test_staging','-q')
     run(VP,'-m','pip','check')
+    if stage==5:
+        run(VP,'-B','qa/evaluate5.py',log/'comparison')
     with cluster('f',1,'init') as f:
         run(VP,'-B','qa/faults4.py',instance=f)
     with cluster('mold',2,'db') as a,cluster('mnew',3,'init') as b,cluster('mback',4,'db') as d:
-        run(VP,'-B','qa/migration4.py',a,b,d)
+        if stage==5:
+            with cluster('mv4',7,'db') as previous:
+                run(VP,'-B','qa/migration4.py',a,b,d,previous)
+        else:
+            run(VP,'-B','qa/migration4.py',a,b,d)
     with cluster('s',5,'start') as src:
         http(src,5)
+        if stage==5:
+            def sheet(*options):
+                run(PY,'-B','qa/http5.py',8765+offset,'runs/'+src+'/accounts.json',*options)
+            sheet()
+            service(src,5,'stop')
+            service(src,5,'start')
+            sheet('--verify-only')
         http(src,5,'--self-review')
         run(VP,'-B','qa/revisions.py',8765+offset,instance=src)
         run(PY,'-B','qa/matrix4.py',8765+offset,'runs/'+src+'/accounts.json')
+        if stage==5:
+            run(VP,'-B','qa/extra5.py',8765+offset,instance=src)
+            if args.edge:
+                run('node','qa/edge5.cjs',src,8765+offset)
         run(VP,'-B','tools/ops4.py',src)
         if args.edge:
             run('node','qa/monitor4.cjs',src,8765+offset)
@@ -74,7 +92,9 @@ def main():
             service(dest,6,'start')
             http(dest,6,'--verify-only')
             run(VP,'-B','tools/ops4.py',dest)
-    print('PASS phase4 offline synthetic acceptance',prefix,flush=True)
+            if stage==5:
+                run(VP,'-B','qa/extra5.py',8766+offset,'--recovered',instance=dest)
+    print('PASS phase'+str(stage)+' offline synthetic acceptance',prefix,flush=True)
     event(complete=True)
 
 if __name__=='__main__':

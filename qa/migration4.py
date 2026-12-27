@@ -21,7 +21,7 @@ def old_cluster(name):
                 c.execute("INSERT INTO members VALUES (%s,%s,'S1',%s,%s)",
                           (n,'T2' if n=='other' else 'T1',role,db.password(secrets.token_hex(12),secrets.token_hex(8))))
 
-def run(source,target,rollback):
+def run(source,target,rollback,intermediate=None):
     check(all(x.startswith('qam') for x in (source,target,rollback)),'migration QA only')
     old_cluster(source)
     old_cluster(rollback)
@@ -37,14 +37,27 @@ def run(source,target,rollback):
                 ('manager','approve',dict(receipt='ACK6')),('finance1','apply',dict(credit='DEC-07'))]:
             s.change(c,user(actor),t['id'],op,dict(version=s.tickets(c,u)[0]['version'],**data))
     path=backup.create(source)
+    if intermediate:
+        check(intermediate.startswith('qam'),'isolated v4')
+        old_cluster(intermediate)
+        with db.connect(True,backup.home(intermediate)) as c:
+            c.execute((db.HERE/'migration4.sql').read_text(encoding='utf8'))
+            for n,role in db.S2.items():
+                c.execute("INSERT INTO members VALUES (%s,'T1','S2',%s,%s)",
+                          (n,role,db.password(secrets.token_hex(12),secrets.token_hex(8))))
+        check(backup.restore(path,intermediate)['ok'],'prior v4 restore')
+        old4=backup.create(intermediate)
+        check(backup.verify(old4)['version']==4,'v4 checkpoint')
+        passed('v3 snapshot -> isolated v4, preserved v4 backup format')
     for name,v in [(target,backup.CURRENT),(rollback,3)]:
-        r=backup.restore(path,name)
+        selected=old4 if intermediate and name==target else path
+        r=backup.restore(selected,name)
         with db.connect(True,backup.home(name)) as c:
             check(backup.schema(c)==v,'schema version')
-        check(r['ok'] and r['balances'][0]['outstanding']==200 and backup.compare(name,path)['ok'],'migration mismatch')
-        print('v3 -> v'+str(v),r['balances'],r['counts'],'elapsed_ms',r['elapsed_ms'])
+        check(r['ok'] and r['balances'][0]['outstanding']==200 and backup.compare(name,selected)['ok'],'migration mismatch')
+        print('v'+str(backup.verify(selected)['version'])+' -> v'+str(v),r['balances'],r['counts'],'elapsed_ms',r['elapsed_ms'])
     check(backup.compare(source,path)['ok'],'source changed')
-    passed('v3 frozen snapshot to fresh v4 and independent v3 rollback; source unchanged')
+    passed('v3 frozen snapshot to current version and independent v3 rollback; source unchanged')
 
 if __name__=='__main__':
     run(*sys.argv[1:])

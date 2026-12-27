@@ -63,13 +63,22 @@ function assistPane(t,b){
   function renderDraft(data){
     const d=data.draft, gaps=arr(d.gaps);
     const fallback=mode.value==='offline'?'模型离线':mode.value==='invalid'?'引用校验未通过':'模拟拟稿不可用';
+    const money=Object.fromEntries(data.facts.map(f=>[f.id,f.value]));
+    let body=d.text;
+    if(d.mode==='mock' && d.verdict==='完整' &&
+       ['invoice_raw','invoice_due','raw','due','accepted','applied','open'].every(k=>money[k])){
+      const end=d.open_cents===0?'有效核销已覆盖全部认可金额。':
+        '尚有 '+money.open+' 未抵扣。请补齐结算凭证，暂不结清。';
+      body='账单实收 '+money.invoice_raw+'，按合同应计 '+money.invoice_due+'。本组收费 '+
+        money.raw+'，应计 '+money.due+'。已认可 '+money.accepted+'，其中已核实抵扣 '+money.applied+'。'+end;
+    }
     draft.replaceChildren();
     if(d.fallback)draft.append(note(fallback+'，已切换到固定模板。','warn'));
     draft.append(h('div','assist-copy',
       h('strong','',d.mode==='mock'?'模拟 AI 草稿':'规则草稿'),
-      h('p','assist-text',text(d.text)),
+      h('p','assist-text',text(body)),
       gaps.length>0&&h('p','assist-gap','待核实 · '+gaps.join('；'))));
-    if(arr(d.refs).length)draft.append(citations(d.refs));
+    if(arr(d.refs).length)draft.append(citations([...d.refs,...data.facts.flatMap(f=>f.refs)]));
     if(data.facts.length)draft.append(h('details','assist-facts',
       h('summary','','逐项核对依据（'+data.facts.length+'）'),
       data.facts.map(f=>h('div','assist-fact',h('span','',text(f.label)),h('strong','',text(f.value)),citations(f.refs)))));
