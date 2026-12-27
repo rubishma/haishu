@@ -172,16 +172,19 @@ def ledger(c,tid):
 
 def detail(c,u,tid):
     t=tickets(c,u,tid)
-    return dict(ticket=t,events=events(c,u,tid),**settlement(c,u,t))
+    # Only this read path uses the current projection. Legacy migration
+    # fixtures and all mutations continue reading the original snapshot.
+    large=c.execute("""SELECT 1 FROM import_briefs p JOIN imports i ON p.batch_id=i.id
+        WHERE i.tenant=%s AND i.shop=%s AND i.id=%s AND p.large
+        AND p.version IN ('large-1.0.0','large-1.0.1')""",(*scope(u),t['batch_id'])).fetchone()
+    # Six-file imports carry no receipt or credit files.
+    funds=dict(allocations=ledger(c,tid),receipts=[],credits=[]) if large else settlement(c,u,t)
+    return dict(ticket=t,events=events(c,u,tid),**funds)
 
 def settlement(c,u,t):
     # Keep the full immutable invoice in PostgreSQL on the single-ticket path.
-    # Six-file large imports have no settlement files. Avoid decompressing
-    # their entire JSONB snapshot for the empty candidate set.
-    row=c.execute("""SELECT CASE WHEN p.large AND p.version IN ('large-1.0.0','large-1.0.1')
-                        THEN '{"receipts":[],"credits":[]}'::jsonb ELSE i.payload->'candidates' END AS candidates
-                     FROM imports i JOIN import_briefs p ON p.batch_id=i.id
-                     WHERE i.tenant=%s AND i.shop=%s AND i.id=%s""",(*scope(u),t['batch_id'])).fetchone()
+    row=c.execute("""SELECT payload->'candidates' AS candidates FROM imports
+                     WHERE tenant=%s AND shop=%s AND id=%s""",(*scope(u),t['batch_id'])).fetchone()
     require(row,'未找到该批次',404)
     cand=row['candidates']
     a=ledger(c,t['id'])
