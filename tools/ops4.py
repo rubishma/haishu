@@ -33,7 +33,7 @@ def state(name):
 
 if __name__=='__main__':
     try:
-        answer=state(sys.argv[1] if len(sys.argv)>1 else 'phase4')
+        answer=state(sys.argv[1] if len(sys.argv)>1 else 'phase5')
     except (db.psycopg.Error,OSError,ValueError,KeyError) as err:
         answer=dict(ok=False,error=type(err).__name__)
     print(json.dumps(answer,default=str))

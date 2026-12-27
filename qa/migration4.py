@@ -37,7 +37,7 @@ def run(source,target,rollback):
                 ('manager','approve',dict(receipt='ACK6')),('finance1','apply',dict(credit='DEC-07'))]:
             s.change(c,user(actor),t['id'],op,dict(version=s.tickets(c,u)[0]['version'],**data))
     path=backup.create(source)
-    for name,v in [(target,4),(rollback,3)]:
+    for name,v in [(target,backup.CURRENT),(rollback,3)]:
         r=backup.restore(path,name)
         with db.connect(True,backup.home(name)) as c:
             check(backup.schema(c)==v,'schema version')

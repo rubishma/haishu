@@ -4,7 +4,7 @@ import base64
 import csv
 import io
 import time
-from . import tasks
+from . import tasks, bridge
 import hashlib
 import secrets
 import hmac
@@ -223,6 +223,22 @@ def publish(req:Request,bid:int,body:dict):
         s.require(valid(note) and not set(body)-{'note'},'请核对修订说明',400)
         result=tasks.enqueue(c,u,req.headers.get('Idempotency-Key',''),'publish',dict(id=bid,note=note.strip()))
     return wait_result(req,result['id'])
+
+@app.post('/api/tickets/{tid}/bridge/{action}')
+def sheet(req:Request,tid:int,action:str,body:dict):
+    with connect() as c:
+        u=identity(c,req)[0]
+        s.allow(u,'clerk','supervisor')
+        s.require(action in ('push','check','note'),'操作不存在',404)
+        fields={'version','note' if action=='note' else 'scenario'}
+        s.require(set(body)==fields and valid(body.get('note',''),500) and
+                  valid(body.get('scenario',''),24) and body.get('scenario','normal') in bridge.SCENARIOS,
+                  '请核对模拟操作参数',400)
+        locked=c.execute('SELECT id FROM jobs WHERE tenant=%s AND shop=%s AND id=%s FOR UPDATE',
+                         (*s.scope(u),tid)).fetchone()
+        s.require(locked,'未找到工单',404)
+        t=s.tickets(c,u,tid)
+        return mutate(c,req,u,body,lambda:bridge.change(c,u,t,action,body))
 
 @app.post('/api/tickets/{tid}/{op}')
 def act(req:Request,tid:int,op:str,body:dict):

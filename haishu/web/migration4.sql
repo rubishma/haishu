@@ -2,7 +2,7 @@
 CREATE TABLE IF NOT EXISTS schema_migrations(version integer PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
 DO $$
 BEGIN
- IF EXISTS (SELECT 1 FROM schema_migrations WHERE version>4) THEN
+ IF EXISTS (SELECT 1 FROM schema_migrations WHERE version>5) THEN
    RAISE EXCEPTION 'unsupported newer schema';
  END IF;
  IF NOT EXISTS (SELECT 1 FROM schema_migrations WHERE version=4) THEN

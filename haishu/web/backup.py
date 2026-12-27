@@ -10,15 +10,19 @@ from .db import connect,ROOT
 
 RUN=ROOT/'runs'
 STORE=RUN/'backups'
+CURRENT=5
+EXTRA={'tasks':4,'sync_links':5,'mock_sheet':5}
+
 ORDER={'imports':'id','documents':'batch_id,name','jobs':'id','acknowledgments':'job_id',
-       'allocations':'id','reversals':'allocation_id','audit':'id','requests':'actor,token','tasks':'id'}
+       'allocations':'id','reversals':'allocation_id','audit':'id','requests':'actor,token','tasks':'id',
+       'sync_links':'job_id','mock_sheet':'business_key'}
 
 def require(ok,msg):
     if not ok:
         raise ValueError(msg)
 
 def home(name):
-    require(name.isascii() and name.isalnum() and name.lower()!='phase3','Use an isolated instance')
+    require(name.isascii() and name.isalnum() and name.lower() not in ('phase3','phase4'),'Use an isolated instance')
     h=RUN/name
     require(h.resolve().parent==RUN.resolve(),'Outside this project')
     return h
@@ -33,8 +37,9 @@ def digest(path):
 def schema(c):
     if not c.execute("SELECT to_regclass('public.schema_migrations') t").fetchone()['t']:
         return 3
-    require(c.execute('SELECT max(version) v FROM schema_migrations').fetchone()['v']==4,'Unsupported version')
-    return 4
+    ver=c.execute('SELECT max(version) v FROM schema_migrations').fetchone()['v']
+    require(ver in (4,CURRENT),'Unsupported version')
+    return ver
 
 def rows(c,query):
     return json.loads(json.dumps(c.execute(query).fetchall(),default=str))
@@ -42,7 +47,7 @@ def rows(c,query):
 def snapshot(c,version,archive=None):
     counts,hashes={},{}
     for table,order in ORDER.items():
-        if version==3 and table=='tasks':
+        if EXTRA.get(table,3)>version:
             continue
         h=hashlib.sha256()
         count=0
@@ -92,7 +97,7 @@ def verify(path):
             'Invalid backup path or checksum')
     with zipfile.ZipFile(path) as z:
         data=json.loads(z.read('manifest.json'))
-        require(data['version'] in (3,4) and z.testzip() is None,'Invalid archive')
+        require(data['version'] in (3,4,CURRENT) and z.testzip() is None,'Invalid archive')
     return data
 
 def check(c,manifest):
@@ -101,7 +106,7 @@ def check(c,manifest):
     require(ver<=target,'Cannot downgrade newer records')
     actual=snapshot(c,ver)
     expected=manifest['report']
-    if ver==3 and target==4:
+    if ver==3 and target>=4:
         # New synthetic store accounts are provisioned by v4, never imported from the archive.
         actual['members']=[x for x in actual['members'] if x['shop']=='S1']
     different=[k for k in expected if actual.get(k)!=expected[k]]
@@ -133,12 +138,12 @@ def restore(path,target):
         c.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
         ver=schema(c)
         require(meta['version']<=ver,'Unsupported target version')
-        tables=[t for t in ORDER if t!='tasks' or ver==4]
+        tables=[t for t in ORDER if EXTRA.get(t,3)<=ver]
         c.execute('LOCK TABLE '+','.join(tables+['sessions'])+' IN ACCESS EXCLUSIVE MODE')
         for t in tables+['sessions']:
             require(not c.execute('SELECT 1 FROM '+t+' LIMIT 1').fetchone(),'Target not empty')
         for t in tables:
-            if t=='tasks' and meta['version']==3:
+            if EXTRA.get(t,3)>meta['version']:
                 continue
             stage=t in ('acknowledgments','allocations','reversals')
             dest='stage_'+t if stage else t

@@ -9,7 +9,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 ROOT=Path(__file__).resolve().parents[2]
-HOME=ROOT/'runs'/os.environ.get('HS_INSTANCE','phase4')
+HOME=ROOT/'runs'/os.environ.get('HS_INSTANCE','phase5')
 HERE=Path(__file__).parent
 USERS={'clerk':'clerk','manager':'supervisor','manager2':'supervisor',
        'finance1':'finance','finance2':'finance','auditor':'auditor','other':'clerk'}
@@ -37,6 +37,7 @@ def init():
             raise RuntimeError('旧版数据库请先在副本迁移，禁止直接覆盖')
         c.execute((HERE/'schema.sql').read_text(encoding='utf-8'))
         c.execute((HERE/'migration4.sql').read_text(encoding='utf-8'))
+        c.execute((HERE/'migration5.sql').read_text(encoding='utf-8'))
         if not keys.exists():
             if c.execute('SELECT 1 FROM members').fetchone():
                 raise RuntimeError('本地账号文件缺失，未覆盖已有身份')
