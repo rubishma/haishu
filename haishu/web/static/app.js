@@ -130,7 +130,7 @@ function loginPage(){
     });
   }},h('div','overline','海枢工作台'),h('h1','','登录'),meta('使用已分配的模拟账号进入本地工作区。'),
      field('账号',name),field('密码',pwd),h('button',{type:'submit',class:'primary wide'},'登录工作台'),
-     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase5/登录说明.txt')));
+     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase6/登录说明.txt')));
   root.replaceChildren(h('main','auth',h('div','authbox',
     h('div','pitch',tpl('brand'),h('div','',h('h2','','运费核查与结算'),h('p','','从包裹、价卡到每一笔抵扣。')),tpl('art'),h('small','','本机模拟环境　/　仅限合成单据')),
     form)));

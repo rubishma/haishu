@@ -22,7 +22,7 @@ def require(ok,msg):
         raise ValueError(msg)
 
 def home(name):
-    require(name.isascii() and name.isalnum() and name.lower() not in ('phase3','phase4'),'Use an isolated instance')
+    require(name.isascii() and name.isalnum() and name.lower() not in ('phase3','phase4','phase5'),'Use an isolated instance')
     h=RUN/name
     require(h.resolve().parent==RUN.resolve(),'Outside this project')
     return h

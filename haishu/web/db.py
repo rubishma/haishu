@@ -9,7 +9,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 
 ROOT=Path(__file__).resolve().parents[2]
-HOME=ROOT/'runs'/os.environ.get('HS_INSTANCE','phase5')
+HOME=ROOT/'runs'/os.environ.get('HS_INSTANCE','phase6')
 HERE=Path(__file__).parent
 USERS={'clerk':'clerk','manager':'supervisor','manager2':'supervisor',
        'finance1':'finance','finance2':'finance','auditor':'auditor','other':'clerk'}

@@ -42,10 +42,12 @@ function assistPane(t,b){
       tabs[i].setAttribute('aria-selected',String(i===index));
     });
   }
+  const rowIndex=new Map();
   function evidenceLink(ref){
     const m=/^([a-z]+)\.csv:(\d+)$/.exec(ref);
     if(!m||!Object.hasOwn(b.tables||{},m[1]))return h('span','tag',text(ref));
-    const record=b.tables[m[1]].find(item=>String(item._row)===m[2]);
+    if(!rowIndex.has(m[1]))rowIndex.set(m[1],new Map(b.tables[m[1]].map(r=>[String(r._row),r])));
+    const record=rowIndex.get(m[1]).get(m[2]);
     if(!record)return h('span','tag blocked',ref+' · 原行缺失');
     return btn(ref,()=>{
       const close=btn('收起原行',()=>{source.hidden=true},'mini');
@@ -58,7 +60,24 @@ function assistPane(t,b){
     },'assist-ref',{'data-ref':ref,'aria-label':'查看原行 '+ref});
   }
   function citations(refs){
-    return h('div','assist-refs',[...new Set(arr(refs))].map(evidenceLink));
+    const all=[...new Set(arr(refs))], size=20;
+    if(all.length<=size)return h('div','assist-refs',all.map(evidenceLink));
+    const pages=Math.ceil(all.length/size), links=h('div','assist-refs');
+    const input=h('input',{type:'number',min:1,max:pages,value:1,'aria-label':'引用页码'});
+    const prior=btn('上页',()=>page(index-1),'mini');
+    const next=btn('下页',()=>page(index+1),'mini');
+    let index=1;
+    function page(n){
+      if(Number.isInteger(n))index=Math.min(pages,Math.max(1,n));
+      input.value=index;
+      prior.disabled=index===1;
+      next.disabled=index===pages;
+      links.replaceChildren(...all.slice((index-1)*size,index*size).map(evidenceLink));
+    }
+    input.onchange=()=>page(input.valueAsNumber);
+    page(1);
+    return h('div','assist-pages',h('div','assist-tools',meta(all.length+' 条引用'),prior,
+      input,meta('/ '+pages),next),links);
   }
   function renderDraft(data){
     const d=data.draft, gaps=arr(d.gaps);

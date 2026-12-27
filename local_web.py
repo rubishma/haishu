@@ -24,7 +24,7 @@ def run(*args, **kw):
 def install():
     vp=WORK/'venv'/'Scripts'/'python.exe'
     if not vp.is_file() or not (BIN/'postgres.exe').is_file() or not (WORK/'installed').is_file():
-        raise RuntimeError('缺少本机运行环境。请按第五阶段手册使用 tools/install_local.py 从已验证的本地副本安装。')
+        raise RuntimeError('缺少本机运行环境。请按第六阶段手册使用 tools/install_local.py 从已验证的本地副本安装。')
     return vp
 
 def occupied(port):
@@ -92,14 +92,14 @@ def cluster(home, port, stop=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['init','start','stop','db','stop-db'])
-    parser.add_argument('--instance',default='phase5')
-    parser.add_argument('--pg-port',type=int,default=55500)
-    parser.add_argument('--port',type=int,default=8800)
+    parser.add_argument('--instance',default='phase6')
+    parser.add_argument('--pg-port',type=int,default=55550)
+    parser.add_argument('--port',type=int,default=8850)
     parser.add_argument('--open',action='store_true')
     args=parser.parse_args()
     if not args.instance.isascii() or not args.instance.isalnum():
         parser.error('Only ASCII letters and digits in instance name')
-    if args.instance.lower() in ('phase3','phase4'):
+    if args.instance.lower() in ('phase3','phase4','phase5'):
         parser.error('Use the original release to manage the original demo')
     home=ROOT/'runs'/args.instance
     if args.action in ('db','stop-db'):
