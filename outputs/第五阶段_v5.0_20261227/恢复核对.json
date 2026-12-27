@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "differences": [],
+  "cutoff": "2026-12-27T02:03:26.088492+00:00",
+  "counts": {
+    "imports": 14,
+    "documents": 82,
+    "jobs": 7,
+    "acknowledgments": 2,
+    "allocations": 4,
+    "reversals": 1,
+    "audit": 73,
+    "requests": 38,
+    "tasks": 32,
+    "sync_links": 2,
+    "mock_sheet": 2
+  },
+  "hashes": {
+    "imports": "d66a006c3c7acb5bf2d3c0509854fc38185dae1bb8babfe80d6d8c3303549cf7",
+    "documents": "39592615432a20ca5378037e9763693857725e20faef9ee97a28453952262986",
+    "jobs": "ca122edad35693b76eec2fde96fd80eb234c6d26205e031964c653ccf4f1cf44",
+    "acknowledgments": "85cd844022b018a8c4750312cac8af61b28f3d7cbf7e0a31c85871a7c1b43a07",
+    "allocations": "ee4151c4c1b94c91c0229f5cd86073e8c744c4d82fa7ed97f4fd36f3bb1bd6a5",
+    "reversals": "0cc3572d87c990588966b7978ba913c7baca609236063f0fdd9e7632904e9585",
+    "audit": "a6e8f1b220048882486786015a415c095efe2b79e50491b7f45f1b4deb49df41",
+    "requests": "b8884aaa6189a276bf7c4a325ece99af74753b213e1687c78f68901e422cdadc",
+    "tasks": "b053a85baa8b5ea58b990e6fec8b6b65f0b6f1a77166dc83e05d913e6886e584",
+    "sync_links": "1c18265d07e88fbcb0bf6d14433ebc22adc338d7649a54084b75ed16d2e55e83",
+    "mock_sheet": "7f7ce61fc74cda1135b6a9f98460ca1433be06153ae186afa15bb676994f77a4"
+  },
+  "balances": [
+    {
+      "tenant": "T1",
+      "shop": "S1",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 600,
+      "applied": 400,
+      "outstanding": 200
+    },
+    {
+      "tenant": "T1",
+      "shop": "S2",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 600,
+      "applied": 600,
+      "outstanding": 0
+    }
+  ],
+  "last_event": [
+    {
+      "id": 76,
+      "tenant": "T1",
+      "shop": "S1",
+      "actor": "clerk",
+      "action": "sheet_note",
+      "created": "2026-12-27 02:02:47.478688+00:00"
+    }
+  ],
+  "elapsed_ms": 234
+}
