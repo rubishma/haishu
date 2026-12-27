@@ -55,13 +55,26 @@ def preview(c,u,files,data):
     acct,inv=data['account'],data['invoice']
     c.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,1))',
               (digest([*scope(u),acct,inv]),))
-    found=c.execute('SELECT id FROM imports WHERE tenant=%s AND shop=%s AND fingerprint=%s',
-                    (*scope(u),data['fingerprint'])).fetchone()
-    if found:
-        save_event(c,u,'replay','相同核算输入，复用已有批次',found['id'])
-        return found
     old=c.execute("""SELECT id,as_of FROM imports WHERE tenant=%s AND shop=%s
                   AND account=%s AND invoice=%s AND status='active'""",(*scope(u),acct,inv)).fetchone()
+    parent=old['id'] if old else None
+    source=data['fingerprint']
+    found=c.execute('SELECT id,status,parent_id FROM imports WHERE tenant=%s AND shop=%s AND fingerprint=%s',
+                    (*scope(u),source)).fetchone()
+    if found and found['status']=='preview' and found['parent_id']!=parent:
+        # Never retarget a pending publication. Only a fresh upload may create
+        # a new preview. A previously published refresh is still a replay.
+        found=c.execute("""SELECT id FROM imports WHERE tenant=%s AND shop=%s AND account=%s
+                      AND invoice=%s AND as_of=%s AND id>%s
+                      AND (status IN ('active','history') OR parent_id=%s)
+                      AND payload->>'input_fingerprint'=%s ORDER BY id DESC LIMIT 1""",
+                      (*scope(u),acct,inv,data['as_of'],found['id'],parent,source)).fetchone()
+        if not found:
+            data['input_fingerprint']=source
+            data['fingerprint']=digest(['refresh',source,parent])
+    if found:
+        save_event(c,u,'replay','相同核算输入，复用已有批次',found['id'])
+        return dict(id=found['id'])
     data['revision']=bool(old)
     earlier=old and data['as_of']<old['as_of'].isoformat()
     status='blocked' if data['blocked'] else 'history' if earlier else 'preview'
@@ -141,6 +154,7 @@ def publish(c,u,bid,note,hook=lambda point:None):
         require(note,'修订需要说明理由',400)
         require(b['as_of']>=old['as_of'],'历史结果不可替换当前账单')
         jobs=c.execute('SELECT id FROM jobs WHERE batch_id=%s ORDER BY id FOR UPDATE',(old['id'],)).fetchall()
+        before=None
         for j in jobs:
             t=tickets(c,u,j['id'])
             save_event(c,u,'snapshot','修订前快照 / '+note,old['id'],t['id'],t)
@@ -153,11 +167,31 @@ def publish(c,u,bid,note,hook=lambda point:None):
                         and r['amount_cents']==t['confirmed_cents'] and r['basis']==t['proof']
                         and r['ticket_key']==t['key'] for r in cand['receipts']),
                         '修订影响已认可事项，保留原批次并转人工复核')
-                before=batch(c,u,old['id'])['payload']
+                if before is None:
+                    before=batch(c,u,old['id'])['payload']
                 def proof_set(p):
                     def canonical(r):
                         return digest({k:v for k,v in r.items() if k not in ('_row','row','source_rows','lines')})
+                    # Identical fees and clause numbers do not imply the same
+                    # service, warehouse or contract period. Check source rows.
+                    tables=p['tables']
+                    pid=t['parcel']
+                    by_parcel={r['parcel']:r for r in tables['alternative']
+                               if r.get('known_on','')<=p['as_of']}
+                    corrections=[]
+                    while pid in by_parcel:
+                        link=by_parcel.pop(pid)
+                        # Omitted known_on defaults to the current as-of date.
+                        corrections.append({k:v for k,v in link.items() if k!='known_on'})
+                        pid=link['original']
+                    parcel=next((r for r in tables['parcels'] if r['parcel']==pid),None)
+                    require(parcel,'已审核包裹缺少原始依据，请人工复核')
+                    shipment=corrections[0] if corrections else parcel
+                    rates=[r for r in tables['rates'] if r['carrier']==parcel['carrier']
+                           and r['service']==parcel['service']
+                           and r['start']<=shipment['shipped_at'][:10]<r['stop']]
                     return (
+                        canonical(parcel),sorted(map(canonical,rates)),sorted(map(canonical,corrections)),
                         sorted(canonical(r) for r in p['results']['findings'] if r['parcel']==t['parcel']),
                         sorted(canonical(r) for r in p['results']['charges'] if r['line'] in t['lines']),
                         sorted(canonical(r) for r in p['tables']['receipts'] if r['receipt']==t['receipt']))
