@@ -77,6 +77,13 @@ class StageImport(unittest.TestCase):
         self.assertFalse(b['candidates']['credits'])
         self.assertIn('SHARED_PROOF',[t['code'] for t in b['tickets']])
 
+    def test_padded_credit_uses_finance_precision(self):
+        raw = self.files['credits.csv']
+        self.files['credits.csv'] = raw.replace(b'-4.00', b'-0000000000004.00')
+        b = self.snapshot()
+        self.assertEqual([c['amount_cents'] for c in b['candidates']['credits']], [400, 200])
+        self.assertEqual(b['summary']['applied_cents'], 600)
+
     def test_orphan_and_overcredit(self):
         rows = table(self.files['credits.csv'])
         rows[1]['ref_line'] = 'not-found'

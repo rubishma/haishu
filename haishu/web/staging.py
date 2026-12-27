@@ -6,8 +6,9 @@ from collections import defaultdict
 from pathlib import Path
 
 from .. import VERSION
-from ..ingest import FIELDS, blocked, cents, day, issue, load, validate_scope
+from ..ingest import FIELDS, blocked, day, issue, load, validate_scope
 from ..pricing import calculate
+from ..finance import financial_cents
 
 NAMES = frozenset(k+'.csv' for k in FIELDS)
 FILE_LIMIT = 2 * 1024 * 1024
@@ -65,31 +66,6 @@ def _attachment_limit(tables, issues):
             issues.append(issue('invoice',row['_row'],'LINK_LIMIT',
                                 '包裹关联明细展开后超过 8 MiB，请缩小演练范围',True))
             return
-
-
-def _project(tables, as_of, issues):
-    """Validate all financial rows first. Shared references require separate allocation proof."""
-    summary, result = calculate(tables, as_of, issues)
-    if blocked(issues):
-        return summary, result
-    by_proof = defaultdict(set)
-    for r in tables['credits']:
-        if r['recorded'] <= as_of and r['settlement']:
-            by_proof[r['settlement']].add(r['credit'])
-    held = {k for k,ids in by_proof.items() if len(ids)>1}
-    if not held:
-        return summary, result
-    # Quarantine the complete identity, even when a revision changed the proof field.
-    ids = set().union(*(by_proof[proof] for proof in held))
-    safe = []
-    issues.clear()
-    for r in tables['credits']:
-        if r['recorded']<=as_of and r['credit'] in ids:
-            issues.append(issue('credits',r['_row'],'SHARED_PROOF',
-                                '结算依据对应多张贷项，须补充逐笔分配证据'))
-        else:
-            safe.append(r)
-    return calculate(dict(tables,credits=safe), as_of, issues)
 
 
 def _tickets(tables, results, issues):
@@ -163,7 +139,7 @@ def _candidates(tables, results, tickets, issues, as_of):
         k = links.get((r['account'], r['ref_invoice'], r['ref_line']))
         if not k:
             continue
-        amount = cents(r['signed_amount'][1:])
+        amount = financial_cents(r['signed_amount'], negative=True)
         undo = reversed_by_credit.get(uid)
         if undo:
             out['reversals'].append(dict(undo, ticket_key=k, amount_cents=amount))
@@ -205,7 +181,7 @@ def stage(files: dict, as_of: str) -> dict:
     if not blocked(issues):
         _attachment_limit(tables,issues)
     if not blocked(issues):
-        summary, result = _project(tables,as_of,issues)
+        summary, result = calculate(tables,as_of,issues)
         results.update(result)
     for err in issues:
         err.setdefault('severity','REVIEW')

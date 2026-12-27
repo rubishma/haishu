@@ -15,7 +15,7 @@ def _day(value):
     return date.fromisoformat(value).isoformat()
 
 
-def _amount(value, negative=False):
+def financial_cents(value, negative=False):
     pattern = r"([0-9]{1,16})(?:\.([0-9]{1,2}))?"
     match = re.fullmatch(("-" if negative else "") + pattern, value)
     if not match:
@@ -53,15 +53,32 @@ def _documents(tables, table, identity, as_of, issues):
                     _issue(issues, row, "CURRENCY", "财务单据只支持 USD", True)
                     continue
                 credit = table == "credits"
-                row["_cents"] = _amount(row.get("signed_amount" if credit else "accepted", ""), credit)
+                row["_cents"] = financial_cents(row.get("signed_amount" if credit else "accepted", ""), credit)
         except ValueError as exc:
             _issue(issues, row, "INVALID_FINANCE", str(exc), True)
             continue
         by_id[row[identity]].setdefault(fingerprint, row)
 
+    # One settlement cannot substantiate several credits in a statement.
+    # Inspect all known revisions before picking candidates. A new proof on a
+    # disputed credit must not make its old proof available to a second one.
+    shared = set()
+    if table == "credits":
+        by_proof = defaultdict(set)
+        for key, versions in by_id.items():
+            for row in versions.values():
+                if row.get("settlement"):
+                    by_proof[row["settlement"]].add(key)
+        for ids in by_proof.values():
+            if len(ids) > 1:
+                shared.update(ids)
+
     for key in sorted(by_id):
         versions = by_id[key]
-        if len(versions) == 1:
+        if key in shared:
+            for row in versions.values():
+                _issue(issues, row, "SHARED_PROOF", "结算依据对应多张贷项，须补充逐笔分配证据")
+        elif len(versions) == 1:
             yield next(iter(versions.values()))
         else:
             for row in versions.values():
@@ -86,7 +103,7 @@ def _acknowledgements(tables, as_of, limits, issues):
             continue
         if source.get("amount"):
             try:
-                if row["_cents"] > _amount(source["amount"]):
+                if row["_cents"] > financial_cents(source["amount"]):
                     _issue(issues, row, "OVER_ACCEPTED", "认可金额超过该行原额")
                     continue
             except ValueError:

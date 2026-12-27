@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from . import VERSION
+from . import CLI_RULE_VERSION
 from .ingest import blocked, cents, day, issue, load, validate_scope
 from .pricing import calculate
 from .report import render
@@ -101,7 +101,7 @@ def reconcile(args, out):
         if role in files:
             i['file'] = files[role]['name']
     results['rejected'] = errors
-    meta = dict(run_id=run_id,as_of=args.as_of,rule_version=VERSION,currency='USD',
+    meta = dict(run_id=run_id,as_of=args.as_of,rule_version=CLI_RULE_VERSION,currency='USD',
                 outcome='BLOCKED' if failed else ('REVIEW' if errors else 'COMPLETE'),
                 replay=replay,inputs=files,summary=summary,issue_count=len(errors),
                 rows={k:len(v) for k,v in results.items()},controls=t['controls'],
