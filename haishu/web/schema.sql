@@ -79,13 +79,13 @@ DROP TRIGGER IF EXISTS check_ack ON acknowledgments;
 CREATE TRIGGER check_ack BEFORE INSERT ON acknowledgments FOR EACH ROW EXECUTE FUNCTION protect_funds();
 DROP TRIGGER IF EXISTS check_apply ON allocations;
 CREATE TRIGGER check_apply BEFORE INSERT ON allocations FOR EACH ROW EXECUTE FUNCTION protect_funds();
-CREATE OR REPLACE FUNCTION protect_reversal() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE OR REPLACE FUNCTION protect_reversal() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF NOT EXISTS (SELECT 1 FROM allocations a JOIN members m ON m.tenant=a.tenant AND m.shop=a.shop
      WHERE a.id=NEW.allocation_id AND m.name=NEW.actor AND m.role='finance')
      THEN RAISE EXCEPTION 'invalid reversal' USING ERRCODE='23514'; END IF;
  RETURN NEW;
-END $;
+END $$;
 DROP TRIGGER IF EXISTS check_reverse ON reversals;
 CREATE TRIGGER check_reverse BEFORE INSERT ON reversals FOR EACH ROW EXECUTE FUNCTION protect_reversal();
 GRANT USAGE ON SCHEMA public TO hs_app;
