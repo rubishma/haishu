@@ -2,12 +2,13 @@
 const root = document.querySelector('#app'), message = document.querySelector('#message');
 const app = { user:null, csrf:'', screen:'工单台', desk:null, id:null, epoch:0, busy:false, cache:new Map() };
 const roles = {clerk:'跟单员',supervisor:'主管',finance:'财务',auditor:'审计员'};
-const actions = {snapshot:'修订快照',carry:'延续工单',replay:'复用批次',create:'创建工单',claim:'认领工单',note:'保存备注',submit:'提交审核',return:'退回补证',approve:'批准回执',exclude:'排除异常',apply:'确认核销',reverse:'撤销核销',publish:'发布批次',preview:'预检单据',login:'登录',logout:'退出'};
+const actions = {export:'导出收费行',retry:'重新排队',snapshot:'修订快照',carry:'延续工单',replay:'复用批次',create:'创建工单',claim:'认领工单',note:'保存备注',submit:'提交审核',return:'退回补证',approve:'批准回执',exclude:'排除异常',apply:'确认核销',reverse:'撤销核销',publish:'发布批次',preview:'预检单据',login:'登录',logout:'退出'};
 const states = {open:'待认领',claimed:'跟进中',submitted:'待审核',approved:'待抵扣',partial:'部分抵扣',closed:'已结清',excluded:'已排除',frozen:'冻结复核',blocked:'发布受阻',preview:'待发布',active:'当前生效',history:'历史版本'};
 const labels = {SHARED_PROOF:'结算凭证重复',OVER_CREDIT:'超额待查',CORRECTION_PENDING:'更正待核实',credits:'贷项',receipts:'回执',alternative:'更正映射',reversals:'冲回',BASE:'基础费',REMOTE:'偏远费',OK:'相符',EXCESS:'疑似多收',SHORT:'少收待查',AMBIGUOUS:'关联有歧义',RATE_OVERLAP:'价卡重叠',RATE_MISSING:'缺价卡',ZONE_MISSING:'缺区域依据',UNMATCHED:'无法匹配',CLAUSE_MISSING:'缺条款',CORRECTED:'补发更正',PARCEL:'包裹号',TRACK:'追踪号',UNASSIGNED_CREDIT:'待认领贷项',REVISION_PENDING:'待确认修订',DISPATCHED:'已出库',DISPATCH_LATE:'逾期出库',PARTIAL:'部分出库',NO_DEADLINE:'缺截止时间',CANCELLED:'已取消',VERIFY_WAREHOUSE:'待核实仓单'};
 const names = {orders:'订单',parcels:'包裹',items:'订单行分配',rates:'合同价卡',invoice:'运费账单',controls:'控制合计',receipts:'认可回执',credits:'贷项',reversals:'撤销记录',tracking:'追踪历史',alternative:'补发更正'};
-const navs = ['工单台','导入单据','批次记录','审计日志'];
+const navs = ['工单台','导入单据','批次记录','审计日志','运行监控'];
 const icons = {
+ '运行监控':'M2 12H7L10 4L14 20L17 12H22',
  '工单台':'M3 4H10V11H3ZM14 4H21V11H14ZM3 15H10V20H3ZM14 15H21V20H14Z',
  '导入单据':'M12 16V3M6 9L12 3 18 9M4 14V21H20V14',
  '批次记录':'M3 7L12 3 21 7 12 11ZM3 12L12 16 21 12M3 17L12 21 21 17',
@@ -129,7 +130,7 @@ function loginPage(){
     });
   }},h('div','overline','海枢工作台'),h('h1','','登录'),meta('使用已分配的模拟账号进入本地工作区。'),
      field('账号',name),field('密码',pwd),h('button',{type:'submit',class:'primary wide'},'登录工作台'),
-     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase3/登录说明.txt')));
+     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase4/登录说明.txt')));
   root.replaceChildren(h('main','auth',h('div','authbox',
     h('div','pitch',tpl('brand'),h('div','',h('h2','','运费核查与结算'),h('p','','从包裹、价卡到每一笔抵扣。')),tpl('art'),h('small','','本机模拟环境　/　仅限合成单据')),
     form)));
@@ -167,6 +168,7 @@ async function go(screen,id=null,ready=null) {
     }else if(screen==='批次记录'&&id!=null)page=batchPage(ready||await api(pathBatch(id)));
     else if(screen==='导入单据')page=importPage();
     else if(screen==='批次记录')page=batchList();
+    else if(screen==='运行监控')page=opsPage(await api('/api/monitor'));
     else if(screen==='审计日志')page=auditPage(desk.events);
     else page=inbox();
     if(epoch!==app.epoch)return;
@@ -199,6 +201,31 @@ function inbox(){
        ['账单与包裹','费项','核查原因','差额上限','待抵扣','经办人','状态','操作'],rows,
        t=>[h('div','dual',h('b','',t.invoice),h('small','',t.parcel)),label(t.fee),label(t.code),fmt(t.cap_cents),fmt(t.outstanding_cents),val(t.owner,'未认领'),tag(t.status),ticketLink(t.id)]))));
 }
+function opsPage(m){
+  const labels={queued:'排队中',running:'处理中',retry:'等待重试',failed:'未完成',done:'已完成'};
+  const attention=m.tasks.filter(t=>t.status==='failed'&&t.http_code===503);
+  const counts=m.counts;
+  const retry=t=>btn('重新排队',()=>mutate(async()=>{
+    if(!confirm('按原凭据重新处理任务 #'+t.id+'？'))return;
+    await api('/api/tasks/'+t.id+'/retry',{});
+    await go('运行监控');tell('已交给后台进程。');
+  }),'mini');
+  return h('div','',heading('运行监控','本店导入与发布任务 · '+app.user.tenant+' / '+app.user.shop,
+    btn([icon('refresh'),'刷新状态'],()=>go('运行监控'),'primary')),
+    stats([['后台进程',m.worker_alive?'在线':'失联',m.heartbeat?'心跳 '+date(m.heartbeat):'尚未上报心跳'],
+      ['排队与处理中',counts.queued+counts.running,'最久等待 '+m.oldest_seconds+' 秒'],
+      ['等待重试',counts.retry,'未完成 '+counts.failed+' 项'],
+      ['余额异常',m.anomalies,'已完成 '+counts.done+' 个任务']]),
+    (!m.worker_alive||m.anomalies||m.oldest_seconds>60||attention.length>0)?
+      note('需要检查。请核对进程心跳、超时任务和余额，确认原操作结果后再处理。','warn'):null,
+    card('最近一次成功发布',h('strong','',m.last_success?date(m.last_success):'尚未发布'),
+      meta('心跳只表示执行进程可连接数据库。输入被拒绝后请修正单据。暂时故障最多自动尝试三次，耗尽后由主管重试。')),
+    card('任务明细',meta('显示最近更新的 100 项，待人工重试优先。'),
+      formTable(['任务','类型','经办人','状态','尝试','更新时间','说明','操作'],m.tasks,r=>
+        ['#'+r.id,r.kind==='preview'?'预检':'发布',r.actor,labels[r.status],r.attempts,date(r.updated),
+         r.last_error||'—',r.batch_id?batchLink(r.batch_id,'批次 #'+r.batch_id):
+         r.status==='failed'&&r.http_code===503&&app.user.role==='supervisor'?retry(r):'—'])));
+}
 function importPage(){
   const cutoff=h('input',{type:'date',name:'as_of',required:true,value:'2026-12-18'});
   const files=h('input',{type:'file',multiple:true,accept:'.csv',name:'files'});
@@ -210,7 +237,17 @@ function importPage(){
     const form=new FormData();form.append('as_of',cutoff.value);
     if(sample)form.append('sample','true');
     else for(const file of files.files)form.append('files',file);
-    const b=await api('/api/preview',form);
+    const q=await api('/api/tasks',form);
+    tell('任务 #'+q.id+' 已受理，正在核对单据。');
+    let job;
+    for(let i=0;i<24;i++){
+      await new Promise(r=>setTimeout(r,300));
+      job=await api('/api/tasks/'+q.id);
+      if(job.status==='failed')throw new Error(job.last_error);
+      if(job.status==='done')break;
+    }
+    if(job.status!=='done'){await go('运行监控');return tell('任务仍在进行，请刷新回查。');}
+    const b=await api(pathBatch(job.batch_id));
     await go('批次记录',b.id,b);
     tell(b.active?'已定位生效中的相同批次。':b.blocked?'本批次未通过预检，请核对问题清单。':'预检完成，请复核明细。',b.blocked);
   });
@@ -310,7 +347,7 @@ function batchPage(b){
   }),'primary');
   const linked=app.desk.tickets.filter(t=>t.batch_id===b.id);
   return h('div','',btn([icon('back'),'批次记录'],()=>go('批次记录'),'ghost'),
-    heading((b.invoice||'预检结果')+'　#'+b.id,'核算截至 '+b.as_of+'　 /　账户 '+text(b.account)+'　 /　版本 '+text(b.version),tag(b.status),canPublish&&publish),
+    heading((b.invoice||'预检结果')+'　#'+b.id,'核算截至 '+b.as_of+'　 /　账户 '+text(b.account)+'　 /　版本 '+text(b.version),tag(b.status),['active','history'].includes(b.status)&&h('a',{href:pathBatch(b.id)+'/export',download:'batch-'+b.id+'.csv'},'导出收费行'),canPublish&&publish),
     h('div',{id:'conflict'}),
     b.blocked?note('本批次未通过校验，不能发布。请核对问题清单。','warn'):
       b.status==='history'?note('这是历史批次，仅供查阅。'):b.revision&&note('同号账单修订需要主管填写理由。已有核销记录时，请先处理对应资金。','warn'),
