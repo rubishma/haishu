@@ -4,7 +4,7 @@ import base64
 import csv
 import io
 import time
-from . import tasks, bridge, advice, large
+from . import tasks, bridge, advice, large, reads
 from fastapi import Body
 from fastapi.responses import StreamingResponse
 import json
@@ -125,15 +125,14 @@ def logout(req:Request,res:Response):
 
 @app.get('/api/desk')
 def desk(req:Request):
-    with connect() as c:
-        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    with reads.reader() as c:
         data=s.desk(c,identity(c,req)[0])
         return Response(json.dumps(data,default=lambda v:v.isoformat(),ensure_ascii=False,
                                    separators=(',',':'),allow_nan=False),media_type='application/json')
 
 @app.get('/api/history')
 def history(req:Request,before:int=None,limit:int=50):
-    with connect() as c:
+    with reads.reader() as c:
         return s.history(c,identity(c,req)[0],before,limit)
 
 
@@ -181,20 +180,15 @@ def batch_response(data):
 
 @app.get('/api/batches/{bid}')
 def batch(req:Request,bid:int,ticket:int=None):
-    with connect() as c:
-        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    with reads.reader() as c:
         u=identity(c,req)[0]
-        record=s.batch(c,u,bid)
-        if ticket is not None and record['payload'].get('large'):
-            job=s.tickets(c,u,ticket)
-            s.require(job['batch_id']==bid,'工单不属于此批次',404)
-            large.narrow(record['payload'],job['parcel'])
+        record=(s.batch(c,u,bid) if ticket is None else
+                large.ticket_batch(c,u,bid,s.tickets(c,u,ticket)))
         return batch_response(s.public_batch(record))
 
 @app.get('/api/tickets/{tid}')
 def ticket(req:Request,tid:int):
-    with connect() as c:
-        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    with reads.reader() as c:
         return s.detail(c,identity(c,req)[0],tid)
 
 @app.get('/api/batches/{bid}/files/{name}')
@@ -305,8 +299,7 @@ def publish(req:Request,bid:int,body:dict):
 
 @app.get('/api/tickets/{tid}/assist')
 def assistant(req:Request,tid:int,mode:str='template'):
-    with connect() as c:
-        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+    with reads.reader() as c:
         u=identity(c,req)[0]
         t=s.tickets(c,u,tid)
         s.require(t['batch_state']=='active','历史工单只读')
@@ -367,5 +360,6 @@ if __name__=='__main__':
         server.run()
     finally:
         server.should_exit=True
+        reads.close()
         stop.touch()
         worker.join(timeout=15)

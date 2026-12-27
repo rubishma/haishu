@@ -75,7 +75,8 @@ def draft(x,refs,mode='template',planner=selection):
         open_cents=remaining))
 
 def explain(c,u,t,mode):
-    b=s.batch(c,u,t['batch_id'])['payload']
+    from .large import ticket_batch
+    b=ticket_batch(c,u,t['batch_id'],t)['payload']
     tables=b['tables']
     def rows(src,predicate):
         return [src+'.csv:'+str(r['_row']) for r in tables.get(src,[]) if predicate(r)]

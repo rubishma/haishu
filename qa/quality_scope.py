@@ -164,12 +164,25 @@ def run(instance, port, output):
               == [65000,65000,100,100], 'wrong summary')
         check(sorted(t['code'] for t in desk['tickets'])==['EXCESS','SHORT'], 'direction lost')
         tid = desk['tickets'][0]['id']
+        def verify_ticket(t):
+            view=call('auditor',f"{batch}?ticket={t['id']}")
+            check(view['evidence_parcel']==t['parcel'] and
+                  {r['parcel'] for r in view['tables']['invoice']}=={t['parcel']},'evidence mixed')
+            call('clerk',f"/api/tickets/{t['id']}/assist")
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(verify_ticket,desk['tickets']*4))
         for who in ('clerk2','other'):
             check(call(who,'/api/history')['batches']==[], 'history leak')
             for route in (path,original,batch+'/export',f'{batch}?ticket={tid}',f'/api/tickets/{tid}'):
                 call(who,route,status=404)
         check(call('auditor',original,raw=True)==files['invoice.csv'], 'same-shop original')
-        log('verified', batch=bid, summary=total)
+        stale=Client(port).login('clerk',keys['clerk'])
+        cookie=stale.cookies.copy()
+        stale.post('/api/logout',{})
+        stale.cookies=cookie
+        for route in ('/api/history',f'{batch}?ticket={tid}',f'/api/tickets/{tid}/assist'):
+            stale.request(route,allowed=[401])
+        log('verified', batch=bid, summary=total,revoked=3)
     finally:
         for who, client in users.items():
             if who != 'anonymous':

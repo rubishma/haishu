@@ -6,6 +6,7 @@ import io
 import re
 import shutil
 import tempfile
+import threading
 from pathlib import Path
 
 from psycopg.types.json import Jsonb
@@ -156,8 +157,39 @@ def insert_jobs(c,u,bid,acct,inv):
         (*s.scope(u),bid,acct,inv,u['name']))
 
 
+# Single-process, single-database cache of one immutable large snapshot.
+# Never cache access, payment, workflow or batch status. Recheck both the
+# ticket and the batch in the caller's transaction before every lookup.
+_snapshot=None
+_snapshot_lock=threading.Lock()
+
+
+def ticket_batch(c,u,bid,job):
+    global _snapshot
+    s.require(job['batch_id']==bid,'工单不属于此批次',404)
+    meta=c.execute("""SELECT i.id,i.tenant,i.shop,i.account,i.invoice,i.as_of,
+        i.fingerprint,i.status,i.creator,i.created,i.parent_id,p.large
+        FROM imports i JOIN import_briefs p ON p.batch_id=i.id
+        WHERE i.tenant=%s AND i.shop=%s AND i.id=%s""",(*s.scope(u),bid)).fetchone()
+    s.require(meta,'未找到该批次',404)
+    if not meta.pop('large'):
+        return s.batch(c,u,bid)
+    key=(*s.scope(u),bid,meta['created'],meta['fingerprint'])
+    with _snapshot_lock:
+        if not _snapshot or _snapshot[0]!=key:
+            _snapshot=None
+            original=s.batch(c,u,bid)['payload']
+            _snapshot=(key,original)
+        original=_snapshot[1]
+        # narrow replaces lists only. No shared container is edited.
+        data=dict(original,tables=original['tables'].copy(),results=original['results'].copy())
+        narrow(data,job['parcel'])
+    meta['payload']=data
+    return meta
+
+
 def narrow(data,parcel):
-    # This request owns a freshly decoded snapshot. Retain whole-file hashes
+    # This request owns its table and result containers. Retain whole-file hashes
     # and the control total, limiting visible rows to the requested parcel.
     tables=data['tables']
     result=data['results']

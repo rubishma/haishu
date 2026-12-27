@@ -176,8 +176,12 @@ def detail(c,u,tid):
 
 def settlement(c,u,t):
     # Keep the full immutable invoice in PostgreSQL on the single-ticket path.
-    row=c.execute("""SELECT payload->'candidates' AS candidates FROM imports
-                     WHERE tenant=%s AND shop=%s AND id=%s""",(*scope(u),t['batch_id'])).fetchone()
+    # Six-file large imports have no settlement files. Avoid decompressing
+    # their entire JSONB snapshot for the empty candidate set.
+    row=c.execute("""SELECT CASE WHEN p.large AND p.version IN ('large-1.0.0','large-1.0.1')
+                        THEN '{"receipts":[],"credits":[]}'::jsonb ELSE i.payload->'candidates' END AS candidates
+                     FROM imports i JOIN import_briefs p ON p.batch_id=i.id
+                     WHERE i.tenant=%s AND i.shop=%s AND i.id=%s""",(*scope(u),t['batch_id'])).fetchone()
     require(row,'未找到该批次',404)
     cand=row['candidates']
     a=ledger(c,t['id'])
