@@ -27,6 +27,8 @@ def atomic(c,u,key,path,body,fn):
     require(8<=len(key)<=128 and key.isascii(),'缺少有效的幂等标识',400)
     fingerprint=digest([path,body])
     c.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s,0))",('req:'+u['name']+':'+key,))
+    require(not c.execute('SELECT 1 FROM tasks WHERE actor=%s AND token=%s',(u['name'],key)).fetchone(),
+            '请求号已用于导入任务')
     old=c.execute('SELECT fingerprint,result FROM requests WHERE actor=%s AND token=%s',
                   (u['name'],key)).fetchone()
     if old:
@@ -117,7 +119,7 @@ def detail(c,u,tid):
         and (not t['line'] or r['ref_line']==t['line'])]
     return dict(ticket=t,events=events(c,u,tid),allocations=a,receipts=rs,credits=cs)
 
-def publish(c,u,bid,note):
+def publish(c,u,bid,note,hook=lambda point:None):
     allow(u,'clerk','supervisor')
     b=batch(c,u,bid,True)
     require(b['status']=='preview','只有尚未发布的有效预览可以发布')
@@ -174,6 +176,7 @@ def publish(c,u,bid,note):
                 c.execute("UPDATE jobs SET status='frozen',version=version+1 WHERE id=%s",(t['id'],))
         c.execute("UPDATE imports SET status='history' WHERE id=%s",(old['id'],))
     c.execute("UPDATE imports SET status='active' WHERE id=%s",(bid,))
+    hook('publishing')
     for key,spec in specs.items():
         tid=c.execute("""INSERT INTO jobs(tenant,shop,account,invoice,batch_id,identity_key,spec)
                        VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
