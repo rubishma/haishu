@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "differences": [],
+  "cutoff": "2026-12-27T01:46:07.904097+00:00",
+  "counts": {
+    "imports": 13,
+    "documents": 76,
+    "jobs": 6,
+    "acknowledgments": 2,
+    "allocations": 4,
+    "reversals": 1,
+    "audit": 49,
+    "requests": 15,
+    "tasks": 30
+  },
+  "hashes": {
+    "imports": "274f4b78c43cbae763f34c7b511cb2092d251c504b62c3ecbc9df8a7cf2dde6a",
+    "documents": "e0085f8097d06c7d0dfde0bfb1db3c5dfa5d934cddbd201aca6a2986f26f361c",
+    "jobs": "5efdeb944f450d3ad22e45ba84a39386b453e6356753acf6c687b30538b7652a",
+    "acknowledgments": "fb2796cf89c3c02fca99455c15b40373c01f63a13d67610ddc752a254e0f4d17",
+    "allocations": "79d919b7e698ecd8f440082d9c9e252978eb0994d647e8484f79f7a8010393c7",
+    "reversals": "509dad9f2d2e8a9317a5f842473407911aee884bcd6a644709cc6c5dbcd91a10",
+    "audit": "58a50dd984a16cdf8e4350201e02421e798825fa62ba9288dc75356f4c1c2e69",
+    "requests": "30702e6cf27455812daf05a3c5564316090008873c8f46343409fe43d715c5bc",
+    "tasks": "cb4e602af32ddde736b710f661cedc34b9a7e93a41cd1df56fccd56b2155b2d0"
+  },
+  "balances": [
+    {
+      "tenant": "T1",
+      "shop": "S1",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 600,
+      "applied": 400,
+      "outstanding": 200
+    },
+    {
+      "tenant": "T1",
+      "shop": "S2",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 600,
+      "applied": 600,
+      "outstanding": 0
+    }
+  ],
+  "last_event": [
+    {
+      "id": 51,
+      "tenant": "T1",
+      "shop": "S1",
+      "actor": "clerk",
+      "action": "publish",
+      "created": "2026-12-27 01:45:31.968237+00:00"
+    }
+  ],
+  "elapsed_ms": 219
+}
