@@ -2,7 +2,7 @@
 const root = document.querySelector('#app'), message = document.querySelector('#message');
 const app = { user:null, csrf:'', screen:'工单台', desk:null, id:null, epoch:0, busy:false, cache:new Map() };
 const roles = {clerk:'跟单员',supervisor:'主管',finance:'财务',auditor:'审计员'};
-const actions = {export:'导出收费行',retry:'重新排队',snapshot:'修订快照',carry:'延续工单',replay:'复用批次',create:'创建工单',claim:'认领工单',note:'保存备注',submit:'提交审核',return:'退回补证',approve:'批准回执',exclude:'排除异常',apply:'确认核销',reverse:'撤销核销',publish:'发布批次',preview:'预检单据',login:'登录',logout:'退出'};
+const actions = {sheet_push:'模拟同步',sheet_check:'模拟回查',sheet_note:'模拟表备注',export:'导出收费行',retry:'重新排队',snapshot:'修订快照',carry:'延续工单',replay:'复用批次',create:'创建工单',claim:'认领工单',note:'保存备注',submit:'提交审核',return:'退回补证',approve:'批准回执',exclude:'排除异常',apply:'确认核销',reverse:'撤销核销',publish:'发布批次',preview:'预检单据',login:'登录',logout:'退出'};
 const states = {open:'待认领',claimed:'跟进中',submitted:'待审核',approved:'待抵扣',partial:'部分抵扣',closed:'已结清',excluded:'已排除',frozen:'冻结复核',blocked:'发布受阻',preview:'待发布',active:'当前生效',history:'历史版本'};
 const labels = {SHARED_PROOF:'结算凭证重复',OVER_CREDIT:'超额待查',CORRECTION_PENDING:'更正待核实',credits:'贷项',receipts:'回执',alternative:'更正映射',reversals:'冲回',BASE:'基础费',REMOTE:'偏远费',OK:'相符',EXCESS:'疑似多收',SHORT:'少收待查',AMBIGUOUS:'关联有歧义',RATE_OVERLAP:'价卡重叠',RATE_MISSING:'缺价卡',ZONE_MISSING:'缺区域依据',UNMATCHED:'无法匹配',CLAUSE_MISSING:'缺条款',CORRECTED:'补发更正',PARCEL:'包裹号',TRACK:'追踪号',UNASSIGNED_CREDIT:'待认领贷项',REVISION_PENDING:'待确认修订',DISPATCHED:'已出库',DISPATCH_LATE:'逾期出库',PARTIAL:'部分出库',NO_DEADLINE:'缺截止时间',CANCELLED:'已取消',VERIFY_WAREHOUSE:'待核实仓单'};
 const names = {orders:'订单',parcels:'包裹',items:'订单行分配',rates:'合同价卡',invoice:'运费账单',controls:'控制合计',receipts:'认可回执',credits:'贷项',reversals:'撤销记录',tracking:'追踪历史',alternative:'补发更正'};
@@ -130,7 +130,7 @@ function loginPage(){
     });
   }},h('div','overline','海枢工作台'),h('h1','','登录'),meta('使用已分配的模拟账号进入本地工作区。'),
      field('账号',name),field('密码',pwd),h('button',{type:'submit',class:'primary wide'},'登录工作台'),
-     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase4/登录说明.txt')));
+     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase5/登录说明.txt')));
   root.replaceChildren(h('main','auth',h('div','authbox',
     h('div','pitch',tpl('brand'),h('div','',h('h2','','运费核查与结算'),h('p','','从包裹、价卡到每一笔抵扣。')),tpl('art'),h('small','','本机模拟环境　/　仅限合成单据')),
     form)));
@@ -414,6 +414,7 @@ function ticketPage(data,b){
    stats([['差额上限',fmt(t.cap_cents)],['已批准',fmt(t.confirmed_cents)],['实际核销',fmt(t.applied_cents)],['待抵扣',fmt(t.outstanding_cents)]]),
    h('div','cols ticket',
     h('div','facts',card('核查事项',h('strong','',label(t.code)),h('p','',text(t.reason)),meta('关联行　'+arr(t.lines).join('、')+'　 /　回执 '+text(t.receipt)+'　 /　凭证 '+text(t.proof))),
+     assistPane(t,b),
      data.allocations.length>0&&card('实际核销',formTable(['贷项','金额','经办人','凭证','状态'],data.allocations,a=>[a.credit,fmt(a.amount_cents),a.actor,a.proof,a.reversed?'已撤销':'已核销'])),
      evidence(b,t)),
     h('div','actions',decide(data,b),card('跟进时间线',timeline(data.events)))));

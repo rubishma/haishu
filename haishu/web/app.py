@@ -4,7 +4,7 @@ import base64
 import csv
 import io
 import time
-from . import tasks, bridge
+from . import tasks, bridge, advice
 import hashlib
 import secrets
 import hmac
@@ -223,6 +223,16 @@ def publish(req:Request,bid:int,body:dict):
         s.require(valid(note) and not set(body)-{'note'},'请核对修订说明',400)
         result=tasks.enqueue(c,u,req.headers.get('Idempotency-Key',''),'publish',dict(id=bid,note=note.strip()))
     return wait_result(req,result['id'])
+
+@app.get('/api/tickets/{tid}/assist')
+def assistant(req:Request,tid:int,mode:str='template'):
+    with connect() as c:
+        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        u=identity(c,req)[0]
+        t=s.tickets(c,u,tid)
+        s.require(t['batch_state']=='active','历史工单只读')
+        s.require(mode in advice.MODES,'不支持该模式',400)
+        return dict(version=t['version'],sync=bridge.view(c,t),**advice.explain(c,u,t,mode))
 
 @app.post('/api/tickets/{tid}/bridge/{action}')
 def sheet(req:Request,tid:int,action:str,body:dict):
