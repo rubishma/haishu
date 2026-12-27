@@ -138,6 +138,22 @@ def insert_jobs(c,u,bid,acct,inv):
         (*s.scope(u),bid,acct,inv,u['name']))
 
 
+def narrow(data,parcel):
+    # This request owns a freshly decoded snapshot. Retain whole-file hashes
+    # and the control total, limiting visible rows to the requested parcel.
+    tables=data['tables']
+    result=data['results']
+    for name in ('items','parcels','invoice'):
+        tables[name]=[r for r in tables[name] if r['parcel']==parcel]
+    for name in ('charges','findings'):
+        result[name]=[r for r in result[name] if r['parcel']==parcel]
+    orders={(r['order_id'],r['item']) for r in tables['items']}
+    for bucket,name in [(tables,'orders'),(result,'fulfillment')]:
+        bucket[name]=[r for r in bucket[name] if (r['order_id'],r['item']) in orders]
+    data['tickets']=[t for t in data['tickets'] if t['parcel']==parcel]
+    data['evidence_parcel']=parcel
+
+
 def source(c,u,bid):
     return c.execute("""SELECT x.id FROM large_uploads x JOIN imports b ON x.batch_id=b.id
         WHERE x.tenant=%s AND x.shop=%s AND x.batch_id=%s AND b.payload->>'large_source'=x.id::text""",

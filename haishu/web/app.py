@@ -180,9 +180,16 @@ def batch_response(data):
     return JSONResponse({k:v.isoformat() if isinstance(v,date) else v for k,v in data.items()})
 
 @app.get('/api/batches/{bid}')
-def batch(req:Request,bid:int):
+def batch(req:Request,bid:int,ticket:int=None):
     with connect() as c:
-        return batch_response(s.public_batch(s.batch(c,identity(c,req)[0],bid)))
+        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        u=identity(c,req)[0]
+        record=s.batch(c,u,bid)
+        if ticket is not None and record['payload'].get('large'):
+            job=s.tickets(c,u,ticket)
+            s.require(job['batch_id']==bid,'工单不属于此批次',404)
+            large.narrow(record['payload'],job['parcel'])
+        return batch_response(s.public_batch(record))
 
 @app.get('/api/tickets/{tid}')
 def ticket(req:Request,tid:int):

@@ -50,7 +50,19 @@ function log(step,fields){
     });
     await measure('ticket',async()=>{
       const row=page.locator('tr').filter({hasText:'SC1000000-61227'}).first();
-      await row.locator('button,a').first().click();
+      const [evidence]=await Promise.all([
+        page.waitForResponse(r=>/\/api\/batches\/\d+\?ticket=/.test(r.url())),
+        row.locator('button,a').first().click()
+      ]);
+      const sample=await evidence.json();
+      assert.equal(sample.counts.invoice,1000000);
+      assert.equal(sample.results.findings.length,1);
+      assert.equal(sample.tables.invoice.length,1);
+      assert.equal(sample.tables.parcels.length,1);
+      assert.equal(sample.tables.invoice[0].parcel,sample.evidence_parcel);
+      assert.equal(sample.tables.parcels[0].parcel,sample.evidence_parcel);
+      assert.equal(sample.results.charges[0].row,sample.tables.invoice[0]._row);
+      assert.equal(sample.rate_rows[sample.evidence_parcel],2);
       await heading('工单 #');
       await page.getByText(/账单 SC1000000-61227/).first().waitFor();
     });

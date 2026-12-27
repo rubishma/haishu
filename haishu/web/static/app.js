@@ -158,13 +158,13 @@ async function go(screen,id=null,ready=null) {
   history.replaceState(null,'',url);
   const content=shell();
   try {
-    const desk=await api('/api/desk');
+    const desk=screen==='工单台'&&id!=null?null:await api('/api/desk');
     if(epoch!==app.epoch)return;
     app.desk=desk;
     let page;
     if(screen==='工单台'&&id!=null){
       const data=await api(pathTicket(id));
-      const b=await api(pathBatch(data.ticket.batch_id));
+      const b=await api(pathBatch(data.ticket.batch_id)+'?ticket='+esc(data.ticket.id));
       page=ticketPage(data,b);
     }else if(screen==='批次记录'&&id!=null)page=batchPage(ready||await api(pathBatch(id)));
     else if(screen==='导入单据')page=importPage();
@@ -337,7 +337,7 @@ function evidence(b,t){
   const rates=(b.tables?.rates||[]).filter(v=>refs.has(v._row));
   return h('div','',
     card('逐包核算',meta('单位 USD。按出库日匹配价卡，实收减应计为差额。'),
-      b.large&&meta('大单仅展示异常关联明细。核对整单请下载原件和导出表。'),
+      b.large&&meta('大单展示异常关联明细，工单页限当前包裹。核对整单请下载原件和导出表。'),
       (!b.large||t)&&findings.length>0&&row(...[...new Set(findings.map(r=>r.parcel+' · 价卡 '+text(r.rate)+' · 区域凭证 '+text(r.zone_proof)+' · 条款 '+text(r.clause)))].map(t=>h('span','tag',t))),
       formTable(['包裹','费项','出库日','实收','应计','差额','判断','账单行'],findings,r=>
        [r.parcel,label(r.fee),r.ship_day,fmt(r.actual_cents),fmt(r.due_cents),fmt(r.delta_cents),label(r.code),arr(r.lines).join('、')]),
