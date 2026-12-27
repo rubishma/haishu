@@ -61,10 +61,12 @@ CREATE OR REPLACE FUNCTION protect_funds() RETURNS trigger LANGUAGE plpgsql AS $
 DECLARE s record;
 BEGIN
  SELECT * INTO STRICT s FROM jobs WHERE id=NEW.job_id FOR UPDATE;
+ IF NOT EXISTS (SELECT 1 FROM members WHERE name=NEW.actor AND tenant=s.tenant AND shop=s.shop)
+     THEN RAISE EXCEPTION 'invalid actor' USING ERRCODE='23514'; END IF;
  IF TG_TABLE_NAME='acknowledgments' THEN
    IF s.status<>'submitted' OR s.submitter IS NULL OR NEW.actor=s.submitter OR
       (SELECT role FROM members WHERE name=NEW.actor)<>'supervisor' OR
-      NEW.accepted>(s.spec->>'cap_cents')::bigint THEN RAISE EXCEPTION 'invalid approval' USING ERRCODE='23514'; END IF;
+      NEW.accepted<>(s.spec->>'cap_cents')::bigint THEN RAISE EXCEPTION 'invalid approval' USING ERRCODE='23514'; END IF;
  ELSE
    IF s.status NOT IN ('approved','partial') OR
       (SELECT role FROM members WHERE name=NEW.actor)<>'finance' OR
@@ -77,6 +79,15 @@ DROP TRIGGER IF EXISTS check_ack ON acknowledgments;
 CREATE TRIGGER check_ack BEFORE INSERT ON acknowledgments FOR EACH ROW EXECUTE FUNCTION protect_funds();
 DROP TRIGGER IF EXISTS check_apply ON allocations;
 CREATE TRIGGER check_apply BEFORE INSERT ON allocations FOR EACH ROW EXECUTE FUNCTION protect_funds();
+CREATE OR REPLACE FUNCTION protect_reversal() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF NOT EXISTS (SELECT 1 FROM allocations a JOIN members m ON m.tenant=a.tenant AND m.shop=a.shop
+     WHERE a.id=NEW.allocation_id AND m.name=NEW.actor AND m.role='finance')
+     THEN RAISE EXCEPTION 'invalid reversal' USING ERRCODE='23514'; END IF;
+ RETURN NEW;
+END $;
+DROP TRIGGER IF EXISTS check_reverse ON reversals;
+CREATE TRIGGER check_reverse BEFORE INSERT ON reversals FOR EACH ROW EXECUTE FUNCTION protect_reversal();
 GRANT USAGE ON SCHEMA public TO hs_app;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO hs_app;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO hs_app;
