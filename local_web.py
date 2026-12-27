@@ -23,14 +23,8 @@ def run(*args, **kw):
 
 def install():
     vp=WORK/'venv'/'Scripts'/'python.exe'
-    if not vp.is_file():
-        run(sys.executable,'-m','venv',WORK/'venv')
-    if not (WORK/'installed').exists():
-        run(vp,'-m','pip','--disable-pip-version-check','install','--only-binary=:all:',
-            '--index-url','https://pypi.org/simple','-r',ROOT/'requirements-web.txt')
-        (WORK/'installed').touch()
-    if not (BIN/'postgres.exe').is_file():
-        run(sys.executable,ROOT/'tools'/'fetch_pg.py')
+    if not vp.is_file() or not (BIN/'postgres.exe').is_file() or not (WORK/'installed').is_file():
+        raise RuntimeError('缺少本机运行环境。请按第四阶段手册使用 tools/install_local.py 从已验证的本地副本安装。')
     return vp
 
 def occupied(port):
@@ -98,13 +92,15 @@ def cluster(home, port, stop=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['init','start','stop','db','stop-db'])
-    parser.add_argument('--instance',default='phase3')
-    parser.add_argument('--pg-port',type=int,default=55437)
-    parser.add_argument('--port',type=int,default=8731)
+    parser.add_argument('--instance',default='phase4')
+    parser.add_argument('--pg-port',type=int,default=55450)
+    parser.add_argument('--port',type=int,default=8750)
     parser.add_argument('--open',action='store_true')
     args=parser.parse_args()
     if not args.instance.isascii() or not args.instance.isalnum():
         parser.error('Only ASCII letters and digits in instance name')
+    if args.instance.lower()=='phase3':
+        parser.error('Use the phase3 release to manage the original demo')
     home=ROOT/'runs'/args.instance
     if args.action in ('db','stop-db'):
         cluster(home,args.pg_port,args.action=='stop-db')
@@ -129,7 +125,7 @@ if __name__=='__main__':
             (home/f'stop-{launch}').touch()
             for _ in range(100):
                 time.sleep(.15)
-                if not running():
+                if not occupied(args.port) and not running():
                     break
             else:
                 raise RuntimeError('HTTP 未停止，请查看实例日志')

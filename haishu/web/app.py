@@ -1,5 +1,10 @@
 """Loopback HTTP boundary. Each mutation and its idempotency record share one transaction."""
 import os
+import base64
+import csv
+import io
+import time
+from . import tasks
 import hashlib
 import secrets
 import hmac
@@ -31,7 +36,7 @@ async def boundary(req,call_next):
         return error(403,'请从本机工作台操作')
     if req.method=='POST':
         size=h.get('content-length','')
-        limit=9*1024*1024 if req.url.path=='/api/preview' else 16384
+        limit=9*1024*1024 if req.url.path in ('/api/preview','/api/tasks') else 16384
         if 'transfer-encoding' in h or not size.isdecimal() or len(size)>9 or int(size)>limit:
             return error(413,'请求超出大小限制')
     res=await call_next(req)
@@ -138,6 +143,58 @@ def document(req:Request,bid:int,name:str):
         return Response(row['raw'],media_type='application/octet-stream',
                         headers={'Content-Disposition':f'attachment; filename="{name}"'})
 
+@app.get('/api/batches/{bid}/export')
+def export(req:Request,bid:int):
+    with connect() as c:
+        u=identity(c,req)[0]
+        b=s.batch(c,u,bid)
+        s.require(b['status'] in ('history','active'),'仅可导出已发布或历史账单')
+        buf=io.StringIO()
+        w=csv.writer(buf,quoting=csv.QUOTE_ALL)
+        w.writerow(['shop','invoice','line','parcel','fee','currency','amount_cents','as_of'])
+        def cell(value):
+            value=str(value)
+            return "'"+value if value.lstrip().startswith(('=','+','-','@')) else value
+        for r in b['payload']['results']['charges']:
+            w.writerow([u['shop'],cell(b['invoice']),cell(r['line']),cell(r['parcel']),cell(r['fee']),
+                       'USD',r['amount_cents'],b['as_of']])
+        s.save_event(c,u,'export','导出原收费行，金额单位美分',bid)
+        return Response(buf.getvalue().encode('utf-8-sig'),media_type='text/csv',
+                        headers={'Content-Disposition':f'attachment; filename="batch-{bid}.csv"'})
+
+@app.get('/api/monitor')
+def monitoring(req:Request):
+    with connect() as c:
+        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
+        return tasks.monitor(c,identity(c,req)[0])
+
+@app.get('/api/tasks/{tid}')
+def get_task(req:Request,tid:int):
+    with connect() as c:
+        return tasks.task(c,identity(c,req)[0],tid)
+
+@app.post('/api/tasks/{tid}/retry')
+def retry_task(req:Request,tid:int,body:dict):
+    with connect() as c:
+        u=identity(c,req)[0]
+        s.require(not body,'不接受任务内容修改',400)
+        return mutate(c,req,u,body,lambda:tasks.retry(c,u,tid))
+
+def wait_result(req,tid,preview=False):
+    deadline=time.monotonic()+14
+    while time.monotonic()<deadline:
+        with connect() as c:
+            u=identity(c,req)[0]
+            job=tasks.task(c,u,tid)
+            if job['status']=='done':
+                bid=job['batch_id']
+                return s.public_batch(s.batch(c,u,bid)) if preview else dict(id=bid)
+            if job['status']=='failed':
+                s.require(False,job['last_error'],job['http_code'])
+        time.sleep(.18)
+    s.require(False,'任务 #'+str(tid)+' 仍待确认，请从运行监控回查，勿重复提交',503)
+
+@app.post('/api/tasks')
 @app.post('/api/preview')
 def preview(req:Request,as_of:str=Form(...),sample:str=Form('false'),files:List[UploadFile]=File(None)):
     with connect() as c:
@@ -154,9 +211,9 @@ def preview(req:Request,as_of:str=Form(...),sample:str=Form('false'),files:List[
             raw={f.filename:f.file.read() for f in files}
         else:
             raw={p.name:p.read_bytes() for p in SAMPLE.glob('*.csv') if p.name!='alternative.csv'}
-        signature={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
-        result=mutate(c,req,u,[as_of,signature],lambda:s.preview(c,u,raw,staging.stage(raw,as_of)))
-        return s.public_batch(s.batch(c,u,result['id']))
+        body=dict(as_of=as_of,files={n:base64.b64encode(v).decode() for n,v in raw.items()})
+        result=tasks.enqueue(c,u,req.headers.get('Idempotency-Key',''),'preview',body)
+    return result if req.url.path=='/api/tasks' else wait_result(req,result['id'],True)
 
 @app.post('/api/batches/{bid}/publish')
 def publish(req:Request,bid:int,body:dict):
@@ -164,7 +221,8 @@ def publish(req:Request,bid:int,body:dict):
         u=identity(c,req)[0]
         note=body.get('note','')
         s.require(valid(note) and not set(body)-{'note'},'请核对修订说明',400)
-        return mutate(c,req,u,body,lambda:s.publish(c,u,bid,note.strip()))
+        result=tasks.enqueue(c,u,req.headers.get('Idempotency-Key',''),'publish',dict(id=bid,note=note.strip()))
+    return wait_result(req,result['id'])
 
 @app.post('/api/tickets/{tid}/{op}')
 def act(req:Request,tid:int,op:str,body:dict):
@@ -177,7 +235,7 @@ def act(req:Request,tid:int,op:str,body:dict):
         return mutate(c,req,u,body,lambda:s.change(c,u,tid,op,body))
 
 if __name__=='__main__':
-    import threading
+    import threading, subprocess, sys
     server=uvicorn.Server(uvicorn.Config(app,host='127.0.0.1',port=PORT,access_log=False,proxy_headers=False))
     def watch():
         flag=HOME/('stop-'+os.environ['HS_LAUNCH'])
@@ -188,4 +246,20 @@ if __name__=='__main__':
                 break
             threading.Event().wait(.35)
     threading.Thread(target=watch,daemon=True).start()
-    server.run()
+    stop=HOME/('stop-worker-'+os.environ['HS_LAUNCH'])
+    def supervise():
+        while not server.should_exit:
+            with (HOME/'worker.log').open('ab') as log:
+                p=subprocess.Popen([sys.executable,'-B','-m','haishu.web.tasks'],stdin=subprocess.DEVNULL,
+                    stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                p.wait()
+            if not server.should_exit:
+                time.sleep(1)
+    worker=threading.Thread(target=supervise,daemon=True)
+    worker.start()
+    try:
+        server.run()
+    finally:
+        server.should_exit=True
+        stop.touch()
+        worker.join(timeout=15)
