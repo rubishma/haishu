@@ -62,14 +62,9 @@ def enqueue(c,u,key,kind,payload):
         cached=completed_preview(c,dict(tenant=u['tenant'],shop=u['shop'],kind=kind,
                                         payload=payload,signature=signature))
         if cached:
-            # No work to enqueue. The durable receipt and audit entry commit
-            # together, referring to the immutable input already on file.
-            s.save_event(c,u,'replay','原件、时点和规则完全相同，复用已核验批次',cached['id'])
-            receipt=dict(_rules=RULE_STAMP,as_of=payload['as_of'],reused=cached['id'])
-            return c.execute('''INSERT INTO tasks(tenant,shop,actor,kind,token,signature,
-                                payload,status,http_code,batch_id)
-                                VALUES(%s,%s,%s,%s,%s,%s,%s,'done',200,%s) RETURNING id''',
-                (*s.scope(u),u['name'],kind,key,signature,Jsonb(receipt),cached['id'])).fetchone()
+            # Enqueue a reference through the same lease/retry protocol. The
+            # original successful task retains the exact bytes by signature.
+            payload=dict(_rules=RULE_STAMP,as_of=payload['as_of'],reused=cached['id'])
     return c.execute("""INSERT INTO tasks(tenant,shop,actor,kind,token,signature,payload)
         VALUES(%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (*s.scope(u),u['name'],kind,key,signature,Jsonb(payload))).fetchone()
@@ -130,7 +125,18 @@ def once(hook=lambda point:None,seconds=LEASE):
         hook('claim')
         payload=job['payload']
         if job['kind']=='preview':
-            raw={k:base64.b64decode(v,validate=True) for k,v in payload['files'].items()}
+            if not replay:
+                if 'reused' in payload:
+                    # Rules may have changed between enqueue and claim. Reload
+                    # exact source bytes, never an equivalent reordered batch.
+                    with connect() as c:
+                        prior=c.execute('''SELECT payload FROM tasks WHERE tenant=%s AND shop=%s
+                            AND kind='preview' AND status='done' AND signature=%s
+                            AND payload ? 'files' ORDER BY id LIMIT 1''',
+                            (*s.scope(job),job['signature'])).fetchone()
+                    s.require(prior,'请核对原任务后重新上传')
+                    payload=prior['payload']
+                raw={k:base64.b64decode(v,validate=True) for k,v in payload['files'].items()}
             hook('read')
             if not replay:
                 data=staging.stage(raw,payload['as_of'])
