@@ -59,6 +59,17 @@ def enqueue(c,u,key,kind,payload):
             s.allow(u,'supervisor')
     elif kind=='preview':
         payload=dict(payload,_rules=RULE_STAMP)
+        cached=completed_preview(c,dict(tenant=u['tenant'],shop=u['shop'],kind=kind,
+                                        payload=payload,signature=signature))
+        if cached:
+            # No work to enqueue. The durable receipt and audit entry commit
+            # together, referring to the immutable input already on file.
+            s.save_event(c,u,'replay','原件、时点和规则完全相同，复用已核验批次',cached['id'])
+            receipt=dict(_rules=RULE_STAMP,as_of=payload['as_of'],reused=cached['id'])
+            return c.execute('''INSERT INTO tasks(tenant,shop,actor,kind,token,signature,
+                                payload,status,http_code,batch_id)
+                                VALUES(%s,%s,%s,%s,%s,%s,%s,'done',200,%s) RETURNING id''',
+                (*s.scope(u),u['name'],kind,key,signature,Jsonb(receipt),cached['id'])).fetchone()
     return c.execute("""INSERT INTO tasks(tenant,shop,actor,kind,token,signature,payload)
         VALUES(%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (*s.scope(u),u['name'],kind,key,signature,Jsonb(payload))).fetchone()

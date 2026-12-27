@@ -79,13 +79,17 @@ def sql_probe(home):
         audits = c.execute("""SELECT count(*) n FROM audit WHERE tenant=%s AND shop=%s
                               AND batch_id=%s AND action='replay'
                               AND detail LIKE '原件、时点和规则%%'""", (*scope, bid)).fetchone()['n']
+        compact = c.execute('''SELECT count(*) AS receipts, max(pg_column_size(payload)) bytes
+                    FROM tasks WHERE tenant=%s AND shop=%s AND batch_id=%s AND kind='preview'
+                    AND status='done' AND payload ? 'reused' AND NOT (payload ? 'files')''',
+                    (*scope,bid)).fetchone()
         cpu = time.process_time()
         stage_ms, data = timed(lambda: staging.stage(raw, job['as_of'].isoformat()))
         cpu_ms = round((time.process_time() - cpu) * 1000, 3)
         check(data['summary'] == job['summary'] and
               data['fingerprint'] == (job['original'] or job['fingerprint']), 'source drift')
         print(json.dumps(dict(batch=bid, raw_bytes=size, stage_wall_ms=stage_ms, stage_cpu_ms=cpu_ms,
-                              lookup_ms=replay_ms, hit=hit['id'], replay_events=audits)), flush=True)
+                              lookup_ms=replay_ms, hit=hit['id'], replay_events=audits, compact=compact)), flush=True)
 
 
 def verify_http(home, port):
