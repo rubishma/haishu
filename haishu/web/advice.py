@@ -115,7 +115,7 @@ def explain(c,u,t,mode):
     d=result['draft']
     # Separate full invoice context from the fee group and the settlement ledger.
     summary=b['summary']
-    if d['verdict']!='拒绝' and summary.get('due_cents') is not None:
+    if not b.get('large') and d['verdict']!='拒绝' and summary.get('due_cents') is not None:
         basis=rows('invoice',lambda r:True)+rows('controls',lambda r:True)
         applied_rates=set(used.values())
         due_refs=rows('rates',lambda r:r['_row'] in applied_rates)+rows('parcels',lambda r:True)+rows('alternative',mapped)

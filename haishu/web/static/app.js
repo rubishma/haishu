@@ -89,6 +89,7 @@ async function api(path,body,token) {
     headers['X-CSRF']=app.csrf;
     headers['Idempotency-Key']=token||crypto.randomUUID();
     if(body instanceof FormData)opts.body=body;
+    else if(body instanceof Blob){headers['Content-Type']='application/octet-stream';opts.body=body;}
     else{headers['Content-Type']='application/json';opts.body=JSON.stringify(body);}
   }
   let r;
@@ -229,6 +230,39 @@ function opsPage(m){
 function importPage(){
   const cutoff=h('input',{type:'date',name:'as_of',required:true,value:'2026-12-18'});
   const files=h('input',{type:'file',multiple:true,accept:'.csv',name:'files'});
+  const progress=meta('大单用六份完整 USD 模板，基础五表加 rates.csv。每份最多 128 MiB，合计 256 MiB。中断后用原账号、相同日期和原文件续传。');
+  const resume=()=>mutate(async()=>{
+    const size=1048576, selected=[...files.files], specs={};
+    if(selected.map(f=>f.name).sort().join()!=='controls.csv,invoice.csv,items.csv,orders.csv,parcels.csv,rates.csv'||
+       selected.some(f=>!f.size||f.size>128*size)||selected.reduce((n,f)=>n+f.size,0)>256*size)
+      throw new Error('请核对大单六份 CSV 的名称与容量。');
+    const part=(f,i)=>f.slice(i*size,(i+1)*size);
+    let total=0,done=0;
+    for(const f of selected){
+      progress.textContent='正在校验 '+f.name;
+      const parts=[];
+      for(let i=0;i*size<f.size;i++){
+        const hash=await crypto.subtle.digest('SHA-256',await part(f,i).arrayBuffer());
+        parts.push([...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join(''));
+        total++;
+      }
+      specs[f.name]={bytes:f.size,parts};
+    }
+    const init=await api('/api/large',{as_of:cutoff.value,files:specs});
+    const path='/api/large/'+init.id, state=await api(path);
+    for(const f of selected){
+      const seen=new Set(state.received[f.name]);
+      for(let i=0;i<specs[f.name].parts.length;i++){
+        progress.textContent='已确认 '+done+' / '+total+' 片，正在处理 '+f.name;
+        if(!seen.has(i))await api(path+'/parts/'+f.name+'/'+i,part(f,i));
+        done++;
+      }
+    }
+    progress.textContent='已收齐 '+done+' 片，正在核算。预检不会发布工单。';
+    const result=await api(path+'/finish',{});
+    await go('批次记录',result.id);
+    tell(state.batch_id?'已定位相同批次。':'大单预检完成，请复核后发布。');
+  });
   const list=h('div','files');
   files.onchange=()=>list.replaceChildren(...[...files.files].map(f=>h('span','tag',f.name)));
   const submit=sample=>mutate(async()=>{
@@ -254,7 +288,7 @@ function importPage(){
   return h('div','',heading('导入单据','预检只生成批次预览。确认发布后，异常才进入工单台。'),
     h('div','cols',card('选择本地文件',field('核算截至日',cutoff),
      h('div','upload',icon('导入单据'),h('strong','','一次选择完整的一组 CSV 文件'),meta('仅使用脱敏的合成数据。'),files,list),
-     btn('预检所选文件',()=>submit(false),'primary')),
+     btn('预检所选文件',()=>submit(false),'primary'),progress,btn('分片上传 / 续传',resume)),
     h('div','',card('内置样本',h('b','','H1001　两包商品，四行收费'),meta('以当前核算截至日试算模拟账单。不会读取上面选中的文件。'),btn('预检模拟样本',()=>submit(true))),
       card('文件准备',meta('基础单据'),h('code','','orders.csv、parcels.csv、items.csv、invoice.csv、controls.csv'),meta('计价、回执与抵扣'),h('code','','rates.csv、receipts.csv、credits.csv')))));
 }
@@ -303,7 +337,8 @@ function evidence(b,t){
   const rates=(b.tables?.rates||[]).filter(v=>refs.has(v._row));
   return h('div','',
     card('逐包核算',meta('单位 USD。按出库日匹配价卡，实收减应计为差额。'),
-      findings.length>0&&row(...[...new Set(findings.map(r=>r.parcel+' · 价卡 '+text(r.rate)+' · 区域凭证 '+text(r.zone_proof)+' · 条款 '+text(r.clause)))].map(t=>h('span','tag',t))),
+      b.large&&meta('大单仅展示异常关联明细。核对整单请下载原件和导出表。'),
+      (!b.large||t)&&findings.length>0&&row(...[...new Set(findings.map(r=>r.parcel+' · 价卡 '+text(r.rate)+' · 区域凭证 '+text(r.zone_proof)+' · 条款 '+text(r.clause)))].map(t=>h('span','tag',t))),
       formTable(['包裹','费项','出库日','实收','应计','差额','判断','账单行'],findings,r=>
        [r.parcel,label(r.fee),r.ship_day,fmt(r.actual_cents),fmt(r.due_cents),fmt(r.delta_cents),label(r.code),arr(r.lines).join('、')]),
       h('details','',h('summary','','展开适用价卡与条款'),

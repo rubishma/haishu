@@ -46,7 +46,10 @@ def audit(root, run):
         original = json.loads(z.read('manifest.json'))['report']
         check(result['ok'] and not result['differences'] and all(result[k]==v for k,v in original.items()), 'restored fields')
         tables = {}
-        check(len(result['hashes'])==11, 'business table count')
+        expected = 13 if 'large_uploads' in result['counts'] else 11
+        check(len(result['hashes'])==expected, 'business table count')
+        if expected==13:
+            check(result['counts']['large_uploads']==result['counts']['large_parts']==0,'legacy fixture scope')
         for k,d in result['hashes'].items():
             raw = z.read(k+'.copy')
             check(sha(raw)==d and len(raw.splitlines())==result['counts'][k], k)

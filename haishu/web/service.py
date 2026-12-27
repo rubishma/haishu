@@ -136,11 +136,32 @@ def events(c,u,tid=None):
                         WHERE tenant=%s AND shop=%s"""+filt+' ORDER BY id DESC'+('' if tid else ' LIMIT 500'),
                      (*scope(u),tid) if tid is not None else scope(u)).fetchall()
 
+def summaries(c,u,before=None,limit=None):
+    # The projection holds only immutable fields. Status and scope remain live.
+    query="""SELECT i.id,i.account,i.invoice,i.as_of,i.created,i.status,i.parent_id,
+                    p.summary,p.issues,p.blocked,p.version,p.revision,p.large
+             FROM imports i JOIN import_briefs p ON p.batch_id=i.id
+             WHERE i.tenant=%s AND i.shop=%s"""
+    params=scope(u)
+    if before is not None:
+        query+=' AND i.id<%s'
+        params+=(before,)
+    query+=' ORDER BY i.id DESC'
+    if limit is not None:
+        query+=' LIMIT %s'
+        params+=(limit,)
+    return c.execute(query,params).fetchall()
+
+
+def history(c,u,before=None,limit=50):
+    require(before is None or (type(before) is int and 0<before<2**63),'无效批次游标',400)
+    require(type(limit) is int and 1<=limit<=200,'每页请指定 1 至 200 条',400)
+    rows=summaries(c,u,before,limit+1)
+    return dict(batches=rows[:limit],next_before=rows[limit-1]['id'] if len(rows)>limit else None)
+
+
 def desk(c,u):
-    batches=c.execute("""SELECT id,account,invoice,as_of,created,status,parent_id,
-          payload->'summary' AS summary,payload->'issues' AS issues,payload->'blocked' AS blocked,
-          payload->>'version' AS version,payload->'revision' AS revision
-          FROM imports WHERE tenant=%s AND shop=%s ORDER BY id DESC""",scope(u)).fetchall()
+    batches=summaries(c,u)
     return dict(batches=batches,tickets=tickets(c,u),events=events(c,u))
 
 def ledger(c,tid):
@@ -172,10 +193,13 @@ def publish(c,u,bid,note,hook=lambda point:None):
     require(b['status']=='preview','只有尚未发布的有效预览可以发布')
     acct,inv=b['account'],b['invoice']
     c.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,1))',(digest([*scope(u),acct,inv]),))
-    old=c.execute("""SELECT id,as_of FROM imports WHERE tenant=%s AND shop=%s AND account=%s
+    old=c.execute("""SELECT id,as_of,payload->'large' AS large FROM imports
+                    WHERE tenant=%s AND shop=%s AND account=%s
                     AND invoice=%s AND status='active' FOR UPDATE""",(*scope(u),acct,inv)).fetchone()
     require(b['parent_id']==(old['id'] if old else None),'预检后基准已变更，请重新核对')
-    specs={s['key']:s for s in b['payload']['tickets']}
+    is_large=b['payload'].get('large',False)
+    require(not old or not (is_large or old['large']),'大单与现有账单之间的修订需要人工复核')
+    specs={s['key']:s for s in b['payload'].get('tickets',[])}
     if old:
         allow(u,'supervisor')
         require(note,'修订需要说明理由',400)
@@ -245,6 +269,10 @@ def publish(c,u,bid,note,hook=lambda point:None):
         c.execute("UPDATE imports SET status='history' WHERE id=%s",(old['id'],))
     c.execute("UPDATE imports SET status='active' WHERE id=%s",(bid,))
     hook('publishing')
+    if is_large:
+        from . import large
+        large.insert_jobs(c,u,bid,acct,inv)
+        specs.clear()
     for key,spec in specs.items():
         tid=c.execute("""INSERT INTO jobs(tenant,shop,account,invoice,batch_id,identity_key,spec)
                        VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id""",

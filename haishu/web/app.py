@@ -4,7 +4,10 @@ import base64
 import csv
 import io
 import time
-from . import tasks, bridge, advice
+from . import tasks, bridge, advice, large
+from fastapi import Body
+from fastapi.responses import StreamingResponse
+import json
 import hashlib
 import secrets
 import hmac
@@ -37,6 +40,12 @@ async def boundary(req,call_next):
     if req.method=='POST':
         size=h.get('content-length','')
         limit=9*1024*1024 if req.url.path in ('/api/preview','/api/tasks') else 16384
+        if req.url.path=='/api/large':
+            limit=65536
+        elif req.url.path.startswith('/api/large/') and '/parts/' in req.url.path:
+            limit=large.CHUNK
+            if h.get('content-type')!='application/octet-stream':
+                return error(415,'请使用二进制分片')
         if 'transfer-encoding' in h or not size.isdecimal() or len(size)>9 or int(size)>limit:
             return error(413,'请求超出大小限制')
     res=await call_next(req)
@@ -118,7 +127,53 @@ def logout(req:Request,res:Response):
 def desk(req:Request):
     with connect() as c:
         c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')
-        return s.desk(c,identity(c,req)[0])
+        data=s.desk(c,identity(c,req)[0])
+        return Response(json.dumps(data,default=lambda v:v.isoformat(),ensure_ascii=False,
+                                   separators=(',',':'),allow_nan=False),media_type='application/json')
+
+@app.get('/api/history')
+def history(req:Request,before:int=None,limit:int=50):
+    with connect() as c:
+        return s.history(c,identity(c,req)[0],before,limit)
+
+
+def upload_actor(c,req):
+    u=identity(c,req)[0]
+    s.allow(u,'clerk','supervisor')
+    return u
+
+
+@app.post('/api/large')
+def start_large(req:Request,body:dict):
+    with connect() as c:
+        u=upload_actor(c,req)
+        large.manifest(body)
+        return mutate(c,req,u,body,lambda:large.begin(c,u,body))
+
+
+@app.get('/api/large/{uid}')
+def progress(req:Request,uid:int):
+    with connect() as c:
+        return large.status(c,large.session(c,upload_actor(c,req),uid))
+
+
+@app.post('/api/large/{uid}/parts/{name}/{part}')
+def put_part(req:Request,uid:int,name:str,part:int,raw:bytes=Body(...,media_type='application/octet-stream')):
+    with connect() as c:
+        u=upload_actor(c,req)
+        row=large.session(c,u,uid,True)
+        digest=hashlib.sha256(raw).hexdigest()
+        return mutate(c,req,u,dict(digest=digest),lambda:large.add(c,row,name,part,raw,digest))
+
+
+@app.post('/api/large/{uid}/finish')
+def finish_large(req:Request,uid:int,body:dict):
+    with connect() as c:
+        u=upload_actor(c,req)
+        s.require(not body,'不接受更改清单',400)
+        row=large.session(c,u,uid,True)
+        return mutate(c,req,u,body,lambda:large.finish(c,u,row))
+
 
 def batch_response(data):
     # The payload came from JSONB. Only database metadata needs date conversion.
@@ -143,6 +198,11 @@ def document(req:Request,bid:int,name:str):
         row=c.execute("""SELECT d.raw FROM documents d JOIN imports b ON b.id=d.batch_id
                      WHERE b.id=%s AND d.name=%s AND b.tenant=%s AND b.shop=%s""",
                      (bid,name,*s.scope(u))).fetchone()
+        if not row and name in large.NAMES:
+            source=large.source(c,u,bid)
+            if source:
+                return StreamingResponse(large.download(source['id'],name),media_type='application/octet-stream',
+                        headers={'Content-Disposition':f'attachment; filename="{name}"'})
         s.require(row,'未找到原件',404)
         return Response(row['raw'],media_type='application/octet-stream',
                         headers={'Content-Disposition':f'attachment; filename="{name}"'})
@@ -151,6 +211,14 @@ def document(req:Request,bid:int,name:str):
 def export(req:Request,bid:int):
     with connect() as c:
         u=identity(c,req)[0]
+        source=large.source(c,u,bid)
+        if source:
+            record=c.execute('SELECT status,as_of FROM imports WHERE id=%s AND tenant=%s AND shop=%s',
+                             (bid,*s.scope(u))).fetchone()
+            s.require(record['status'] in ('active','history'),'仅可导出已发布或历史账单')
+            s.save_event(c,u,'export','导出分片原收费行，金额单位美分',bid)
+            return StreamingResponse(large.download(source['id'],'invoice.csv',(u['shop'],record['as_of'])),
+                    media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="batch-{bid}.csv"'})
         b=s.batch(c,u,bid)
         s.require(b['status'] in ('history','active'),'仅可导出已发布或历史账单')
         buf=io.StringIO()

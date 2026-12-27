@@ -1,5 +1,6 @@
 """Durable work queue: short claims, fenced execution, one commit per visible result."""
 import base64
+import hashlib
 import os
 import secrets
 import time
@@ -9,11 +10,35 @@ import psycopg
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from . import service as s, staging
-from .db import connect, HOME
+from .db import connect, HOME, HERE
 
 FIELDS='id,kind,actor,status,attempts,last_error,http_code,batch_id,created,updated'
 LIMIT=3
 LEASE=8
+
+
+def rule_stamp():
+    # A code change or old unmarked task forces full staging. Nothing here
+    # depends on customer data, a running connection, or an in-memory ledger.
+    paths=[HERE.parent/name for name in ('__init__.py','ingest.py','pricing.py','finance.py')]
+    return s.digest([hashlib.sha256(path.read_bytes()).hexdigest() for path in paths+[HERE/'staging.py']])
+
+
+RULE_STAMP=rule_stamp()
+
+
+def completed_preview(c,job):
+    # Signature covers as_of and every byte of each named attachment. Never
+    # reuse a pending preview: its parent may have moved since validation.
+    if job['kind']!='preview' or job['payload'].get('_rules')!=RULE_STAMP:
+        return None
+    return c.execute("""SELECT i.id FROM tasks t JOIN imports i
+        ON (i.tenant,i.shop,i.id)=(t.tenant,t.shop,t.batch_id)
+        WHERE t.tenant=%s AND t.shop=%s AND t.signature=%s
+        AND t.kind='preview' AND t.status='done' AND t.payload->>'_rules'=%s
+        AND i.status IN ('active','history') AND i.payload->>'version'=%s
+        ORDER BY t.id DESC LIMIT 1""",
+        (*s.scope(job),job['signature'],RULE_STAMP,staging.VERSION)).fetchone()
 
 def enqueue(c,u,key,kind,payload):
     s.allow(u,'clerk','supervisor')
@@ -27,9 +52,13 @@ def enqueue(c,u,key,kind,payload):
     s.require(not c.execute('SELECT 1 FROM requests WHERE actor=%s AND token=%s',(u['name'],key)).fetchone(),
               '请求号已用于其他操作')
     if kind=='publish':
-        b=s.batch(c,u,payload['id'])
+        b=c.execute('SELECT parent_id,status FROM imports WHERE tenant=%s AND shop=%s AND id=%s',
+                    (*s.scope(u),payload['id'])).fetchone()
+        s.require(b,'未找到该批次',404)
         if b['parent_id'] and b['status']=='preview':
             s.allow(u,'supervisor')
+    elif kind=='preview':
+        payload=dict(payload,_rules=RULE_STAMP)
     return c.execute("""INSERT INTO tasks(tenant,shop,actor,kind,token,signature,payload)
         VALUES(%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (*s.scope(u),u['name'],kind,key,signature,Jsonb(payload))).fetchone()
@@ -82,6 +111,7 @@ def claim(c,seconds=LEASE):
 def once(hook=lambda point:None,seconds=LEASE):
     with connect() as c:
         job=claim(c,seconds)
+        replay=completed_preview(c,job) if job else None
     if not job:
         return False
     tid=job['id']
@@ -91,7 +121,8 @@ def once(hook=lambda point:None,seconds=LEASE):
         if job['kind']=='preview':
             raw={k:base64.b64decode(v,validate=True) for k,v in payload['files'].items()}
             hook('read')
-            data=staging.stage(raw,payload['as_of'])
+            if not replay:
+                data=staging.stage(raw,payload['as_of'])
             hook('calculated')
         with connect() as c:
             locked=c.execute("""SELECT id FROM tasks WHERE id=%s AND status='running' AND lease=%s
@@ -101,7 +132,12 @@ def once(hook=lambda point:None,seconds=LEASE):
             u=c.execute('SELECT name,role,tenant,shop FROM members WHERE name=%s',(job['actor'],)).fetchone()
             s.require(u and s.scope(u)==s.scope(job),'授权范围已改变',403)
             s.allow(u,'clerk','supervisor')
-            if job['kind']=='preview':
+            if replay:
+                # The same lease fence and current membership checks protect
+                # the replay receipt and audit event as a fresh calculation.
+                s.save_event(c,u,'replay','原件、时点和规则完全相同，复用已核验批次',replay['id'])
+                result=replay
+            elif job['kind']=='preview':
                 result=s.preview(c,u,raw,data)
             else:
                 result=s.publish(c,u,payload['id'],payload['note'],hook=hook)

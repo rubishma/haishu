@@ -38,6 +38,8 @@ def init():
         c.execute((HERE/'schema.sql').read_text(encoding='utf-8'))
         c.execute((HERE/'migration4.sql').read_text(encoding='utf-8'))
         c.execute((HERE/'migration5.sql').read_text(encoding='utf-8'))
+        c.execute((HERE/'migration6.sql').read_text(encoding='utf-8'))
+        c.execute((HERE/'speed.sql').read_text(encoding='utf-8'))
         if not keys.exists():
             if c.execute('SELECT 1 FROM members').fetchone():
                 raise RuntimeError('本地账号文件缺失，未覆盖已有身份')

@@ -10,12 +10,13 @@ from .db import connect,ROOT
 
 RUN=ROOT/'runs'
 STORE=RUN/'backups'
-CURRENT=5
-EXTRA={'tasks':4,'sync_links':5,'mock_sheet':5}
+CURRENT=6
+EXTRA={'tasks':4,'sync_links':5,'mock_sheet':5,'large_uploads':6,'large_parts':6}
 
 ORDER={'imports':'id','documents':'batch_id,name','jobs':'id','acknowledgments':'job_id',
        'allocations':'id','reversals':'allocation_id','audit':'id','requests':'actor,token','tasks':'id',
-       'sync_links':'job_id','mock_sheet':'business_key'}
+       'sync_links':'job_id','mock_sheet':'business_key',
+       'large_uploads':'id','large_parts':'upload_id,name,part'}
 
 def require(ok,msg):
     if not ok:
@@ -38,13 +39,15 @@ def schema(c):
     if not c.execute("SELECT to_regclass('public.schema_migrations') t").fetchone()['t']:
         return 3
     ver=c.execute('SELECT max(version) v FROM schema_migrations').fetchone()['v']
-    require(ver in (4,CURRENT),'Unsupported version')
+    require(ver in (4,5,CURRENT),'Unsupported version')
     return ver
 
 def rows(c,query):
     return json.loads(json.dumps(c.execute(query).fetchall(),default=str))
 
 def snapshot(c,version,archive=None):
+    if version>=6:
+        c.execute("SET LOCAL statement_timeout='180s'")
     counts,hashes={},{}
     for table,order in ORDER.items():
         if EXTRA.get(table,3)>version:
@@ -97,7 +100,7 @@ def verify(path):
             'Invalid backup path or checksum')
     with zipfile.ZipFile(path) as z:
         data=json.loads(z.read('manifest.json'))
-        require(data['version'] in (3,4,CURRENT) and z.testzip() is None,'Invalid archive')
+        require(data['version'] in (3,4,5,CURRENT) and z.testzip() is None,'Invalid archive')
     return data
 
 def check(c,manifest):
@@ -137,6 +140,8 @@ def restore(path,target):
     with connect(True,h) as c,zipfile.ZipFile(path) as archive:
         c.execute('SET TRANSACTION ISOLATION LEVEL SERIALIZABLE')
         ver=schema(c)
+        if ver>=6:
+            c.execute("SET LOCAL statement_timeout='180s'")
         require(meta['version']<=ver,'Unsupported target version')
         tables=[t for t in ORDER if EXTRA.get(t,3)<=ver]
         c.execute('LOCK TABLE '+','.join(tables+['sessions'])+' IN ACCESS EXCLUSIVE MODE')
