@@ -1,0 +1,13 @@
+PASS frozen inputs: 13
+PASS schema 3.55.0 tables 15 ; rejected 11 repeat business key, bad parcel FK, before known, over credit, over ticket, no proof, wrong undo, backdated allocation, double undo, delete allocation, edit allocation
+PASS split charges, opposite deltas, boundary, overlap
+PASS NORMAL 2026-11-25 1200 1200 0 None 0 None 1200 正常
+PASS ALERT 2026-11-25 2000 1400 600 None 0 None 2000 待核实
+PASS ACK 2026-11-30 2000 1400 600 600 0 600 2000 待抵扣
+PASS LATE 2026-12-06 2000 1400 600 600 0 600 2000 待抵扣
+PASS PART 2026-12-07 2000 1400 600 600 400 200 1600 部分抵扣
+PASS FULL 2026-12-18 2000 1400 600 600 600 0 1400 结清
+PASS REVERSE 2026-12-19 2000 1400 600 600 400 200 1600 重开
+PASS RESEND 2026-11-26 2000 2000 0 None 0 None 2000 排除
+PASS NORATE 2026-11-25 2000 None None None 0 None 2000 待补证
+All checks passed. USD cents. Synthetic only.

@@ -1,0 +1,21 @@
+2026-12-28T05:51:04.8795969+08:00 2026-12-28T05:51:15.6807419+08:00 0 quality work/phase3/venv/Scripts/python.exe -B -m unittest qa.test_quality_money qa.test_quality_large qa.test_large_engine qa.test_width -v
+2026-12-28T05:51:15.6830823+08:00 2026-12-28T05:51:15.8533071+08:00 0 verify [RUNTIME]\python\python.exe -B outputs/第一阶段_v1.0_20261226/复现/verify.py
+2026-12-28T05:51:15.8545773+08:00 2026-12-28T05:51:16.0499258+08:00 0 phase1 [RUNTIME]\python\python.exe -B tools/phase1/check.py outputs/第一阶段_v1.0_20261226
+2026-12-28T05:51:16.0515291+08:00 2026-12-28T05:51:29.0834655+08:00 0 tests python -B -m unittest discover -s tests -v
+2026-12-28T05:51:29.0847559+08:00 2026-12-28T05:51:29.6700362+08:00 0 staging python -B -m unittest qa.test_staging -v
+2026-12-28T05:51:29.6714074+08:00 2026-12-28T05:51:30.1833444+08:00 0 history python -B qa/history6.py [HAISHU]\work\quality-5014529/regress-log/history.json
+2026-12-28T05:51:30.1848320+08:00 2026-12-28T05:51:30.3510940+08:00 0 limits python -B qa/boundaries6.py [HAISHU]\work\quality-5014529/regress-log/limits.json
+2026-12-28T05:51:30.3522993+08:00 2026-12-28T05:51:30.4538279+08:00 0 metrics python -B qa/compare6.py outputs/第六阶段_v6.0_20261227/before.jsonl outputs/第六阶段_v6.0_20261227/after.jsonl [HAISHU]\work\quality-5014529/regress-log/archived.json
+2026-12-28T05:51:30.4549778+08:00 2026-12-28T05:51:30.5595184+08:00 0 board python -B qa/report6.py outputs/第六阶段_v6.0_20261227 [HAISHU]\work\quality-5014529/regress-log/board.html
+2026-12-28T05:51:30.5606852+08:00 2026-12-28T05:55:20.0670960+08:00 0 integration python -B tools/accept_phase5.py --edge
+2026-12-28T05:55:20.0787544+08:00 2026-12-28T05:55:20.2105901+08:00 0 archivecheck python -B qa/audit_evidence.py [HAISHU]\work\quality-5014529/fixed 12b86cbd
+2026-12-28T05:55:20.2133340+08:00 2026-12-28T05:55:34.0233033+08:00 0 start python -B local_web.py start --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T05:55:34.0253416+08:00 2026-12-28T05:55:42.7168746+08:00 0 edge node qa/edge.cjs
+2026-12-28T05:55:42.7180916+08:00 2026-12-28T05:55:47.3819245+08:00 0 stop python -B local_web.py stop --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T05:55:47.3848863+08:00 2026-12-28T05:56:01.1070237+08:00 0 qaxfinal-start python -B local_web.py start --instance qaxfinal --port 8870 --pg-port 55570
+2026-12-28T05:56:01.1093099+08:00 2026-12-28T05:56:09.7178116+08:00 0 qaxfinal-http work/phase3/venv/Scripts/python.exe -B qa/audit_cross.py 8870
+2026-12-28T05:56:09.7190831+08:00 2026-12-28T05:56:13.4992929+08:00 0 qaxfinal-ui node qa/audit_rate.cjs qaxfinal 8870
+2026-12-28T05:56:13.5006490+08:00 2026-12-28T05:56:18.6089588+08:00 0 qaxfinal-stop python -B local_web.py stop --instance qaxfinal --port 8870 --pg-port 55570
+2026-12-28T05:56:18.6169666+08:00 2026-12-28T05:56:32.3256416+08:00 0 ledgerstart python -B local_web.py start --instance qaledgerfinal --port 8881 --pg-port 55581
+2026-12-28T05:56:32.3271006+08:00 2026-12-28T05:56:48.1421858+08:00 0 ledger python -B qa/audit_ledger.py qaledgerfinal 8881
+2026-12-28T05:56:48.1438354+08:00 2026-12-28T05:56:52.9011663+08:00 0 ledgerstop python -B local_web.py stop --instance qaledgerfinal --port 8881 --pg-port 55581

@@ -1,0 +1,68 @@
+qap23fdd3ba
+0 setup {'instance': 'qap23fdd3ba', 'port': 8851, 'pg': 55551, 'label': 'repeat', 'python': '3.9.10', 'os': 'Windows-10-10.0.26200-SP0', '
+1 start {'ms': 13706.925}
+1 input {'seed': 61228, 'files': {'orders.csv': 'b6297312feaadd5a3a3340954053489bce26a0212c5d9bb6f04a32c337d4f287', 'parcels.csv': '0b9aa0
+1 import {'total_ms': 3604.263, 'preview_ms': 2188.205, 'batch_ms': 639.827, 'publish_ms': 776.208, 'attempts': 1, 'host_cpu_pct': 22.12, '
+1 replay {'ms': 609.522, 'db_growth': 2129920, 'raw': 5200000, 'due': 5200000, 'excess': 80, 'short': 80, 'pub': 1, 'jobs': 160}
+1 desk {'ms': 27.389}
+1 assist {'ms': 275.549}
+1 detail {'requests': [{'index': 0, 'ms': 63.702, 'code': 200, 'ok': True}, {'index': 1, 'ms': 231.198, 'code': 200, 'ok': True}, {'index':
+1 distinct {'requests': [{'index': 0, 'ms': 352.204, 'code': 200, 'ok': True}, {'index': 1, 'ms': 497.396, 'code': 200, 'ok': True}, {'index'
+1 compete {'requests': [{'index': 0, 'ms': 395.758, 'code': 409, 'ok': False}, {'index': 1, 'ms': 492.911, 'code': 409, 'ok': False}, {'inde
+1 check {'claimed': 11, 'events': 11}
+1 probe {'projection': 'whole', 'fetch_ms': 90.997, 'decode_ms': 128.463, 'size': 12537651}
+1 probe {'projection': 'slice', 'fetch_ms': 7.68, 'decode_ms': 0.052, 'size': 48}
+1 stop {'ms': 4848.943}
+2 start {'ms': 9150.976}
+2 input {'seed': 61229, 'files': {'orders.csv': '413f8d976b2c9033f0902b7bdf4edc8db1fa1f2059bce1928fe2f35d8d223b4c', 'parcels.csv': '6f6260
+2 import {'total_ms': 3623.647, 'preview_ms': 2204.42, 'batch_ms': 654.811, 'publish_ms': 764.395, 'attempts': 1, 'host_cpu_pct': 24.7, 'fr
+2 replay {'ms': 608.067, 'db_growth': 1802240, 'raw': 5200000, 'due': 5200000, 'excess': 80, 'short': 80, 'pub': 1, 'jobs': 160}
+2 desk {'ms': 56.086}
+2 assist {'ms': 295.937}
+2 detail {'requests': [{'index': 0, 'ms': 36.253, 'code': 200, 'ok': True}, {'index': 1, 'ms': 142.717, 'code': 200, 'ok': True}, {'index':
+2 distinct {'requests': [{'index': 0, 'ms': 272.177, 'code': 200, 'ok': True}, {'index': 1, 'ms': 140.196, 'code': 200, 'ok': True}, {'index'
+2 compete {'requests': [{'index': 0, 'ms': 294.463, 'code': 409, 'ok': False}, {'index': 1, 'ms': 433.147, 'code': 409, 'ok': False}, {'inde
+2 check {'claimed': 11, 'events': 11}
+2 probe {'projection': 'whole', 'fetch_ms': 126.221, 'decode_ms': 126.778, 'size': 12537648}
+2 probe {'projection': 'slice', 'fetch_ms': 8.314, 'decode_ms': 0.068, 'size': 48}
+2 stop {'ms': 4823.793}
+3 start {'ms': 8881.714}
+3 input {'seed': 61230, 'files': {'orders.csv': '70f16d573a7444b0d3e9bf2b998c8fe39ac0ddef86efdf6b01bc290ceba5523e', 'parcels.csv': '4b3bbf
+3 import {'total_ms': 3550.68, 'preview_ms': 2158.584, 'batch_ms': 625.088, 'publish_ms': 766.991, 'attempts': 1, 'host_cpu_pct': 26.31, 'f
+3 replay {'ms': 585.322, 'db_growth': 1818624, 'raw': 5200000, 'due': 5200000, 'excess': 80, 'short': 80, 'pub': 1, 'jobs': 160}
+3 desk {'ms': 53.43}
+3 assist {'ms': 318.661}
+3 detail {'requests': [{'index': 0, 'ms': 49.565, 'code': 200, 'ok': True}, {'index': 1, 'ms': 214.99, 'code': 200, 'ok': True}, {'index': 
+3 distinct {'requests': [{'index': 0, 'ms': 393.948, 'code': 200, 'ok': True}, {'index': 1, 'ms': 444.843, 'code': 200, 'ok': True}, {'index'
+3 compete {'requests': [{'index': 0, 'ms': 560.589, 'code': 409, 'ok': False}, {'index': 1, 'ms': 259.707, 'code': 409, 'ok': False}, {'inde
+3 check {'claimed': 11, 'events': 11}
+3 probe {'projection': 'whole', 'fetch_ms': 92.312, 'decode_ms': 127.693, 'size': 12537628}
+3 probe {'projection': 'slice', 'fetch_ms': 7.461, 'decode_ms': 0.054, 'size': 48}
+3 stop {'ms': 4807.969}
+4 start {'ms': 9027.792}
+4 input {'seed': 61231, 'files': {'orders.csv': '394d81d2ec1e09c6b0360c43d473a5cd9eda362684a7424d8a77085e5030fa87', 'parcels.csv': 'b3158b
+4 import {'total_ms': 3920.942, 'preview_ms': 2207.897, 'batch_ms': 626.487, 'publish_ms': 1086.54, 'attempts': 1, 'host_cpu_pct': 25.57, '
+4 replay {'ms': 608.396, 'db_growth': 1777664, 'raw': 5200000, 'due': 5200000, 'excess': 80, 'short': 80, 'pub': 1, 'jobs': 160}
+4 desk {'ms': 77.673}
+4 assist {'ms': 344.664}
+4 detail {'requests': [{'index': 0, 'ms': 27.844, 'code': 200, 'ok': True}, {'index': 1, 'ms': 61.905, 'code': 200, 'ok': True}, {'index': 
+4 distinct {'requests': [{'index': 0, 'ms': 243.537, 'code': 200, 'ok': True}, {'index': 1, 'ms': 147.005, 'code': 200, 'ok': True}, {'index'
+4 compete {'requests': [{'index': 0, 'ms': 396.102, 'code': 409, 'ok': False}, {'index': 1, 'ms': 351.974, 'code': 409, 'ok': False}, {'inde
+4 check {'claimed': 11, 'events': 11}
+4 probe {'projection': 'whole', 'fetch_ms': 91.24, 'decode_ms': 136.929, 'size': 12537631}
+4 probe {'projection': 'slice', 'fetch_ms': 8.266, 'decode_ms': 0.07, 'size': 48}
+4 stop {'ms': 4940.472}
+5 start {'ms': 9130.115}
+5 input {'seed': 61232, 'files': {'orders.csv': '73aa17f44345b8b97fa6c6e15a108b131648ac1d32489708c80f2144397f6eeb', 'parcels.csv': '335f1b
+5 import {'total_ms': 3672.5, 'preview_ms': 2236.068, 'batch_ms': 645.492, 'publish_ms': 790.93, 'attempts': 1, 'host_cpu_pct': 29.76, 'fre
+5 replay {'ms': 638.404, 'db_growth': 1794048, 'raw': 5200000, 'due': 5200000, 'excess': 80, 'short': 80, 'pub': 1, 'jobs': 160}
+5 desk {'ms': 59.962}
+5 assist {'ms': 305.501}
+5 detail {'requests': [{'index': 0, 'ms': 70.84, 'code': 200, 'ok': True}, {'index': 1, 'ms': 57.511, 'code': 200, 'ok': True}, {'index': 2
+5 distinct {'requests': [{'index': 0, 'ms': 403.948, 'code': 200, 'ok': True}, {'index': 1, 'ms': 456.029, 'code': 200, 'ok': True}, {'index'
+5 compete {'requests': [{'index': 0, 'ms': 436.249, 'code': 409, 'ok': False}, {'index': 1, 'ms': 343.871, 'code': 409, 'ok': False}, {'inde
+5 check {'claimed': 11, 'events': 11}
+5 probe {'projection': 'whole', 'fetch_ms': 95.032, 'decode_ms': 127.749, 'size': 12537645}
+5 probe {'projection': 'slice', 'fetch_ms': 7.483, 'decode_ms': 0.051, 'size': 48}
+5 stop {'ms': 4656.602}
+5 complete {}

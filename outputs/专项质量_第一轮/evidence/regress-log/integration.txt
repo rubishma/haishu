@@ -1,0 +1,101 @@
+run 12b86cbd
+----------------------------------------------------------------------
+Ran 46 tests in 12.867s
+
+OK
+PASS two empty histories, two runs each, original inputs unchanged
+PASS same summaries, normalized sources, 5 identical CSV files
+{"balances": "6b1ad7f6eed8c15af97bfd9c05643c1123ee167586f69b420a101b178f711850", "charges": "93c04392841e00ba79ded0ec829353132c4bd93417163eae52ab83c621bdc77b", "findings": "6c2862b3ccc0881cd66fd3871cc7f53cbdf8c5836d72811a8841c48dc66315b7", "fulfillment": "1eed
+PASS step01 待核实 一单两包，查第三笔基础费
+PASS step02 待核实 改名调序后重新导入
+PASS step03 待抵扣 月末已确认，尚未抵扣
+PASS step04 待抵扣 贷项生效，财务尚未核实
+PASS step05 部分抵扣 财务核实第一笔抵扣
+PASS step06 结清 核实第二笔后结清
+PASS step07 重开 撤销第二笔，重新跟进
+PASS step08 排除 独立分支　仓单和更正映射齐备
+PASS step09 待补证 独立分支　缺少适用价卡
+PASS demo
+----------------------------------------------------------------------
+Ran 12 tests in 0.348s
+
+OK
+No broken requirements found.
+{"dataset": "c6caa31e14f144afd3ea038763e232690853923a7b293340f48d01b85212cf1f", "implementation": "25d7cee145607f894c41c57d69380570b412297430bfc148425950921788182d", "passed": true, "statistics": {"template": {"cases": 30, "correct_approval": 15, "correct_evid
+{"utc": "2026-12-27T21:52:02.989617+00:00", "point": "claim", "exit": 71, "invoice": "FAIL0", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T21:52:04.932969+00:00", "point": "recovered", "invoice": "FAIL0", "replay_id": 2, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 1}
+{"utc": "2026-12-27T21:52:06.042696+00:00", "point": "read", "exit": 71, "invoice": "FAIL1", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T21:52:07.977941+00:00", "point": "recovered", "invoice": "FAIL1", "replay_id": 4, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 2}
+{"utc": "2026-12-27T21:52:09.196360+00:00", "point": "calculated", "exit": 71, "invoice": "FAIL2", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T21:52:11.129854+00:00", "point": "recovered", "invoice": "FAIL2", "replay_id": 6, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 3}
+{"utc": "2026-12-27T21:52:12.716733+00:00", "point": "publishing", "exit": 71, "invoice": "FAIL3", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T21:52:14.274680+00:00", "point": "recovered", "invoice": "FAIL3", "replay_id": 8, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 4}
+{"utc": "2026-12-27T21:52:15.873182+00:00", "point": "before_commit", "exit": 71, "invoice": "FAIL4", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-27T21:52:17.428224+00:00", "point": "recovered", "invoice": "FAIL4", "replay_id": 10, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 5}
+{"utc": "2026-12-27T21:52:19.050615+00:00", "point": "after_commit", "exit": 71, "invoice": "FAIL5", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+{"utc": "2026-12-27T21:52:19.403483+00:00", "point": "recovered", "invoice": "FAIL5", "replay_id": 12, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+task 13 attempt 1 TimeoutError
+{"utc": "2026-12-27T21:52:19.770538+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 1, "batch_id": null}
+task 13 attempt 2 TimeoutError
+{"utc": "2026-12-27T21:52:21.268508+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 2, "batch_id": null}
+task 13 attempt 3 TimeoutError
+{"utc": "2026-12-27T21:52:23.762885+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "failed", "attempts": 3, "batch_id": null}
+{"utc": "2026-12-27T21:52:24.373114+00:00", "point": "manual-retry", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+PASS six crash points, replay, delayed retry, supervisor recovery
+Stopped qaf12b86cbd
+PASS v3 snapshot -> isolated v4, preserved v4 backup format
+v4 -> v6 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0, 't
+v3 -> v3 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0} el
+PASS v3 frozen snapshot to current version and independent v3 rollback; source unchanged
+Stopped qamv412b86cbd
+Stopped qamback12b86cbd
+Stopped qamnew12b86cbd
+Stopped qamold12b86cbd
+http://127.0.0.1:1765 [HAISHU]\work\quality-5014529\fixed\runs\qas12b86cbd\登录说明.txt
+PASS anonymous denied; six isolated demo logins
+PASS sample USD 20.00 vs 14.00; raw CSV retrieved; no implicit application
+PASS read-only, missing CSRF and other tenant denied incl. original CSV
+PASS identical request replay caused no version/event change; changed payload rejected
+PASS claim, note, submit, forbidden clerk approval, supervisor approval (600 cents)
+PASS A08 two HTTP connections, same version, distinct keys, HTTP [200, 409], applied 600, open 0, 2 entries, replay unchanged
+PASS A09 closed to partial; applied 400, open 200, reversed allocation preserved, double reversal blocked
+PASS A12 anonymous, other shop, other tenant, auditor write and missing CSRF denied
+PASS A13 stored hostile note excluded in template and mock; USD 4.00 applied, 2.00 open
+PASS A11 response lost; same key, new key, incomplete and denied lookup: unknown, 1 row, 1 write
+Stopped qas12b86cbd
+http://127.0.0.1:1765 [HAISHU]\work\quality-5014529\fixed\runs\qas12b86cbd\登录说明.txt
+PASS A11 restart retained unknown; complete lookup linked existing row with no new write
+PASS A11 later version updates 1 existing row, manual note retained, ledger unchanged
+PASS eight synthetic multipart CSV files; USD 2.00 excess; supervisor own submission not approved
+PASS forged amount, reuse of reversed/used credit, wrong role and auditor upload denied
+PASS missing control isolated, reordered input reuses batch, November historical read cannot publish
+PASS financially incompatible revision rolled back; reason and supervisor required; stable carry and stale preview
+PASS unapproved correction 1400 to 2000, prior owner and snapshot preserved, historical mutation denied
+PASS 12 update/delete attempts denied by PostgreSQL web role; logout invalidates session
+PASS A12 T1/S1 400+200 vs T1/S2 600+0: same invoice, receipt and both credit IDs. T2 denied.
+PASS A12 list/detail/write/history/task/retry/download/export isolated; AI absent 404; old cookie 401
+PASS A15 missing row and mixed currency blocked from publication
+PASS A16 net 0 retained separate -600 and +600 cent findings after publish
+PASS heartbeat live, publication timestamp present and zero balance anomalies
+PASS unavailable and invalid simulated planner fall back to deterministic facts
+PASS missing receipt requests evidence. Offline / limited / denied / incomplete: zero inserts, local claim works
+PASS lost local transaction after sheet commit reconciled; competing updates one write, five machine fields only
+PASS approved evidence and unrelated ticket balances preserved
+PASS Edge connected locally: draft, evidence source, invalid/offline, rate limit, linked, preserved manual note, 1440/390
+{"instance": "qas12b86cbd", "http": true, "database": true, "worker": true, "shops": [{"tenant": "T1", "shop": "S1", "last_success": "2026-12-27 21:54:21.503630+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 21:54:30.686621+00:00", "counts": {"queued": 
+PASS Edge live monitor 1440/390 refresh, scope and logout
+Stopped qas12b86cbd
+http://127.0.0.1:1765 [HAISHU]\work\quality-5014529\fixed\runs\qas12b86cbd\登录说明.txt
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors
+snapshot 2026-12-27T21:55:02.203750+00:00 qas12b86cbd-a0fd36cd2b64-acc4017b91c647fd5dfcd556fa9a2597f85f6292671ce6c27c7289ba17f3e486.hsb
+PASS truncated archive refused before write
+{"ok": true, "differences": [], "cutoff": "2026-12-27T21:55:02.203750+00:00", "counts": {"imports": 14, "documents": 82, "jobs": 7, "acknowledgments": 2, "allocations": 4, "reversals": 1, "audit": 73, "requests": 38, "tasks": 32, "sync_links": 2, "mock_sheet":
+PASS overwrite refused
+PASS A14 all tables, tickets, attachments, final event and USD cents [1200, 1000, 200]
+http://127.0.0.1:1766 [HAISHU]\work\quality-5014529\fixed\runs\qar12b86cbd\登录说明.txt
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors
+{"instance": "qar12b86cbd", "http": true, "database": true, "worker": true, "shops": [{"tenant": "T1", "shop": "S1", "last_success": "2026-12-27 21:54:21.503630+00:00", "oldest_seconds": 0, "heartbeat": "2026-12-27 21:55:07.511914+00:00", "counts": {"queued": 
+PASS v5 independent restore preserved notes, 2 links and 2 sheet records, open 200
+Stopped qar12b86cbd
+Stopped qas12b86cbd
+PASS phase5 offline synthetic acceptance 12b86cbd

@@ -91,7 +91,47 @@ def check_recovery(log):
     return recap
 
 
+def check_burst(path):
+    events=load(path)
+    req=[r for r in events if r['phase']=='request']
+    require([(r['wave'],r['index'],r['route']) for r in req]==[
+        (wave,i,'evidence' if wave%2 else 'assist') for wave in range(1,11) for i in range(20)],
+        'burst shape')
+    require(len(set(r['ticket'] for r in req))==200,'distinct tickets')
+    result=timings(req)
+    require(events[-1]['phase']=='summary' and all(events[-1][k]==v for k,v in result.items()),'burst count')
+    return dict(all=result,cold=timings(req[:20]),warm=timings(req[20:]),
+                evidence=timings([r for r in req if r['route']=='evidence']),
+                assist=timings([r for r in req if r['route']=='assist']))
+
+
+def check_regression(root):
+    from compare6 import audit
+    old,previous=audit(root/'release.jsonl')
+    new,current=audit(root/'fixed.jsonl')
+    require(old==new and current['passed'],'different fixtures or regression')
+    runs=json.loads((root/'perf-fixed'/'check.json').read_bytes())
+    require(runs['instance']==current['instance'] and len(runs['results'])==5,'benchmark database')
+    for row in runs['results']:
+        require(row['ok'] and row['checked']==10000 and row['tickets']==row['required']==160 and
+                row['documents']==6 and not row['missed_cents'] and not row['finding_mismatch'],'reconciliation')
+    for label in ('fixed-log','perf-fixed','regress-log'):
+        lines=(root/label/'index.txt').read_text(encoding='utf8').splitlines()
+        require(all(row.split()[2]=='0' for row in lines),'nonzero exit in '+label)
+    return dict(import_max=current['import']['total_ms']['maximum'],detail=current['detail'],
+                replay=current['replay']['ms']['p50'],desk=current['desk']['ms']['p50'])
+
+
+def verify_manifest(root):
+    import hashlib
+    expected=json.loads((root/'sha256.json').read_bytes())
+    actual={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in root.rglob('*') if p.is_file() and p!=root/'sha256.json'}
+    require(expected==actual,'archived files changed')
+
+
 def compare(root):
+    verify_manifest(root)
     comparisons={}
     for label in ('baseline','fixed'):
         log=root/(label+'-log')
@@ -114,6 +154,8 @@ def compare(root):
                     not high['tickets'] and high['js']=='undefined' and 'CENT_RANGE' in high['issues'],'repair')
         comparisons[label]=dict(soak=soak,dense=dense)
     comparisons['recovery']=check_recovery(root/'fixed-log')
+    comparisons['burst']=check_burst(root/'fixed-log'/'burst.jsonl')
+    comparisons['regression']=check_regression(root)
     return comparisons
 
 

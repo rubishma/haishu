@@ -1,0 +1,8 @@
+2026-12-28T05:56:52.9504056+08:00 2026-12-28T05:58:50.5078311+08:00 0 bench work/phase3/venv/Scripts/python.exe -B qa/benchmark6.py repeat
+2026-12-28T05:58:50.5347319+08:00 2026-12-28T05:58:50.6359717+08:00 0 compare python -B [HAISHU]\work\quality-5014529/baseline/qa/compare6.py [HAISHU]/work/scale-2871/release.jsonl [HAISHU]\work\quality-5014529/fixed.jsonl [HAISHU]\work\quality-5014529/perf-fixed/metrics.json
+2026-12-28T05:58:50.6440309+08:00 2026-12-28T05:58:59.5213446+08:00 0 start python -B local_web.py start --instance qap23fdd3ba --port 8851 --pg-port 55551
+2026-12-28T05:58:59.5226490+08:00 2026-12-28T05:59:00.7450092+08:00 0 check work/phase3/venv/Scripts/python.exe -B qa/reconcile6.py work/phase6/qap23fdd3ba/raw.jsonl [HAISHU]\work\quality-5014529/perf-fixed/check.json
+2026-12-28T05:59:00.7467314+08:00 2026-12-28T05:59:05.6124540+08:00 0 probe work/phase3/venv/Scripts/python.exe -B qa/probe_speed.py qap23fdd3ba --history-port 8851
+2026-12-28T05:59:05.6139878+08:00 2026-12-28T05:59:11.0877653+08:00 0 edge6 node qa/edge6.cjs qap23fdd3ba 8851
+2026-12-28T05:59:11.0899107+08:00 2026-12-28T05:59:16.2754058+08:00 0 stop python -B local_web.py stop --instance qap23fdd3ba --port 8851 --pg-port 55551
+2026-12-28T05:59:16.2768270+08:00 2026-12-28T05:59:16.3878749+08:00 0 recheck python -B qa/audit_performance.py [HAISHU]\work\quality-5014529 fixed
