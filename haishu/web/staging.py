@@ -94,6 +94,10 @@ def _project(tables, as_of, issues):
 
 def _tickets(tables, results, issues):
     found = {}
+    orders = defaultdict(set)
+    for charge in results['charges']:
+        for order_id, _, _ in json.loads(charge['allocations']):
+            orders[charge['parcel']].add(order_id)
     held = {f['parcel'] for f in results['findings'] if f['due_cents'] is None}
     mapping_pending = any(p['code']=='CORRECTION_PENDING' for p in issues)
     for f in results['findings']:
@@ -107,7 +111,7 @@ def _tickets(tables, results, issues):
             reason += '同包缺证或更正未决，暂停财务确认。'
         key = _hash(['finding', pid, fee])
         found[key] = dict(key=key, parcel=pid, fee=fee, code=code, cap_cents=cap,
-                          lines=json.loads(f['lines']), reason=reason)
+                          lines=json.loads(f['lines']), orders=sorted(orders[pid]), reason=reason)
 
     # Do not coalesce unrelated held documents just because they share one error code.
     for err in issues:
