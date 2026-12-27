@@ -299,8 +299,8 @@ function evidence(b,t){
   const charges=(result.charges||[]).filter(c=>same(c)||arr(t?.lines).includes(c.line));
   const orderLines=new Set(charges.flatMap(c=>arr(c.allocations).map(a=>JSON.stringify(a.slice(0,2)))));
   const orderRows=(result.fulfillment||[]).filter(r=>!t||orderLines.has(JSON.stringify([r.order_id,r.item])));
-  const refs=new Set(findings.map(f=>f.rate));
-  const rates=(b.tables?.rates||[]).filter(v=>refs.has(v.version));
+  const refs=new Set(findings.map(f=>b.rate_rows?.[f.parcel]));
+  const rates=(b.tables?.rates||[]).filter(v=>refs.has(v._row));
   return h('div','',
     card('逐包核算',meta('单位 USD。按出库日匹配价卡，实收减应计为差额。'),
       findings.length>0&&row(...[...new Set(findings.map(r=>r.parcel+' · 价卡 '+text(r.rate)+' · 区域凭证 '+text(r.zone_proof)+' · 条款 '+text(r.clause)))].map(t=>h('span','tag',t))),

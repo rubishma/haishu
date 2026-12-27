@@ -47,6 +47,25 @@ def write_sheet(t,op):
              AND mock_sheet.shop=excluded.shop""",
            (key(t),*s.scope(t),op,t['version'],Jsonb(projection(t))))
 
+def verified_version(c,t,row):
+    """Confirm the receiver against the actual local version, even after a lost commit."""
+    version=row['version']
+    if version==t['version']:
+        return row['fields']==projection(t)
+    if not 1<=version<t['version']:
+        return False
+    if version==1:
+        expected=dict(state='open',currency='USD',approved=None,applied=0,open=None)
+    else:
+        event=c.execute("""SELECT snapshot FROM audit WHERE tenant=%s AND shop=%s
+            AND ticket_id=%s AND snapshot->>'version'=%s ORDER BY id DESC LIMIT 1""",
+            (*s.scope(t),t['id'],str(version))).fetchone()
+        if not event:
+            return False
+        expected=projection(event['snapshot'])
+    return row['fields']==expected
+
+
 def change(c,u,t,action,body):
     s.require(t['batch_state']=='active','历史工单只读')
     s.require(type(body.get('version')) is int and body['version']==t['version'])
@@ -67,6 +86,10 @@ def change(c,u,t,action,body):
         return current
     if action=='check':
         if scenario in ERRORS or scenario=='lost' or not row:
+            if not link and row:
+                # A failed lookup must not invent a pending write at today's version.
+                s.save_event(c,u,'sheet_check','未取得完整确认，保留待核实状态',t['batch_id'],t['id'])
+                return current
             if link:
                 operation,version=link['operation'],link['version']
             state='unknown' if unknown or row or link and link['status']=='linked' else 'blocked'
@@ -74,7 +97,9 @@ def change(c,u,t,action,body):
         else:
             operation,version=row['operation'],row['version']
             matches=(operation==s.digest([business,version,row['fields']]) and
-                     (not link or link['status']!='unknown' or operation==link['operation']))
+                     verified_version(c,t,row) and
+                     (not link or version>link['version'] or
+                      version==link['version'] and operation==link['operation']))
             state='linked' if matches else 'unknown'
             message='回查成功，已关联唯一记录。' if matches else '写入凭据不一致，暂停同步。'
     elif scenario in ERRORS:

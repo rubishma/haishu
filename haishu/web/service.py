@@ -45,8 +45,35 @@ def batch(c,u,bid,lock=False):
     require(b,'未找到该批次',404)
     return b
 
+def rate_rows(payload):
+    """Resolve the actual CSV row, also for existing snapshots without row pointers."""
+    tables=payload['tables']
+    if not tables:
+        return {}
+    packages={p['parcel']:p for p in tables['parcels']}
+    # Successful resend mappings inherit their original carrier and service.
+    if payload['summary'].get('corrected'):
+        for r in tables['alternative']:
+            if r.get('known_on','')<=payload['as_of'] and r['original'] in packages:
+                packages[r['parcel']]=packages[r['original']]
+    catalog={}
+    for r in tables['rates']:
+        catalog.setdefault((r['carrier'],r['service'],r['version']),[]).append(r)
+    used={}
+    for f in payload['results']['findings']:
+        pid=f['parcel']
+        if pid in used or not f['rate'] or pid not in packages:
+            continue
+        p=packages[pid]
+        candidates=catalog.get((p['carrier'],p['service'],f['rate']),[])
+        hits=[r['_row'] for r in candidates if r['start']<=f['ship_day']<r['stop']]
+        if len(hits)==1:
+            used[pid]=hits[0]
+    return used
+
+
 def public_batch(b):
-    return {**b['payload'],**{k:v for k,v in b.items() if k!='payload'},'active':b['status']=='active'}
+    return {**b['payload'],'rate_rows':rate_rows(b['payload']),**{k:v for k,v in b.items() if k!='payload'},'active':b['status']=='active'}
 
 def preview(c,u,files,data):
     require(not data['shop'] or data['shop']==u['shop'],'文件店铺不在授权范围',403)

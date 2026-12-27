@@ -81,8 +81,12 @@ def explain(c,u,t,mode):
         return [src+'.csv:'+str(r['_row']) for r in tables.get(src,[]) if predicate(r)]
     f=next((r for r in b['results']['findings'] if r['parcel']==t['parcel'] and r['fee']==t['fee']),{})
     invoice=rows('invoice',lambda r:r['line'] in t['lines'])
-    rates=rows('rates',lambda r:r['version']==f.get('rate') and r['start']<=f['ship_day']<r['stop'])
-    packages=rows('parcels',lambda r:r['parcel']==t['parcel'])+rows('alternative',lambda r:r['parcel']==t['parcel'])
+    used=s.rate_rows(b)
+    rates=rows('rates',lambda r:r['_row']==used.get(t['parcel']))
+    def mapped(r):
+        return b['summary'].get('corrected') and r.get('known_on','')<=b['as_of']
+    packages=rows('parcels',lambda r:r['parcel']==t['parcel'])+rows('alternative',
+             lambda r:mapped(r) and r['parcel']==t['parcel'])
     receipt=rows('receipts',lambda r:r['receipt']==t['receipt'] and r['line']==t['line']
                  and r['basis']==t['proof'] and r['on_date']<=b['as_of'])
     ledger=s.ledger(c,t['id'])
@@ -113,8 +117,8 @@ def explain(c,u,t,mode):
     summary=b['summary']
     if d['verdict']!='拒绝' and summary.get('due_cents') is not None:
         basis=rows('invoice',lambda r:True)+rows('controls',lambda r:True)
-        due_refs=rows('rates',lambda r:any(r['version']==a['rate'] and r['start']<=a['ship_day']<r['stop']
-                     for a in b['results']['findings']))+rows('parcels',lambda r:True)+rows('alternative',lambda r:True)
+        applied_rates=set(used.values())
+        due_refs=rows('rates',lambda r:r['_row'] in applied_rates)+rows('parcels',lambda r:True)+rows('alternative',mapped)
         for k,label,v,source in [('invoice_raw','账单原额',summary['raw_cents'],basis),
                                  ('invoice_due','账单应计',summary['due_cents'],due_refs)]:
             result['facts'].append(dict(id=k,label=label,value=money(v),refs=source))
