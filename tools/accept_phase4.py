@@ -6,6 +6,7 @@ from contextlib import contextmanager
 ROOT=Path(__file__).resolve().parents[1]
 VP=ROOT/'work'/'phase3'/'venv'/'Scripts'/'python.exe'
 PY=sys.executable
+offset=int(os.environ.get('HS_QA_OFFSET','0'))
 prefix=secrets.token_hex(4)
 log=ROOT/'work'/'phase4'/prefix
 log.mkdir(parents=True,exist_ok=False)
@@ -28,7 +29,7 @@ def run(*cmd,instance=''):
     if status:
         raise RuntimeError('Stopped at '+str(safe))
 def service(name,i,action):
-    run(PY,'-B','local_web.py',action,'--instance',name,'--port',8760+i,'--pg-port',55460+i)
+    run(PY,'-B','local_web.py',action,'--instance',name,'--port',8760+i+offset,'--pg-port',55460+i+offset)
 @contextmanager
 def cluster(code,i,mode):
     name='qa'+code+prefix
@@ -42,7 +43,7 @@ def cluster(code,i,mode):
         if (h/'local.json').exists():
             service(name,i,'stop')
 def http(name,i,*args):
-    run(PY,'-B','qa/http_accept.py','http://127.0.0.1:'+str(8760+i),'runs/'+name+'/accounts.json',*args)
+    run(PY,'-B','qa/http_accept.py','http://127.0.0.1:'+str(8760+i+offset),'runs/'+name+'/accounts.json',*args)
 
 def main():
     opts=argparse.ArgumentParser()
@@ -60,10 +61,11 @@ def main():
     with cluster('s',5,'start') as src:
         http(src,5)
         http(src,5,'--self-review')
-        run(VP,'-B','qa/revisions.py',8765,instance=src)
-        run(PY,'-B','qa/matrix4.py',8765,'runs/'+src+'/accounts.json')
+        run(VP,'-B','qa/revisions.py',8765+offset,instance=src)
+        run(PY,'-B','qa/matrix4.py',8765+offset,'runs/'+src+'/accounts.json')
+        run(VP,'-B','tools/ops4.py',src)
         if args.edge:
-            run('node','qa/monitor4.cjs',src,8765)
+            run('node','qa/monitor4.cjs',src,8765+offset)
         service(src,5,'stop')
         service(src,5,'start')
         http(src,5,'--verify-only')
@@ -71,6 +73,7 @@ def main():
             run(VP,'-B','qa/backup_checks.py',src,dest)
             service(dest,6,'start')
             http(dest,6,'--verify-only')
+            run(VP,'-B','tools/ops4.py',dest)
     print('PASS phase4 offline synthetic acceptance',prefix,flush=True)
     event(complete=True)
 

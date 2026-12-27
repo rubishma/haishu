@@ -250,9 +250,10 @@ if __name__=='__main__':
     def supervise():
         while not server.should_exit:
             with (HOME/'worker.log').open('ab') as log:
-                p=subprocess.Popen([sys.executable,'-B','-m','haishu.web.tasks'],stdin=subprocess.DEVNULL,
+                p=subprocess.Popen([sys.executable,'-B','-m','haishu.web.tasks'],stdin=subprocess.PIPE,
                     stdout=log,stderr=log,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 p.wait()
+                p.stdin.close()
             if not server.should_exit:
                 time.sleep(1)
     worker=threading.Thread(target=supervise,daemon=True)

@@ -3,6 +3,8 @@ import base64
 import os
 import secrets
 import time
+import threading
+import sys
 import psycopg
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
@@ -123,8 +125,16 @@ def once(hook=lambda point:None,seconds=LEASE):
 
 def run():
     flag=HOME/('stop-worker-'+os.environ['HS_LAUNCH'])
+    # The supervisor holds the only writer. EOF also stops orphan workers on Windows.
+    ended=threading.Event()
+    def parent():
+        try:
+            os.read(sys.stdin.fileno(),1)
+        finally:
+            ended.set()
+    threading.Thread(target=parent,daemon=True).start()
     last=0
-    while not flag.exists() and os.getppid():
+    while not flag.exists() and not ended.is_set():
         try:
             if time.monotonic()-last>1:
                 with connect() as c:
