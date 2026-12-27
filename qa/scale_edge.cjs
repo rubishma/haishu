@@ -5,6 +5,8 @@ const {chromium} = require('playwright');
 const [name,port,source,cutoff,destination] = process.argv.slice(2);
 assert(/^qasize[a-z0-9]{1,24}$/.test(name) && /^\d+$/.test(port) && +port<=65535);
 assert(/^\d{4}-\d\d-\d\d$/.test(cutoff));
+const fresh = process.argv[7]==='--fresh';
+if(fresh)assert(/^qasizeui[a-z0-9]+$/.test(name));
 const origin = 'http://127.0.0.1:'+port;
 const home = path.resolve(__dirname,'../runs',name);
 const names = ['orders','parcels','items','rates','controls','invoice'];
@@ -37,12 +39,17 @@ const record=(step,data={})=>{
     page.setDefaultTimeout(45000);
     const errors=[], writes=[];
     page.on('pageerror',e=>errors.push(e.name));
+    let interrupted=false, release='';
     await page.route('**/*',route=>{
       const req=route.request(), u=new URL(req.url());
       const allowed=/^\/api\/(login|logout|large(?:\/\d+\/(?:finish|parts\/\w+\.csv\/\d+))?)$/;
-      if(u.origin!==origin || (req.method()!=='GET' && !(req.method()==='POST' && allowed.test(u.pathname)))){
+      if(u.origin!==origin || (req.method()!=='GET' && !(req.method()==='POST' && (allowed.test(u.pathname)||u.pathname===release)))){
         errors.push('unexpected request '+u.pathname);
         return route.abort();
+      }
+      if(fresh && !interrupted && u.pathname.endsWith('/parts/items.csv/0')){
+        interrupted=true;
+        return route.abort('failed');
       }
       if(req.method()==='POST')writes.push(u.pathname);
       return route.continue();
@@ -75,7 +82,38 @@ const record=(step,data={})=>{
       assert.equal(new Set(jobs).size,160);
       return {id:b.id,jobs};
     };
-    const before=await find(desk);
+    let effective=desk;
+    if(fresh){
+      const initial=await desk.json();
+      assert.equal(initial.batches.length+initial.tickets.length,0);
+      const upload=async()=>{
+        await page.locator('nav').getByRole('button',{name:'导入单据',exact:true}).click();
+        await page.fill('input[name=as_of]',cutoff);
+        await page.locator('input[type=file][name=files]').setInputFiles(files);
+        await button('分片上传 / 续传').click();
+      };
+      await upload();
+      await page.getByText(/本地服务连接中断/).waitFor();
+      const sent=()=>writes.filter(p=>p.includes('/parts/'));
+      assert(interrupted && sent().length>0);
+      record('interrupted',{accepted:sent().length});
+      await Promise.all([response('/api/desk'),page.reload()]);
+      const [preview]=await Promise.all([
+        page.waitForResponse(r=>/^\/api\/batches\/\d+$/.test(new URL(r.url()).pathname)),upload()
+      ]);
+      const b=await preview.json();
+      assert.equal(b.status,'preview');
+      assert.equal(b.invoice,invoice);
+      assert.equal(sent().length,6);
+      assert.equal(new Set(sent()).size,6);
+      release='/api/batches/'+b.id+'/publish';
+      page.once('dialog',dialog=>dialog.accept());
+      [effective]=await Promise.all([response('/api/desk'),button('发布批次').click()]);
+      assert.equal(writes.filter(p=>p===release).length,1);
+      record('resumed',{parts:sent().length,release:b.id});
+      release='';
+    }
+    const before=await find(effective);
     const bid=before.id;
     record('published',{batch:bid,jobs:before.jobs.length});
     for(const width of [1440,390]){
@@ -135,6 +173,6 @@ const record=(step,data={})=>{
     await button('退出登录').click();
     await page.locator('[name=password]').waitFor();
     assert.deepEqual(errors,[]);
-    record('complete',{batch:bid,jobs:before.jobs.length,publishRequests:0});
+    record('complete',{batch:bid,jobs:before.jobs.length,publishRequests:writes.filter(p=>p.endsWith('/publish')).length});
   } finally {await browser.close();}
 })().catch(e=>{record('failure',{error:e.name,message:e.message.split('\n')[0]});process.exitCode=1;});

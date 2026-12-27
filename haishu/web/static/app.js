@@ -390,7 +390,9 @@ function batchPage(b){
     !b.blocked&&stats([['账单原额',fmt(s.raw_cents)],['合同应计',fmt(s.due_cents)],['已确认（试算）',fmt(s.confirmed_cents)],['已抵扣（试算）',fmt(s.applied_cents)]]),
     !b.blocked&&note('文件试算只反映所选日期的单据，实际核销请查看对应工单。'),
     issues.length>0&&card('问题清单',formTable(['文件','行','判断','说明'],issues,r=>[r.file,r.row,label(r.code),r.detail])),
-    linked.length>0&&card('关联工单',row(...linked.map(t=>ticketLink(t.id,'#'+t.id+'　'+t.parcel+' '+label(t.fee))))),
+    linked.length>0&&card('关联工单',b.large?
+      formTable(['包裹','费项','工单'],linked,t=>[t.parcel,label(t.fee),ticketLink(t.id,'#'+t.id)]):
+      row(...linked.map(t=>ticketLink(t.id,'#'+t.id+'　'+t.parcel+' '+label(t.fee))))),
     comparison(b),b.blocked?card('来源单据',rawTable(b)):evidence(b));
 }
 function decide(data,b){
