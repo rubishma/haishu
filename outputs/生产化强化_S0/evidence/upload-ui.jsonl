@@ -1,0 +1,8 @@
+{"utc":"2026-12-27T16:48:01.025Z","step":"start","name":"qasizeui01","port":"8892","invoice":"SC10000-61227","cutoff":"2026-12-18","edge":"159.0.4402.78"}
+{"utc":"2026-12-27T16:48:03.976Z","step":"interrupted","accepted":2}
+{"utc":"2026-12-27T16:48:07.054Z","step":"resumed","parts":6,"release":1}
+{"utc":"2026-12-27T16:48:07.067Z","step":"published","batch":1,"jobs":160}
+{"utc":"2026-12-27T16:48:08.164Z","step":"matched","width":1440,"batch":1,"upload":1,"parts":0,"hashes":6}
+{"utc":"2026-12-27T16:48:09.254Z","step":"matched","width":390,"batch":1,"upload":1,"parts":0,"hashes":6}
+{"utc":"2026-12-27T16:48:10.186Z","step":"download","rows":10000,"source_sha256":"5516610127b9a3c3f2fe2e9ee66692995a973d534bca1aa892140c0f7c17227c","export_sha256":"2b3ad67ef47ca3378cb91276cd45b95c3da59f8937c9ca64014f679cc09e4d69"}
+{"utc":"2026-12-27T16:48:10.856Z","step":"complete","batch":1,"jobs":160,"publishRequests":1}

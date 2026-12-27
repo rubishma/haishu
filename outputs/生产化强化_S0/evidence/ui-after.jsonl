@@ -1,0 +1,4 @@
+{"utc":"2026-12-27T16:54:54.609Z","step":"desk","ms":1502,"entries":[["/api/me",25],["/api/login",108],["/api/desk",12657926]]}
+{"utc":"2026-12-27T16:54:55.641Z","step":"ticket","ms":965,"entries":[["/api/tickets/18400",1220],["/api/batches/4",3871]]}
+{"utc":"2026-12-27T16:54:58.869Z","step":"batch","ms":3105,"entries":[["/api/tickets/18400/assist",348],["/api/desk",12657926],["/api/batches/4",26267772]]}
+{"utc":"2026-12-27T16:54:59.156Z","step":"complete","edge":"159.0.4402.78"}

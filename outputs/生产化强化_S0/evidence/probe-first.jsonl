@@ -1,0 +1,5 @@
+{"scope": ["T1", "S1"], "batches": 5, "samples_ms": {"baseline": [144.91, 146.747, 148.763], "projected": [1.758, 0.784, 0.848], "cursor": [1.037, 0.896, 0.603]}, "median_ms": {"baseline": 146.747, "projected": 0.848, "cursor": 0.896}}
+{"batch": 5, "raw_bytes": 1614121, "stage_wall_ms": 919.61, "stage_cpu_ms": 921.875, "lookup_ms": 30.547, "hit": 5, "replay_events": 1}
+{"actor": "clerk", "rows": 5, "pages": 3, "page_ms": [160.823, 105.131, 108.611]}
+{"actor": "clerk2", "rows": 0, "pages": 1, "page_ms": [104.249]}
+{"actor": "other", "rows": 0, "pages": 1, "page_ms": [108.073]}

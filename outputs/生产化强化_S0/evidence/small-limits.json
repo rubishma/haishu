@@ -1,0 +1,51 @@
+{
+  "file_limit": 2097152,
+  "row_limit": 20000,
+  "batch_limit": 8388608,
+  "cases": [
+    {
+      "rows": 20000,
+      "bytes": 1180067,
+      "final_lf": true,
+      "expected": [],
+      "actual": [],
+      "ok": true
+    },
+    {
+      "rows": 20001,
+      "bytes": 1180126,
+      "final_lf": true,
+      "expected": [
+        "FILE_FORMAT"
+      ],
+      "actual": [
+        "FILE_FORMAT"
+      ],
+      "ok": true
+    },
+    {
+      "rows": 100000,
+      "bytes": 5900067,
+      "final_lf": true,
+      "expected": [
+        "FILE_SIZE"
+      ],
+      "actual": [
+        "FILE_SIZE"
+      ],
+      "ok": true
+    },
+    {
+      "rows": 1000000,
+      "bytes": 59000067,
+      "final_lf": true,
+      "expected": [
+        "FILE_SIZE"
+      ],
+      "actual": [
+        "FILE_SIZE"
+      ],
+      "ok": true
+    }
+  ]
+}

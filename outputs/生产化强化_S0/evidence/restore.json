@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "differences": [],
+  "cutoff": "2026-12-27T16:44:13.571255+00:00",
+  "counts": {
+    "imports": 4,
+    "documents": 0,
+    "jobs": 18080,
+    "acknowledgments": 0,
+    "allocations": 0,
+    "reversals": 0,
+    "audit": 18093,
+    "requests": 239,
+    "tasks": 4,
+    "sync_links": 0,
+    "mock_sheet": 0,
+    "large_uploads": 5,
+    "large_parts": 216
+  },
+  "hashes": {
+    "imports": "6e67399cbe1d8f130dfe21a12c9306826a021cca809d8f4f23c0998df356cee1",
+    "documents": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "jobs": "bc1ca8e510eee85ad1c9f34ce363fbafa8175d79f8b58636f89a0193f60f539b",
+    "acknowledgments": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allocations": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reversals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit": "31323c87b5f5e7d914053c58019d1eada543c9ab2d60a0cf67a6dc1a27d67d56",
+    "requests": "119424f87a68ad1e275330ccd0f47ad3f3fd140ece451f3bf3e85774f4628d6a",
+    "tasks": "89c8720f7db93e1ee7340a3efbf34eea5756ab4e6478267c6983df28fd58ffe6",
+    "sync_links": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mock_sheet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "large_uploads": "b761060dbb1f45077344bc6b3eeb3c0b9e2cedb3d993d6523442739ea2452a26",
+    "large_parts": "327246924d7d107cd60de30a5187c2be7cd7809d8d377c4f8c0d5bc3b2a4c121"
+  },
+  "jobs": 18080,
+  "balances": [
+    {
+      "tenant": "T1",
+      "shop": "S1",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 0,
+      "applied": 0,
+      "outstanding": 0
+    }
+  ],
+  "elapsed_ms": 25938,
+  "source_equal": true,
+  "archive_sha256": "5cf574da22814c9af6dcd174ffd536fb482176a3f9e200295cf512b76737409a",
+  "archive_bytes": 32002761
+}
