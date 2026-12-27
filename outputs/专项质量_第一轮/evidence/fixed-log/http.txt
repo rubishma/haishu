@@ -1,0 +1,3 @@
+{"paths": ["/api/batches/1/files/invoice.csv", "/api/batches/1/export"], "missing_http": [409, 409], "normal_bytes": [8614, 9377], "missing_bytes": [40, 40], "restored": true}
+{"n": 90, "expected": 8999999999999910, "js": "8999999999999910", "status": "preview", "tickets": 90, "issues": []}
+{"n": 91, "expected": 9099999999999909, "js": "undefined", "status": "blocked", "tickets": 0, "issues": ["CENT_RANGE"]}

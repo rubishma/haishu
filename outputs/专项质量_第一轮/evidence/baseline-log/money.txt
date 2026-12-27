@@ -1,0 +1,10 @@
+{"n": 90, "expected": 8999999999999910, "preview": 8999999999999910, "browser": 8999999999999910, "blocked": false, "codes": []}
+{"n": 91, "expected": 9099999999999909, "preview": 9099999999999909, "browser": 9099999999999908, "blocked": false, "codes": []}
+Traceback (most recent call last):
+  File "[HAISHU]\work\quality-5014529\baseline\qa\quality_density.py", line 156, in <module>
+    inspect_web_limit(Path(sys.argv[2]))
+  File "[HAISHU]\work\quality-5014529\baseline\qa\quality_density.py", line 73, in inspect_web_limit
+    check((n==90 and not data['blocked'] and value==expected) or
+  File "[HAISHU]\work\quality-5014529\baseline\qa\http_accept.py", line 28, in check
+    raise Failure(label)
+http_accept.Failure: unsafe web amount

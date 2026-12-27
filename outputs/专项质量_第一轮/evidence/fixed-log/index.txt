@@ -1,0 +1,18 @@
+2026-12-28T05:45:35.3533409+08:00 2026-12-28T05:45:48.7857741+08:00 0 init python -B local_web.py init --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T05:45:48.7929951+08:00 2026-12-28T05:46:07.9247989+08:00 0 restore work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup restore [HAISHU]\work\quality-5014529\fixed\runs\backups\qasize01-ce04ed535916-5cf574da22814c9af6dcd174ffd536fb482176a3f9e200295cf512b76737409a.hsb qasizequality
+2026-12-28T05:46:07.9266244+08:00 2026-12-28T05:46:12.0330964+08:00 0 start python -B local_web.py start --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T05:46:12.0347986+08:00 2026-12-28T05:47:53.8253038+08:00 0 soak work/phase3/venv/Scripts/python.exe -B qa/scale_soak.py qasizequality 8895 [HAISHU]\work\quality-5014529/fixed-log/soak.jsonl
+2026-12-28T05:47:53.8274071+08:00 2026-12-28T05:48:20.7571990+08:00 0 recovered work/phase3/venv/Scripts/python.exe -B qa/scale_run.py qasizequality 8895 48495 1000000 [HAISHU]\work\quality-5014529/fixed-log/recovered
+2026-12-28T05:48:20.7588313+08:00 2026-12-28T05:48:25.6107794+08:00 0 stop python -B local_web.py stop --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T05:48:25.6135370+08:00 2026-12-28T05:48:26.6721638+08:00 0 money work/phase3/venv/Scripts/python.exe -B qa/quality_density.py money [HAISHU]\work\quality-5014529/fixed-log
+2026-12-28T05:48:26.6734097+08:00 2026-12-28T05:48:40.6376560+08:00 0 startScope python -B local_web.py start --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T05:48:40.6390902+08:00 2026-12-28T05:48:54.6497753+08:00 0 scope work/phase3/venv/Scripts/python.exe -B qa/quality_scope.py qascope01 8896 [HAISHU]\work\quality-5014529/fixed-log/scope.jsonl
+2026-12-28T05:48:54.6511437+08:00 2026-12-28T05:49:00.0207013+08:00 0 http work/phase3/venv/Scripts/python.exe -B qa/quality_http.py qascope01 8896
+2026-12-28T05:49:00.0230084+08:00 2026-12-28T05:49:04.8427349+08:00 0 stopScope python -B local_web.py stop --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T05:49:04.8440503+08:00 2026-12-28T05:49:18.6661687+08:00 0 startDense python -B local_web.py start --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T05:49:18.6683914+08:00 2026-12-28T05:49:59.7942141+08:00 0 dense work/phase3/venv/Scripts/python.exe -B qa/quality_density.py qadense01 8897 [HAISHU]\work\quality-5014529/fixed-log/dense.jsonl
+2026-12-28T05:49:59.7953725+08:00 2026-12-28T05:50:04.5706901+08:00 0 stopDense python -B local_web.py stop --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T05:50:04.5731049+08:00 2026-12-28T05:50:18.3096628+08:00 0 startFail python -B local_web.py start --instance qasize09 --port 8890 --pg-port 48490
+2026-12-28T05:50:18.3109105+08:00 2026-12-28T05:50:46.0057626+08:00 0 faults work/phase3/venv/Scripts/python.exe -B qa/scale_run.py qasize09 8890 48490 20001 [HAISHU]\work\quality-5014529/fixed-log/faults
+2026-12-28T05:50:46.0069069+08:00 2026-12-28T05:50:50.9787115+08:00 0 stopFail python -B local_web.py stop --instance qasize09 --port 8890 --pg-port 48490
+2026-12-28T05:50:52.1696809+08:00 2026-12-28T05:51:04.8420383+08:00 0 pool work/phase3/venv/Scripts/python.exe -B qa/quality_pool.py
