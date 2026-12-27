@@ -191,6 +191,9 @@ def publish(c,u,bid,note,hook=lambda point:None):
     allow(u,'clerk','supervisor')
     b=batch(c,u,bid,True)
     require(b['status']=='preview','只有尚未发布的有效预览可以发布')
+    from . import large_engine, staging
+    version=large_engine.VERSION if b['payload'].get('large') else staging.VERSION
+    require(b['payload'].get('version')==version,'规则已更新，请重新上传后复核')
     acct,inv=b['account'],b['invoice']
     c.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,1))',(digest([*scope(u),acct,inv]),))
     old=c.execute("""SELECT id,as_of,payload->'large' AS large FROM imports

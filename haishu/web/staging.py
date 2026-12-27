@@ -183,6 +183,14 @@ def stage(files: dict, as_of: str) -> dict:
     if not blocked(issues):
         summary, result = calculate(tables,as_of,issues)
         results.update(result)
+        # JSON numbers become IEEE-754 doubles in the browser. Preserve the
+        # exact CLI result, but never publish rounded cents on this channel.
+        if any(type(value) is int and abs(value)>2**53-1
+               for record in [summary,*results['findings'],*results['balances']]
+               for key,value in record.items() if key.endswith('_cents')):
+            issues.append(issue('upload',0,'CENT_RANGE','合计超过网页精确美分范围，请拆分或用离线核对',True))
+            summary={}
+            results={k:[] for k in results}
     for err in issues:
         err.setdefault('severity','REVIEW')
     control = (tables['controls'] or [{}])[0]

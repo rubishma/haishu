@@ -14,10 +14,10 @@ from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
 
-from ..ingest import FIELDS, cents, day, moment, validate
+from ..ingest import FIELDS, cents, day, invalid_text, moment, validate
 from .staging import REASONS, _hash
 
-VERSION = 'large-1.0.0'
+VERSION = 'large-1.0.1'
 MAX_ROWS = 1_000_000
 MAX_FINDINGS = 20_000
 MAX_GROUP = 256
@@ -26,7 +26,7 @@ MAX_LINKS = 50_000
 KEYS = {'orders': 'order_id,item', 'parcels': 'parcel',
         'items': 'parcel,order_id,item', 'invoice': 'line'}
 COLUMNS = {k: FIELDS[k].split() for k in (*KEYS, 'rates', 'controls')}
-INVALID = re.compile(r'[\x00-\x1f]').search
+INVALID = re.compile(r'[\x00-\x1f\x7f]').search
 NUMBER = re.compile('[0-9]{1,9}').fullmatch
 
 
@@ -52,6 +52,10 @@ def _rows(folder, name, files):
             fields = next(csv.reader([line], strict=True))
             if len(fields) != len(cols) or INVALID(line.rstrip('\r\n')):
                 raise ValueError(f'{name}.csv:{n} 列数或控制字符异常')
+            # The ASCII path is already checked by INVALID. Use the same
+            # Unicode evidence policy as ordinary uploads before stripping.
+            if not line.isascii() and any(invalid_text(v) for v in fields):
+                raise ValueError(f'{name}.csv:{n} 字段含不可见字符')
             if n == 1:
                 if set(fields) != set(cols):
                     raise ValueError(f'{name}.csv 表头重复或不符合模板')

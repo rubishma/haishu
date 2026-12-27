@@ -8,6 +8,8 @@ from collections import defaultdict
 from datetime import date
 from itertools import groupby
 
+from .ingest import invalid_text
+
 
 def _day(value):
     if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
@@ -38,12 +40,13 @@ def _documents(tables, table, identity, as_of, issues):
     by_id = defaultdict(dict)
     for n, original in enumerate(tables.get(table, []), 2):
         row = {k: (v or "").strip() for k, v in original.items() if not k.startswith("_")}
-        fingerprint = tuple(sorted(row.items()))
         row.update(_file=table + ".csv", _row=original.get("_row", n))
         try:
             day = _day(row.get("on_date" if table == "receipts" else "recorded", ""))
             if day > as_of:
                 continue
+            if any(invalid_text(v) for k,v in row.items() if not k.startswith("_")):
+                raise ValueError("财务单据含不可见控制符或缺少可见文本")
             if not row.get(identity):
                 raise ValueError("缺少单据编号 " + identity)
             if table != "receipts" and _day(row.get("effective", "")) > day:
@@ -57,6 +60,12 @@ def _documents(tables, table, identity, as_of, issues):
         except ValueError as exc:
             _issue(issues, row, "INVALID_FINANCE", str(exc), True)
             continue
+        # Only deduplicate formatting variants of the same attestation.
+        # Keep every source row intact. In particular, line, dates and proof
+        # must still match even when the documents have equal amounts.
+        amount_key = {"credits":"signed_amount", "receipts":"accepted"}.get(table)
+        fingerprint = tuple(sorted((k, row["_cents"] if k == amount_key else v)
+                                   for k,v in row.items() if not k.startswith("_")))
         by_id[row[identity]].setdefault(fingerprint, row)
 
     # One settlement cannot substantiate several credits in a statement.

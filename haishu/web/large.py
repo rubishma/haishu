@@ -38,12 +38,22 @@ def manifest(body):
 
 
 def begin(c,u,body):
+    from .large_engine import VERSION
+    # Only pending previews with obsolete validation require a new upload.
+    # A published invoice still resolves to its immutable original.
+    signature=s.digest(body)
+    old=c.execute('''SELECT b.status,p.version FROM large_uploads l
+        JOIN imports b ON b.id=l.batch_id JOIN import_briefs p ON p.batch_id=b.id
+        WHERE l.tenant=%s AND l.shop=%s AND l.actor=%s AND l.signature=%s''',
+        (*s.scope(u),u['name'],signature)).fetchone()
+    if old and old['status']=='preview' and old['version']!=VERSION:
+        signature=s.digest([VERSION,body])
     row=c.execute("""INSERT INTO large_uploads(tenant,shop,actor,signature,manifest)
         VALUES(%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING RETURNING id""",
-        (*s.scope(u),u['name'],s.digest(body),Jsonb(body))).fetchone()
+        (*s.scope(u),u['name'],signature,Jsonb(body))).fetchone()
     if not row:
         row=c.execute("""SELECT id FROM large_uploads WHERE tenant=%s AND shop=%s AND actor=%s
-                      AND signature=%s""",(*s.scope(u),u['name'],s.digest(body))).fetchone()
+                      AND signature=%s""",(*s.scope(u),u['name'],signature)).fetchone()
     return row
 
 
@@ -73,7 +83,13 @@ def add(c,row,name,n,raw,digest):
     return dict(name=name,part=n,digest=digest)
 
 
-def parts(c,uid,name):
+def _check_part(spec, index, size, digest):
+    s.require(0 <= index < len(spec['parts']) and spec['parts'][index]==digest
+              and size==min(CHUNK,spec['bytes']-index*CHUNK),'原件分片与清单不符')
+
+
+def parts(c,uid,name,spec):
+    count=0
     with c.cursor(name='upload_source') as stream:
         stream.itersize=2
         stream.execute('SELECT part,digest,raw FROM large_parts WHERE upload_id=%s AND name=%s ORDER BY part',
@@ -81,7 +97,10 @@ def parts(c,uid,name):
         for n,r in enumerate(stream):
             data=bytes(r['raw'])
             s.require(n==r['part'] and hashlib.sha256(data).hexdigest()==r['digest'],'原件分片损坏')
+            _check_part(spec,n,len(data),r['digest'])
+            count+=1
             yield data
+    s.require(count==len(spec['parts']),'分片不全，请核查原件')
 
 
 def assemble(c,row,folder):
@@ -90,8 +109,7 @@ def assemble(c,row,folder):
         digest=hashlib.sha256()
         size=0
         with (folder/name).open('xb') as f:
-            for i,data in enumerate(parts(c,row['id'],name)):
-                s.require(hashlib.sha256(data).hexdigest()==spec['parts'][i],'分片校验失败')
+            for data in parts(c,row['id'],name,spec):
                 f.write(data)
                 digest.update(data)
                 size+=len(data)
@@ -155,15 +173,35 @@ def narrow(data,parcel):
 
 
 def source(c,u,bid):
-    return c.execute("""SELECT x.id FROM large_uploads x JOIN imports b ON x.batch_id=b.id
-        WHERE x.tenant=%s AND x.shop=%s AND x.batch_id=%s AND b.payload->>'large_source'=x.id::text""",
+    # Check the complete manifest before starting the HTTP response. A missing
+    # large upload must never fall back to exporting only sparse exception rows.
+    row=c.execute("""SELECT x.id,x.manifest->'files' AS manifest
+        FROM imports b LEFT JOIN large_uploads x ON x.batch_id=b.id
+            AND x.tenant=b.tenant AND x.shop=b.shop AND b.payload->>'large_source'=x.id::text
+        WHERE b.tenant=%s AND b.shop=%s AND b.id=%s AND b.payload->>'large'='true'""",
         (*s.scope(u),bid)).fetchone()
+    if not row:
+        return None
+    s.require(row['id'] is not None and row['manifest'] and set(row['manifest'])==NAMES,
+              '大单原件关联或清单不完整')
+    seen={k:0 for k in NAMES}
+    for part in c.execute("""SELECT name,part,digest,octet_length(raw) AS size
+            FROM large_parts WHERE upload_id=%s ORDER BY name,part""",(row['id'],)):
+        name=part['name']
+        s.require(name in seen and part['part']==seen[name],'大单原件分片不连续')
+        _check_part(row['manifest'][name],part['part'],part['size'],part['digest'])
+        seen[name]+=1
+    s.require(all(seen[k]==len(v['parts']) for k,v in row['manifest'].items()),'大单原件分片不全')
+    return dict(id=row['id'])
 
 
 def download(uid,name,export_date=None):
     with connect() as c:
         c.execute('SET TRANSACTION READ ONLY')
-        data=parts(c,uid,name)
+        row=c.execute("SELECT manifest->'files' AS manifest FROM large_uploads WHERE id=%s",
+                      (uid,)).fetchone()
+        s.require(row and name in row['manifest'],'未找到原件清单')
+        data=parts(c,uid,name,row['manifest'][name])
         if export_date is None:
             yield from data
             return

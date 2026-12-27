@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import re
+import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 
@@ -44,8 +45,22 @@ def day(value):
     return date.fromisoformat(value)
 
 
+def invalid_text(value):
+    """Reject invisible identifiers rather than silently folding them into visible keys."""
+    if value.isascii():
+        return not value.isprintable()
+    visible = False
+    for char in value:
+        category = unicodedata.category(char)
+        if category in ('Cc','Cf','Zl','Zp'):
+            return True
+        if not char.isspace() and not category.startswith('M'):
+            visible = True
+    return not visible and not value.isspace()
+
+
 def moment(value):
-    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?(?:Z|[+-]\d\d:\d\d)', value):
+    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?(?:Z|[+-][0-9]{2}:[0-5][0-9])', value):
         raise ValueError('仓库当地时间须带时区偏移')
     return datetime.fromisoformat(value.replace('Z','+00:00'))
 
@@ -59,6 +74,8 @@ def validate(name, row):
     }
     for key in FIELDS[name].split():
         x = row[key]
+        if invalid_text(x):
+            raise ValueError(key+' 含不可见控制符或缺少可见文本')
         if not x:
             if key in blanks.get(name, set()):
                 continue
