@@ -1,0 +1,5 @@
+2026-12-28T09:40:43.6455339+08:00 2026-12-28T09:40:58.1590862+08:00 0 start python -B local_web.py start --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T09:40:58.1703795+08:00 2026-12-28T09:41:07.5728951+08:00 0 edge node qa/edge.cjs
+2026-12-28T09:41:07.5750215+08:00 2026-12-28T09:41:12.3873506+08:00 0 stop python -B local_web.py stop --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T09:41:12.3892610+08:00 2026-12-28T09:41:26.8138022+08:00 0 tests work/phase3/venv/Scripts/python.exe -B -m unittest discover -s tests -q
+2026-12-28T09:41:26.8155102+08:00 2026-12-28T09:41:38.0597255+08:00 0 extra work/phase3/venv/Scripts/python.exe -B -m unittest qa.test_staging qa.test_quality_money qa.test_quality_large qa.test_large_engine qa.test_width -q

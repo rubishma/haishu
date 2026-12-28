@@ -1,0 +1,2 @@
+{"stage": "legacy", "sha256": "69ad1334071fe1e90441ea30b1212c509a1db27632fc5d6bfce966e3befab0f7", "counts": {"preview done 200": 11, "publish done 200": 5, "publish failed 409": 5}}
+{"stage": "release", "sha256": "69ad1334071fe1e90441ea30b1212c509a1db27632fc5d6bfce966e3befab0f7", "counts": {"preview done 200": 11, "publish done 200": 5, "publish failed 409": 5}}

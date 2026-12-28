@@ -1,0 +1,4 @@
+{"event": "rejected", "cause": "checksum", "imports": 0}
+{"event": "restored", "schema": 6, "elapsed_ms": 282, "counts": {"imports": 9, "documents": 64, "jobs": 161, "acknowledgments": 1, "allocations": 2, "reversals": 1, "audit": 192, "requests": 17, "tasks": 21, "sync_links": 0, "mock_sheet": 0, "large_uploads": 1, "large_parts": 6}, "balances": [{"tenant": "T1", "shop": "S1", "account": "AC1", "currency": "USD", "confirmed": 600, "applied": 201, "outstanding": 399}], "last": 195}
+{"event": "rejected", "cause": "not empty", "imports": 9}
+{"event": "verified", "no_sessions": true, "backup": "40dea789b43a114bf14104eec135ac2ef13b025e14280b73f296f7235b43223e", "all_tables": true}

@@ -1,0 +1,5 @@
+2026-12-28T09:24:55.1775247+08:00 2026-12-28T09:26:17.1495339+08:00 1 lifecycle work/phase3/venv/Scripts/python.exe -B qa/ops_lifecycle.py
+2026-12-28T09:26:17.1779538+08:00 2026-12-28T09:26:30.9690992+08:00 0 uiStart python -B local_web.py start --instance qaopsui --port 8894 --pg-port 48494
+2026-12-28T09:26:30.9710742+08:00 2026-12-28T09:26:37.2463380+08:00 0 operator node qa/ops_experience.cjs [HAISHU]\work\quality-d3c7250/base-log/view
+2026-12-28T09:26:37.2484511+08:00 2026-12-28T09:26:42.1900584+08:00 0 uiStop python -B local_web.py stop --instance qaopsui --port 8894 --pg-port 48494
+2026-12-28T09:37:12.3319183+08:00 2026-12-28T09:37:42.8739915+08:00 1 mismatched work/phase3/venv/Scripts/python.exe -B qa/ops_credentials.py

@@ -1,0 +1,5 @@
+{"bid": 1, "parcels": 1000, "multiple_fees": 0, "shared_orders": 0, "full_fetch_decode_ms": 32.344}
+{"bid": 2, "parcels": 5000, "multiple_fees": 0, "shared_orders": 0, "full_fetch_decode_ms": 163.726}
+{"bid": 3, "parcels": 10000, "multiple_fees": 0, "shared_orders": 0, "full_fetch_decode_ms": 311.357}
+{"bid": 4, "parcels": 20000, "multiple_fees": 0, "shared_orders": 0, "full_fetch_decode_ms": 651.892}
+{"evidence_bytes": 50364416, "db_bytes": 120018611}

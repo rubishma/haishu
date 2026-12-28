@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "[PYTHON]\lib\runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "[PYTHON]\lib\runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "[HAISHU]\work\quality-d3c7250\legacy\haishu\web\backup.py", line 175, in <module>
+    result={'restore':restore,'compare':compare}[op](*args)
+  File "[HAISHU]\work\quality-d3c7250\legacy\haishu\web\backup.py", line 119, in compare
+    meta=verify(path)
+  File "[HAISHU]\work\quality-d3c7250\legacy\haishu\web\backup.py", line 99, in verify
+    require(path.parent==STORE.resolve() and path.suffix=='.hsb' and digest(path)==path.stem.split('-')[-1],
+  File "[HAISHU]\work\quality-d3c7250\legacy\haishu\web\backup.py", line 23, in require
+    raise ValueError(msg)
+ValueError: Invalid backup path or checksum

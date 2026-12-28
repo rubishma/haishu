@@ -1,0 +1,12 @@
+USD cents (600, 0, 600, 'approved') live 0 version 4 events 4
+USD cents (600, 399, 201, 'partial') live 399 version 5 events 5
+apply [200, 409]
+USD cents (600, 600, 0, 'closed') live 600 version 6 events 6
+reverse [409, 200]
+USD cents (600, 201, 399, 'partial') live 201 version 7 events 7
+switch STD EXPRESS HTTP 409 old/new batch 1 1 unchanged True
+switch W1 W9 HTTP 409 old/new batch 1 1 unchanged True
+switch 2026-11-01 2026-11-02 HTTP 409 old/new batch 1 1 unchanged True
+USD cents (600, 201, 399, 'partial') live 201 version 8 events 9
+fresh upload after stale rejection expected parent 5 actual 5 old/fresh id 6 7 HTTP 200
+USD cents (600, 201, 399, 'partial') live 201 version 10 events 13

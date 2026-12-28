@@ -1,0 +1,2 @@
+{"bid": 9, "parcels": 160, "multiple_fees": 0, "shared_orders": 0, "full_fetch_decode_ms": 6.958}
+{"evidence_bytes": 270336, "db_bytes": 10696371}

@@ -1,0 +1,6 @@
+{"route": "/api/batches/4", "http": 200, "rows": 20000, "bytes": 31278930, "ms": 1217.429, "decode_ms": 339.284}
+{"route": "/api/batches/4?ticket=36000", "http": 200, "rows": 1, "bytes": 3757, "ms": 29.755, "decode_ms": 0.091}
+{"route": "/api/batches/4", "http": 200, "rows": 20000, "bytes": 31278930, "ms": 1198.235, "decode_ms": 357.661}
+{"route": "/api/batches/4?ticket=36000", "http": 200, "rows": 1, "bytes": 3757, "ms": 28.748, "decode_ms": 0.112}
+{"route": "/api/batches/4", "http": 200, "rows": 20000, "bytes": 31278930, "ms": 1143.483, "decode_ms": 359.874}
+{"route": "/api/batches/4?ticket=36000", "http": 200, "rows": 1, "bytes": 3757, "ms": 30.817, "decode_ms": 0.107}

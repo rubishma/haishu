@@ -1,0 +1,10 @@
+generate 10000 32.749
+manifest 10000 132.828
+upload 10000 875.011
+finish 10000 651.235
+publish 10000 475.764
+replay 10000 654.957
+originals 10000 1253.401
+export 10000 319.84
+oracle 10000 224.235
+complete 10000 
