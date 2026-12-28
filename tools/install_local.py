@@ -15,7 +15,8 @@ def install(source):
     dest=ROOT/'work'/'phase3'
     if dest.exists():
         raise RuntimeError('Runtime exists, choose a fresh copy')
-    for name in ('venv/Scripts/python.exe','pgsql/package/native/bin/postgres.exe','installed'):
+    for name in ('venv/Scripts/python.exe','pgsql/package/native/bin/postgres.exe',
+                 'pgsql/package/native/bin/pg_ctl.exe','pgsql/package/native/bin/initdb.exe','installed'):
         if not (runtime/name).is_file():
             raise RuntimeError('Missing local runtime '+name)
     for part in ('venv','pgsql'):

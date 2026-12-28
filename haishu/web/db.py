@@ -45,6 +45,11 @@ def init():
                 raise RuntimeError('本地账号文件缺失，未覆盖已有身份')
             keys.write_text(json.dumps({name:secrets.token_urlsafe(12) for name in USERS}),encoding='utf-8')
         values=json.loads(keys.read_text(encoding='utf-8'))
+        if not isinstance(values,dict):
+            raise RuntimeError('本地账号文件格式无效，请还原本实例的原文件')
+        existing={row['name'] for row in c.execute('SELECT name FROM members').fetchall()}
+        if any(not isinstance(values.get(n),str) or not values[n] for n in existing):
+            raise RuntimeError('已有账号缺少凭据，请还原本实例的 accounts.json，未改写登录说明')
         if set(USERS)-set(values):
             for name in set(USERS)-set(values):
                 values[name]=secrets.token_urlsafe(12)

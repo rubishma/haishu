@@ -12,7 +12,7 @@ import hashlib
 import secrets
 import hmac
 from typing import List
-from datetime import date
+from datetime import date,datetime,timezone
 import psycopg
 import uvicorn
 from fastapi import FastAPI, Request, Response, Form, File, UploadFile
@@ -22,6 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from .db import ROOT, HERE, HOME, connect, password
 from . import staging, service as s
 
+STARTED=datetime.now(timezone.utc)
 PORT=int(os.environ.get('HS_PORT',8731))
 HOST=f'127.0.0.1:{PORT}'
 COOKIE=f'haishu_{PORT}'
@@ -93,6 +94,24 @@ def home():
 @app.get('/health')
 def health():
     return dict(instance=HOME.name,launch=os.environ['HS_LAUNCH'])
+
+@app.get('/ready')
+def readiness():
+    # Anonymous probe discloses no identities, balances, task contents or secrets.
+    try:
+        with reads.reader() as c:
+            row=c.execute("""SELECT (SELECT max(version) FROM schema_migrations)=6
+                 AND to_regclass('public.import_briefs') IS NOT NULL
+                 AND to_regclass('public.ticket_evidence') IS NOT NULL AS schema_ok,
+                 EXISTS(SELECT 1 FROM worker_health
+                        WHERE heartbeat >= %s AND heartbeat>now()-interval '10 seconds') AS recent""",
+                 (STARTED,)).fetchone()
+        ok=bool(row['schema_ok'] and row['recent'])
+        return JSONResponse(dict(ready=ok,database=True,schema=bool(row['schema_ok']),
+                                 worker=row['recent']),status_code=200 if ok else 503)
+    except psycopg.Error:
+        return JSONResponse(dict(ready=False,database=False,schema=False,worker=False),status_code=503)
+
 
 @app.post('/api/login')
 def login(req:Request,body:dict,res:Response):
