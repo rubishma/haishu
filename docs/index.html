@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="刘霏的海枢个人项目。跟着一笔模拟运费，从发现重复收费到核对抵扣余额，再看数据库恢复验证。">
+<title>海枢 · 运费核查回放 | 刘霏的作品集</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#09273d;--ink:#102f46;--muted:#536a7b;--mint:#67e4c8;--teal:#007565;--line:#dce6e9;--gold:#955000}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.65 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ea941c;outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:radial-gradient(ellipse 55% 110% at 85% 95%,#165b69 10%,transparent 100%),var(--navy);color:white;overflow:hidden}
+nav,.logo,.row,.actions,.status,footer{display:flex;align-items:center}
+nav,footer,.row,.actions{justify-content:space-between}
+nav{height:74px;border-bottom:1px solid #ffffff26}
+.logo{gap:10px}.logo b{font-size:22px;letter-spacing:.06em}.logo span{font-weight:500;font-size:15px;color:#bed4e1;letter-spacing:.04em;border-left:1px solid #66818c;padding-left:14px;margin-left:4px;line-height:1.1}
+nav a{font-size:14px;color:#dce8ed;margin-left:24px}
+.hero{padding:39px 0 100px;position:relative;isolation:isolate}
+.eyebrow{font-weight:600;font-size:14px;color:var(--mint);letter-spacing:.08em}
+h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:.015em;line-height:1.3;margin:13px 0 14px;text-wrap:balance}
+.lead{font-size:17px;color:#daebf2;line-height:1.85}.lead strong{color:#ffca72;white-space:nowrap}.ship{position:absolute;width:45%;right:-3%;bottom:45px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);overflow:visible}
+main.wrap{margin-top:-64px;position:relative}
+.panel{background:white;border-radius:20px;box-shadow:0 12px 36px #183f5311,0 2px 5px #183f5309;display:grid;grid-template-columns:46% 54%}
+.bill,.ledger{padding:30px 34px 28px;min-width:0}.bill{border-right:1px solid var(--line)}
+h2{font-size:21px;line-height:1.5;letter-spacing:.015em}
+.kicker{color:#617584;font-size:13px;letter-spacing:.04em}.code{font-family:Consolas,monospace;letter-spacing:.02em}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;margin:15px 0 0}
+th{font-size:13px;font-weight:500;color:var(--muted)}td,th{padding:8px;border-bottom:1px solid #e7eef0}td:first-child{font:14px Consolas,monospace;color:#465e73}td:last-child,th:last-child{text-align:right}td:last-child{font-weight:600}
+tr.warn td{background:#fff4de;color:var(--gold);border-color:#f2e3c2}tr.warn td:first-child{font-weight:bold}em{font-size:12px;font-style:normal;vertical-align:1px;background:#ffe1a6;color:#7d4000;border-radius:4px;padding:2px 5px;margin-left:6px;white-space:nowrap}
+.calc{margin:15px 0 10px;display:flex;align-items:center;justify-content:space-between;font-weight:500;color:var(--muted)}
+.calc b{color:var(--ink);font-size:18px;margin-left:4px}.calc strong,.calc strong b{color:var(--gold)}.calc span{white-space:nowrap}
+.note{color:var(--muted);font-size:14px;line-height:1.7}
+#replay,#evidence{scroll-margin-top:20px}
+.status{background:#e4f7f1;font-size:13px;gap:6px;color:#006a5a;border-radius:16px;padding:3px 11px;font-weight:600}
+.status:before{content:"";width:6px;height:6px;border-radius:100%;background:currentColor}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0 15px}
+.metrics div{display:grid;gap:1px;color:var(--muted);font-size:14px}
+.metrics b{font:700 38px/1.22 "Segoe UI",Arial,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.metrics div+div{border-left:1px solid var(--line);padding-left:24%}.metrics div:nth-child(2) b{color:var(--teal)}.metrics div:last-child b{color:var(--gold)}
+.track{display:flex;height:8px;gap:4px}.track i{flex:1;border-radius:2px;background:#f4b453}.track i.used{background:#109783}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#edf3f5;border-radius:11px;gap:3px;margin:22px 0 14px}
+.steps button{background:transparent;color:#425e72;border:0;padding:10px 0;line-height:1.5;font-size:14px;font-weight:600;border-radius:8px;white-space:nowrap}.steps button:hover{background:#dce8eb}.steps button[aria-pressed=true]{background:#10364c;color:white;box-shadow:0 2px 6px #112b3a21}
+#detail{min-height:79px}h3{font-size:16px;line-height:1.6;margin-bottom:4px}
+.actions{gap:10px;margin-top:12px}.actions button{font-size:14px;font-weight:600;background:var(--teal);border:0;color:white;border-radius:9px;padding:11px 20px;line-height:1.5}.actions button:hover{background:#005c52}
+.actions a{font-size:14px;color:var(--teal);font-weight:600;padding:8px 0}
+#evidence{padding:35px 0 5px}
+#evidence .row{margin:0 0 15px}.links{display:flex;gap:10px;align-items:center;color:var(--teal);font-weight:600;font-size:14px}
+.records{border:1px solid #dbe5e7;border-radius:16px;background:#fff;overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:20px;cursor:pointer;padding:18px 25px;list-style:none;font-size:16px;font-weight:600}summary::-webkit-details-marker{display:none}
+summary:hover{background:#f8fbfb}summary:focus-visible{outline-offset:-4px}
+summary span{color:var(--teal);font-size:14px;flex:none}summary:after{content:'+';font-size:22px;font-weight:400;margin-left:auto;color:#567282;line-height:1}details[open] summary:after{content:'−'}
+details p{color:#425e72;padding:0 68px 18px 101px;max-width:980px;line-height:1.85}
+details a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{white-space:nowrap}
+@media(max-width:1080px){.bill,.ledger{padding:24px 22px}.ship{right:-6%}.lead{font-size:16px}.calc{font-size:14px}.calc b{font-size:16px}td,th{padding:8px 5px}.steps button{font-size:13px}.metrics b{font-size:32px}}
+@media(max-width:890px){.wrap{width:min(92%,680px)}.panel{grid-template-columns:1fr}.bill{border:0;border-top:1px solid var(--line)}.ledger{grid-row:1}.lead{max-width:69%}.lead br{display:none}.ship{width:45%;right:-10%;bottom:44px}.hero{padding:26px 0 88px}.steps button{font-size:15px}.bill,.ledger{padding:24px 28px}td,th{padding:8px 10px}.calc b{font-size:18px}.metrics div+div{padding-left:21%}.metrics{padding-top:16px}#detail{min-height:74px}nav{height:64px}nav a{margin-left:15px}}
+@media(max-width:620px){.wrap{width:92%}nav{height:58px}.logo{gap:6px}.logo svg{width:30px}.logo b{font-size:19px}.logo span{display:none}nav a{font-size:13px;margin-left:10px}.hero{padding:24px 0 58px}.ship{display:none}.eyebrow{font-size:13px}h1{font-size:clamp(21px,6.2vw,31px);margin:9px 0 10px;letter-spacing:0}.lead br{display:block}.lead{max-width:100%;font-size:clamp(13px,4vw,16px);line-height:1.8}.panel{border-radius:16px}main.wrap{margin-top:-32px}.ledger,.bill{padding:20px 18px}h2{font-size:18px}.metrics div{font-size:13px}.metrics b{font-size:30px}.metrics{padding:13px 0}.metrics div+div{padding-left:18%}.steps{margin:17px 0 13px;gap:1px;padding:3px}.steps button{font-size:13px;padding:12px 0}.actions{margin-top:10px}.actions button{padding:11px 15px}.actions a{font-size:13px}#detail{min-height:77px}table{font-size:14px;margin-top:9px}td,th{padding:8px 4px}td:first-child{font-size:13px}.calc{font-size:13px}.calc b{font-size:16px;margin-left:2px}#evidence{padding-top:24px}summary{padding:15px 16px;font-size:14px;gap:12px}summary span{font-size:13px}details p{padding:0 16px 16px;font-size:14px}.kicker{font-size:12px}footer{align-items:start;font-size:12px;flex-direction:column;gap:8px}}
+@media(max-width:370px){.bill,.ledger{padding:16px 12px}.steps button{font-size:12px}table{font-size:13px}td,th{padding:8px 2px}.calc{font-size:12px}.calc b{font-size:14px}.actions button{padding:10px 12px}.metrics div+div{padding-left:13%}em{margin-left:3px;padding:1px 3px}#detail{min-height:101px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="项目导航">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#6fe7c8" d="M18 1 33 9 18 17 3 9Z"/><path fill="white" d="M3 13 16 20v8L3 21Z"/><path fill="#6fe7c8" d="M33 13 20 20v8l13-7ZM3 25l15 8 15-8v4L18 36 3 29Z"/></svg><b>海枢</b><span>履约与运费核查</span></div>
+<div><a href="https://github.com/rubishma">刘霏的作品集 ↗</a><a href="https://github.com/rubishma/haishu">项目源码 ↗</a></div>
+</nav>
+<div class="hero">
+<div class="eyebrow">跨境电商 · 模拟账单交互回放</div>
+<h1>同一个包裹，运费收了两次？</h1>
+<p class="lead">海枢按包裹核对运费，查出一笔重复收费。<br>多收 6 美元，已抵 4 美元，<strong>待抵 2 美元。</strong></p>
+<svg class="ship" viewBox="0 0 520 240" aria-hidden="true">
+<defs>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fad695"/><stop offset="1" stop-color="#e88844"/></linearGradient>
+<pattern id="rib" patternUnits="userSpaceOnUse" width="6" height="22"><path d="M3 2v18" stroke="#052337" opacity=".24" stroke-width="2"/></pattern>
+<g id="box"><rect width="52" height="22" rx="1"/><rect width="52" height="22" fill="url(#rib)"/><path d="M2 1h48" stroke="#fff" opacity=".3"/></g>
+</defs>
+<circle cx="364" cy="100" r="70" fill="url(#sun)"/>
+<path stroke="#77dace" fill="none" opacity=".28" d="M254 114a110 110 0 0 1 220 0M272 99a92 92 0 0 1 184 0"/>
+<path stroke="#8ce9d8" stroke-width="1.5" stroke-dasharray="5 6" fill="none" d="M38 129Q124 1 264 54T480 63"/>
+<g stroke="#b6fff1" stroke-width="3" fill="#11605d"><circle cx="38" cy="129" r="5"/><circle cx="264" cy="54" r="5"/><circle cx="480" cy="63" r="5"/></g>
+<g stroke="#10364b" stroke-width="2" fill="none"><path d="M342 65q7-4 12 1 4-7 13-7m12 18q5-4 10-1 3-4 9-4"/></g>
+<g fill="#21576a"><path d="M0 178l80-10 60 5 109-21 69 9 106-40 30 11 66-15v85H0Z"/><path d="M387 143V98h12v45m28 0V86h10v57m11 0v-40h9v40m9 0v-24h27v24"/></g>
+<g stroke="#c8efee" fill="#ccedef"><path d="M101 153V96h32v57M95 111V98h44v13Z"/><path d="M115 98V68m-7 10h17m-13 12h15" stroke-width="2"/></g>
+<path stroke="#10364b" stroke-width="5" stroke-dasharray="6 3" d="M98 105h40m-31 14h21m-21 10h21"/>
+<g fill="#6ce2c3"><use href="#box" x="151" y="124"/><use href="#box" x="206" y="100"/><use href="#box" x="261" y="76"/><use href="#box" x="316" y="124"/></g>
+<g fill="#f2aa58"><use href="#box" x="151" y="100"/><use href="#box" x="261" y="124"/><use href="#box" x="316" y="100"/></g>
+<g fill="#34949b"><use href="#box" x="206" y="124"/><use href="#box" x="261" y="100"/><use href="#box" x="206" y="76"/></g>
+<path fill="#092639" d="M58 143h23l10 5h251l21-11h67l-36 47H90Z"/><path fill="#46c7b4" d="M70 158h294l28-11h31l-6 7h-23l-26 10H75Z"/><path fill="#f0af64" d="M84 175h317l-8 10H90Z"/>
+<g fill="#bfdfdc"><circle cx="102" cy="153" r="2"/><circle cx="112" cy="153" r="2"/><circle cx="122" cy="153" r="2"/><circle cx="398" cy="142" r="2"/></g>
+<path fill="#187280" d="M0 185q90-10 173 0t167 0 180-5v60H0Z"/><g fill="none" stroke-linecap="round" stroke-width="2"><path stroke="#5bccc2" d="M11 186h95m14 2h36m57-2h48m22 6h73m22-7h53m8-4h27M90 198h124m8 6h43m151-7h86"/><path stroke="#f5b862" d="M325 186h45m-16 6h32m-50 5h35m-9 6h21"/></g>
+<path fill="#114355" d="M0 208q76-13 154 1t179-2 187 7v26H0Z"/>
+</svg>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="panel">
+<section class="bill" id="bill">
+<div class="row"><h2>核对原始账单</h2><span class="kicker code">INV11 / USD</span></div>
+<table aria-label="运费账单 INV11，金额单位美元">
+<thead><tr><th>行号</th><th>包裹</th><th>收费项目</th><th>金额</th></tr></thead>
+<tbody>
+<tr><td>NOV-01</td><td>P01</td><td>基础费</td><td>$6</td></tr>
+<tr><td>NOV-02</td><td>P02</td><td>基础费</td><td>$6</td></tr>
+<tr><td>NOV-03</td><td>P02</td><td>偏远附加费</td><td>$2</td></tr>
+<tr class="warn"><td>NOV-04</td><td>P02</td><td>基础费<em>重复</em></td><td>$6</td></tr>
+</tbody>
+</table>
+<div class="calc"><span>账单<b>$20</b></span>−<span>应付<b>$14</b></span>＝<strong>多收<b>$6</b></strong></div>
+<p class="note">按出库日价卡，基础费每包收一次。P02 的偏远附加费正常，第 4 行的基础费重复。</p>
+</section>
+<section class="ledger" id="replay" aria-label="财务交互回放">
+<div class="row"><h2>跟踪抵扣进度</h2><span class="status" id="status">部分抵扣</span></div>
+<div class="metrics"><div>确认多收<b>$6</b></div><div>已抵扣<b id="used">$4</b></div><div>待抵扣<b id="due">$2</b></div></div>
+<div class="track" aria-hidden="true"><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i></i><i></i></div>
+<div class="steps" role="group" aria-label="选择回放步骤">
+<button aria-pressed="false">确认多收</button>
+<button aria-pressed="false">抵扣 $4</button>
+<button aria-pressed="false">再抵 $2</button>
+<button aria-pressed="true">撤销 $2</button>
+</div>
+<div id="detail" aria-live="polite" aria-atomic="true"><h3 id="title">撤销第二笔，仍需跟进 2 美元</h3>
+<p class="note" id="explain">财务修正结算单，撤销第二笔抵扣。第一笔仍有效，工单从“已结清”变回“部分抵扣”。</p></div>
+<div class="actions"><button id="next">从头回放 ↺</button><a href="#evidence">查看核查记录 ↓</a></div>
+</section>
+</div>
+<section id="evidence">
+<div class="row"><h2>本机验证记录</h2><span class="kicker">合成单据 · 2026-12-28</span></div>
+<div class="records">
+<details><summary><span>账单核算</span>为何两次核对都剩 2 美元？</summary>
+<p>截至 12 月 7 日的命令行试算只计入第一笔 4 美元，第二笔还没生效。上面的网页回放则还原了另一次实测，先抵完 6 美元，再因结算单修正撤销第二笔。两次结果相同，过程不同。</p></details>
+<details><summary><span>操作追踪</span>撤销后能查到操作原因吗？</summary>
+<p>在 Edge 桌面端，操作员认领并提交工单，主管批准回执，财务先后核销两笔，再撤销第二笔。切换到 390 像素宽的手机视图，用结算单号 SET2 检索审计日志，能查到“模拟结算单修正，撤销 SET2。”</p></details>
+<details><summary><span>备份恢复</span>恢复后工单和余额还在吗？</summary>
+<p>在同一台电脑上重启服务，再把备份还原到新的 PostgreSQL 空库。逐一比对 13 张表和 8 份原始文件的摘要，未发现差异。工单仍为第 7 版，最后一条操作仍是撤销。按美分核算，确认 600，已抵 400，待抵 200。</p></details>
+</div>
+</section>
+<footer><span>刘霏 · AI 辅助个人项目。本页为静态交互回放，未接入真实店铺或支付服务。</span><a href="https://github.com/rubishma/haishu">在 GitHub 查看海枢 ↗</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const moments = [
+  [0, '待抵扣', '主管核实回执，确认多收 6 美元', '运营核对包裹 P02 的两笔基础费，提交重复收费记录。主管根据回执 ACK6 批准 6 美元，此时还没有实际抵扣。', '抵扣 4 美元 →'],
+  [4, '部分抵扣', '第一笔抵扣后，还剩 2 美元', '财务核对第一张结算单 SET4，抵扣 4 美元。剩下 2 美元还没有结清，工单继续保留。', '再抵 2 美元 →'],
+  [6, '已结清', '两笔合计抵扣 6 美元', '财务根据第二张结算单 SET2 再抵扣 2 美元，余额变为零。后来结算单发生修正，需要撤销这一笔。', '撤销第二笔 →'],
+  [4, '部分抵扣', byId('title').textContent, byId('explain').textContent, byId('next').textContent]
+];
+let stage = 3;
+const controls = document.querySelectorAll('.steps button');
+function show(i) {
+  stage = i;
+  const [applied, status, title, detail, next] = moments[i];
+  byId('status').textContent = status;
+  byId('used').textContent = '$' + applied;
+  byId('due').textContent = '$' + (6 - applied);
+  byId('title').textContent = title;
+  byId('explain').textContent = detail;
+  byId('next').textContent = next;
+  document.querySelectorAll('.track i').forEach((el,n) => el.classList.toggle('used', n < applied));
+  controls.forEach((el,n) => el.setAttribute('aria-pressed',String(n === i)));
+}
+controls.forEach((el,n) => el.addEventListener('click', () => show(n)));
+byId('next').addEventListener('click', () => show((stage + 1) % moments.length));
+</script>
+</body>
+</html>

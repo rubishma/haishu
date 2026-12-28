@@ -1,0 +1,1 @@
+"""Haishu acceptance tests."""

@@ -1,0 +1,33 @@
+[
+  {
+    "event": "outage",
+    "http": true,
+    "ready": 503,
+    "desk": 503
+  },
+  {
+    "event": "checks",
+    "wrong_pg_start": true,
+    "wrong_stop": true,
+    "degraded": true,
+    "false_start": true,
+    "recovered": true,
+    "partial_file": true
+  },
+  {
+    "utc": "2026-12-28T01:39:16.445307+00:00",
+    "event": "traversal",
+    "pages": 180,
+    "verified": 36000,
+    "duplicates": 0,
+    "missing": 0,
+    "ordered_id_sha256": "690ca91840df9546629057a7cfda8cf05838cc27029a96edd3b7b74e952444cb"
+  },
+  {
+    "utc": "2026-12-28T01:39:23.209855+00:00",
+    "event": "complete",
+    "verified": 36000,
+    "invalid": 10,
+    "filters": 15
+  }
+]

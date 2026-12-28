@@ -1,0 +1,118 @@
+{
+  "compared": [
+    "before_restart",
+    "after_restart",
+    "restored_empty_database"
+  ],
+  "matching_fields": {
+    "counts": {
+      "imports": 1,
+      "documents": 8,
+      "jobs": 1,
+      "acknowledgments": 1,
+      "allocations": 2,
+      "reversals": 1,
+      "audit": 9,
+      "requests": 6,
+      "tasks": 2,
+      "sync_links": 0,
+      "mock_sheet": 0,
+      "large_uploads": 0,
+      "large_parts": 0
+    },
+    "hashes": {
+      "imports": "2f5916f229954ca6b30f4d36f8d849a3ce94547ec02808acbff165c10d4696f4",
+      "documents": "394f7a2b95273f32836a3765c0efda11da95048dfba10fd239fa972ab460f078",
+      "jobs": "3f00d68bae9aa645dcbc04bbe39ce18b71944553cd6ff9f1a978b4de849a9ab8",
+      "acknowledgments": "8b11a528cd0886b8b86f7ce2e91ba9f07700cb0b1d274e1bee8c32cae247cb37",
+      "allocations": "5173e6b2b9919920952fe668123af709d756c1152c092c30f6a13a7feb22d69b",
+      "reversals": "68de1a68f8e880800dc45d886ce3317b58ef359a89d04bc30730acc58d7ca33d",
+      "audit": "feaff0e6b0ec497c95f9c5cc393595c88fe118eb59e4d0ef92f49ac97a690a10",
+      "requests": "c8e0f74bebd12f6d0d8cfd5e799b9030ec529dd1b93af7d9f519778ce199ee0e",
+      "tasks": "48d2dd0d18703e37a21796ba1b370acf8ef8c04f9d3a147c44685233049c323b",
+      "sync_links": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mock_sheet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "large_uploads": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "large_parts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attachments": [
+      {
+        "batch_id": 1,
+        "name": "controls.csv",
+        "sha256": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4"
+      },
+      {
+        "batch_id": 1,
+        "name": "credits.csv",
+        "sha256": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea"
+      },
+      {
+        "batch_id": 1,
+        "name": "invoice.csv",
+        "sha256": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"
+      },
+      {
+        "batch_id": 1,
+        "name": "items.csv",
+        "sha256": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c"
+      },
+      {
+        "batch_id": 1,
+        "name": "orders.csv",
+        "sha256": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0"
+      },
+      {
+        "batch_id": 1,
+        "name": "parcels.csv",
+        "sha256": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a"
+      },
+      {
+        "batch_id": 1,
+        "name": "rates.csv",
+        "sha256": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d"
+      },
+      {
+        "batch_id": 1,
+        "name": "receipts.csv",
+        "sha256": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+      }
+    ],
+    "balances": [
+      {
+        "tenant": "T1",
+        "shop": "S1",
+        "account": "AC1",
+        "currency": "USD",
+        "confirmed": 600,
+        "applied": 400,
+        "outstanding": 200
+      }
+    ],
+    "active_jobs": [
+      {
+        "tenant": "T1",
+        "shop": "S1",
+        "account": "AC1",
+        "invoice": "INV11",
+        "id": 1,
+        "status": "partial",
+        "version": 7,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200
+      }
+    ],
+    "last_event": [
+      {
+        "id": 9,
+        "tenant": "T1",
+        "shop": "S1",
+        "actor": "finance1",
+        "action": "reverse",
+        "created": "2026-12-28 06:00:34.881575+00:00"
+      }
+    ],
+    "differences": [],
+    "ok": true
+  }
+}

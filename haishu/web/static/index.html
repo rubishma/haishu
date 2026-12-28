@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b48">
+<title>海枢 · 运费核查</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/assist.css">
+<script defer src="/static/assist.js"></script>
+<script defer src="/static/app.js"></script>
+</head>
+<body>
+<div id="app"><p class="loading">正在连接海枢本地服务…</p></div>
+<div id="message" role="status" aria-live="polite"></div>
+<template id="brand">
+<div class="brand">
+<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 11 20 2 37 11 20 20Z M3 20 20 29 37 20 M3 29 20 38 37 29"/></svg>
+<div>海枢<small>HAISHU</small></div></div>
+</template>
+<template id="art">
+<svg viewBox="0 0 450 210" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="港口与集装箱船线稿">
+<defs><pattern id="rib" width="7" height="26" patternUnits="userSpaceOnUse"><path d="M3 1V25" opacity=".48"/></pattern>
+<g id="container"><rect width="59" height="25" rx="1" fill="currentColor" fill-opacity=".09"/><rect x="2" y="2" width="55" height="21" fill="url(#rib)" stroke="none"/></g></defs>
+<g opacity=".25"><path d="M10 64H440 M10 112H440 M10 16H440M75 5V165 M150 5V165 M225 5V165 M300 5V165 M375 5V165" stroke-dasharray="2 6"/></g>
+<circle cx="369" cy="46" r="28" fill="#ffd69b" stroke="none"/>
+<g opacity=".72"><path d="M52 145V12H60V145 M31 48H249V56H31Z M32 48 57 11 184 48 M102 56V82 H122 V56 M111 82V91 M88 91H135 M70 145 52 71 35 145 M52 56 14 117V145 M60 61 106 132" />
+<path d="M88 94H135V115H88Z" fill="#11545b"/>
+<path d="M264 36q6-8 13 0q6-8 13 0 M293 16q5-6 10 0q5-6 10 0"/></g>
+<g fill="#123b48"><path d="M72 144H127V84H116V77H172V84H161V144H395L429 119 407 154 384 174H110L89 167Z"/>
+<path d="M132 77V60H147V77M120 92H169V99H120Z M125 114H164V122H125Z"/>
+<path d="M77 150H405L384 174H110L89 167Z" fill="#429995" stroke="none"/></g>
+<use href="#container" x="175" y="116"/><use href="#container" x="238" y="116"/><use href="#container" x="301" y="116"/>
+<use href="#container" x="175" y="88"/><use href="#container" x="238" y="88"/>
+<path d="M15 175H436 M126 186H267 M308 186H407 M20 186H82 M182 197H340" opacity=".8"/>
+</svg>
+</template>
+</body>
+</html>

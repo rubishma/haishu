@@ -1,0 +1,3 @@
+﻿shop,order_id,item,warehouse,parcel,units,kind
+S1,H1001,L01,W1,P01,2,SALE
+S1,H1001,L01,W1,P02,1,SALE

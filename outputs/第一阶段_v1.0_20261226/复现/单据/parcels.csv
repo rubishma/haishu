@@ -1,0 +1,3 @@
+﻿warehouse,parcel,carrier,track,shipped_at,remote,proof,service
+W1,P01,C1,T01,2026-11-18T15:00:00-08:00,0,Z01,STD
+W1,P02,C1,T02,2026-11-18T16:00:00-08:00,1,Z02,STD

@@ -1,0 +1,11 @@
+*.csv -text
+*.docx binary
+*.xlsx binary
+*.png binary
+**/复现/基准/** -text
+**/复现/盲测输入/** -text
+**/复现/单据/** -text
+**/freeze.json -text
+
+requirements-web.txt -text
+*.cmd -text

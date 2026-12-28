@@ -1,0 +1,6 @@
+{
+  "ready": true,
+  "database": true,
+  "schema": true,
+  "worker": true
+}

@@ -1,0 +1,15 @@
+{
+  "单据/alternative.csv": "b78b47d3d059ae376eae03edb3951df7aa912c23e129e93936891c74360c4c61",
+  "单据/controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+  "单据/credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+  "单据/invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+  "单据/items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+  "单据/orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+  "单据/parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+  "单据/rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+  "单据/receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a",
+  "单据/模拟合同与凭据.md": "d1c91be5c2a72d60a07525cdbbd655cf665a377065d381aed2fb8d0e707d5da8",
+  "基准/反例参考.md": "9d49535802bf9e8510d82eceaa017a489e471695a0403aaceb6f1a03c99c9ac5",
+  "基准/期望.csv": "51761b8bef9c085400a414a3594833d796e8d2d296511e8414fd0243e3653638",
+  "盲测输入/交给复核人.md": "e43509131e5c0dea5bd40bc16a0c6d12d9ab815497b11d1f7c6b69184cb0ed4a"
+}

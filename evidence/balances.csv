@@ -1,0 +1,2 @@
+﻿account,invoice,line,receipt,confirmed_cents,applied_cents,outstanding_cents,status,credits,as_of
+AC1,INV11,NOV-04,ACK6,600,400,200,部分抵扣,DEC-07,2026-12-07
