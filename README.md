@@ -1,12 +1,20 @@
-# 海枢 · 跨境电商运费核查
+# 海枢 ｜ 跨境运费对账与异常工单
 
-**[打开交互演示 ↗](https://rubishma.github.io/haishu/)**　·　[版本历程](https://rubishma.github.io/haishu/history.html)　·　[核查记录](evidence/)　·　[本地运行](RUNBOOK.md)　·　[刘霏的作品集](https://github.com/rubishma)
+**[查看百万行账单的差异明细](https://rubishma.github.io/haishu/)**　·　[抵扣跟进](https://rubishma.github.io/haishu/#case)　·　[运维复验](https://rubishma.github.io/haishu/#tech)　·　[实机录像](https://rubishma.github.io/haishu/#screens)　·　[返回作品集](https://github.com/rubishma)
 
-一张 20 美元的物流账单，按合同只应支付 14 美元。海枢把收费行对应到具体包裹，找出多收的 6 美元，再跟踪服务商承认的差额是否真的抵完。
+一份模拟运费账单，物流商开了 **520 万美元**，按合同重算也是 520 万美元。逐包核对 100 万行收费，却找到了 **16,000 笔差异**。多收和少收各 8,000 美元，刚好相抵。
 
-**版本与下载**　[11 个版本的变更记录](CHANGELOG.md) · [92 次开发提交](COMMITS.md) · [最新公开交付包](https://github.com/rubishma/haishu/releases/tag/quality-r3-local)
+| 包裹基础费 | 账单 | 应付 | 核对结果 |
+| --- | ---: | ---: | --- |
+| P0000065 | $5 | $6 | 少收 $1 |
+| P0000072 | $7 | $6 | 多收 $1 |
+| 两笔合计 | $12 | $12 | 只看总额会漏掉两笔 |
 
-### 账单 INV11 的核查结果
+这次本机测试用了 60 万张订单和 80 万个包裹。海枢把每笔差异分别开成工单。按原始单据独立重算后，这批工单没有多报或漏报。[差异清单](docs/differences.csv) · [测试报告与范围](outputs/生产化强化_S0/强化报告.md)
+
+### 从核价到追踪抵扣
+
+另一份模拟账单 INV11 出现了重复收费。查过出库记录和区域证明后，可以把需要追讨的款项和正常附加费分开。
 
 | 包裹与费项 | 账单金额 | 按合同应付 | 核查结论 |
 | --- | ---: | ---: | --- |
@@ -18,9 +26,12 @@
 
 [查看原始账单](outputs/第一阶段_v1.0_20261226/复现/单据/invoice.csv) · [逐行核算](evidence/findings.csv) · [回放抵扣和撤销](https://rubishma.github.io/haishu/#replay)
 
-[![本机工作台实测，包裹 P02 第一笔抵扣后，已抵 4 美元，待抵 2 美元](evidence/detail.png)](https://rubishma.github.io/haishu/)
+[![本机工作台实测，包裹 P02 第一笔抵扣后，已抵 4 美元，待抵 2 美元](evidence/detail.png)](https://rubishma.github.io/haishu/#case)
 
 ### 本机测试记录
+
+- **查询性能**　原来打开一张工单要解析整批凭证，后来改成导入时按包裹整理。20 个会话交替查证据与差异解释，改动前后各测 100 次证据查询，P95 从 1,049 毫秒降到 158 毫秒。预检变慢，也占用更多存储。[同条件复测](outputs/专项质量_第二轮/第二轮报告.md)
+- **中断重试**　在领取任务、读取文件、提交事务等 6 个时点分别中断进程，再重发请求。每个用例只发布一次、生成一张工单。[故障注入与版本回退](outputs/专项质量_第三轮/第三轮报告.md)
 
 - **重复导入**　用 Python 对同一账单连续核查两次，首次新增 4 条收费，第二次新增 0 条。金额以整数美分核算。[计价](haishu/pricing.py) · [财务处理](haishu/finance.py)
 - **数据库故障**　模拟数据库停机，Web 进程仍在，FastAPI 就绪接口和工单查询均返回 503。数据库恢复后原会话可继续查询。[接口实现](haishu/web/app.py) · [演练摘录](evidence/checks.json)
@@ -28,6 +39,8 @@
 - **分页核验**　在另一次本机演练中，逐页核对 36,000 张模拟工单，共 180 页，未发现重复或遗漏。[查询逻辑](haishu/web/reads.py) · [核验结果](evidence/checks.json)
 
 ### 开发记录
+
+[11 个版本的时间线](https://rubishma.github.io/haishu/history.html) · [变更记录](CHANGELOG.md) · [92 次开发提交](COMMITS.md) · [交付包](https://github.com/rubishma/haishu/releases/tag/quality-r3-local)
 
 海枢最早用 [Excel 底稿](outputs/第一阶段_v1.0_20261226/04_模拟对账底稿.xlsx)核算运费，后来加入多人审批、撤销和备份恢复。[第六阶段录像](outputs/第六阶段_v6.0_20261227/海枢演示.webm)记录了当时的工作台。之后的[扩展终验](outputs/独立终验_20261227/独立终验报告.md)发现两笔抵扣共用一张凭证时可能误结清。修复记录和未解决的问题都保留在[版本记录](CHANGELOG.md)中。
 

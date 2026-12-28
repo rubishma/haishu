@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="包裹 P02 运费核查单。对照物流账单、仓库记录和两张结算单，查看重复收费及抵扣进度。">
-<title>海枢 · 运费核查回放 | 刘霏的作品集</title>
-<link rel="icon" href="data:,">
+<meta name="description" content="海枢按包裹核对跨境运费。查看百万行模拟账单中的 16,000 笔差异，回放抵扣、撤销和系统恢复。">
+<title>海枢 · 跨境运费对账与异常工单 | 刘霏</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#09273d;--ink:#102f46;--muted:#536a7b;--mint:#67e4c8;--teal:#007565;--line:#dce6e9;--gold:#955000}
@@ -19,11 +18,10 @@ nav,footer,.row,.actions{justify-content:space-between}
 nav{height:74px;border-bottom:1px solid #ffffff26}
 .logo{gap:10px}.logo b{font-size:22px;letter-spacing:.06em}.logo span{font-weight:500;font-size:15px;color:#bed4e1;letter-spacing:.04em;border-left:1px solid #66818c;padding-left:14px;margin-left:4px;line-height:1.1}
 nav a{font-size:14px;color:#dce8ed;margin-left:24px}
-.hero{padding:24px 0 86px;position:relative;isolation:isolate}
+
 .eyebrow{font-weight:600;font-size:14px;color:var(--mint);letter-spacing:.08em}
 h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:.015em;line-height:1.3;margin:13px 0 14px;text-wrap:balance}
-.lead{font-size:17px;color:#daebf2;line-height:1.85}.lead strong{color:#ffca72;white-space:nowrap}.ship{position:absolute;width:40%;right:0;bottom:45px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);overflow:visible}
-main.wrap{margin-top:-64px;position:relative}
+
 .panel{background:white;border-radius:10px;border:1px solid var(--line);display:grid;grid-template-columns:46% 54%}
 .bill,.ledger{padding:30px 34px 28px;min-width:0}.bill{border-right:1px solid var(--line)}
 h2{font-size:21px;line-height:1.5;letter-spacing:.015em}
@@ -57,50 +55,160 @@ summary span{color:var(--teal);font-size:14px;flex:none}summary:after{content:'+
 details p{color:#425e72;padding:0 68px 18px 101px;max-width:980px;line-height:1.85}
 details a{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{white-space:nowrap}
-@media(max-width:1080px){.bill,.ledger{padding:24px 22px}.ship{right:-6%}.lead{font-size:16px}.calc{font-size:14px}.calc b{font-size:16px}td,th{padding:8px 5px}.steps button{font-size:13px}.metrics b{font-size:32px}}
-@media(max-width:890px){.wrap{width:min(92%,680px)}.panel{grid-template-columns:1fr}.bill{border:0;border-top:1px solid var(--line)}.ledger{grid-row:1}.lead{max-width:69%}.lead br{display:none}.ship{width:45%;right:-10%;bottom:44px}.hero{padding:26px 0 88px}.steps button{font-size:15px}.bill,.ledger{padding:24px 28px}td,th{padding:8px 10px}.calc b{font-size:18px}.metrics div+div{padding-left:21%}.metrics{padding-top:16px}#detail{min-height:74px}nav{height:64px}nav a{margin-left:15px}}
-@media(max-width:620px){.wrap{width:92%}nav{height:58px}.logo{gap:6px}.logo svg{width:30px}.logo b{font-size:19px}.logo span{display:none}nav a{font-size:13px;margin-left:10px}.hero{padding:24px 0 58px}.ship{display:none}.eyebrow{font-size:13px}h1{font-size:clamp(21px,6.2vw,31px);margin:9px 0 10px;letter-spacing:0}.lead br{display:block}.lead{max-width:100%;font-size:clamp(13px,4vw,16px);line-height:1.8}.panel{border-radius:16px}main.wrap{margin-top:-32px}.ledger,.bill{padding:20px 18px}h2{font-size:18px}.metrics div{font-size:13px}.metrics b{font-size:30px}.metrics{padding:13px 0}.metrics div+div{padding-left:18%}.steps{margin:17px 0 13px;gap:1px;padding:3px}.steps button{font-size:13px;padding:12px 0}.actions{margin-top:10px}.actions button{padding:11px 15px}.actions a{font-size:13px}#detail{min-height:77px}table{font-size:14px;margin-top:9px}td,th{padding:8px 4px}td:first-child{font-size:13px}.calc{font-size:13px}.calc b{font-size:16px;margin-left:2px}#evidence{padding-top:24px}summary{padding:15px 16px;font-size:14px;gap:12px}summary span{font-size:13px}details p{padding:0 16px 16px;font-size:14px}.kicker{font-size:12px}footer{align-items:start;font-size:12px;flex-direction:column;gap:8px}}
+@media(max-width:1080px){.bill,.ledger{padding:24px 22px}.calc{font-size:14px}.calc b{font-size:16px}td,th{padding:8px 5px}.steps button{font-size:13px}.metrics b{font-size:32px}}
+@media(max-width:890px){.wrap{width:min(92%,680px)}.panel{grid-template-columns:1fr}.bill{border:0;border-top:1px solid var(--line)}.ledger{grid-row:1}.steps button{font-size:15px}.bill,.ledger{padding:24px 28px}td,th{padding:8px 10px}.calc b{font-size:18px}.metrics div+div{padding-left:21%}.metrics{padding-top:16px}#detail{min-height:74px}nav{height:64px}nav a{margin-left:15px}}
+@media(max-width:620px){.wrap{width:92%}nav{height:58px}.logo{gap:6px}.logo svg{width:30px}.logo b{font-size:19px}.logo span{display:none}nav a{font-size:13px;margin-left:10px}.eyebrow{font-size:13px}h1{font-size:clamp(21px,6.2vw,31px);margin:9px 0 10px;letter-spacing:0}.panel{border-radius:16px}.ledger,.bill{padding:20px 18px}h2{font-size:18px}.metrics div{font-size:13px}.metrics b{font-size:30px}.metrics{padding:13px 0}.metrics div+div{padding-left:18%}.steps{margin:17px 0 13px;gap:1px;padding:3px}.steps button{font-size:13px;padding:12px 0}.actions{margin-top:10px}.actions button{padding:11px 15px}.actions a{font-size:13px}#detail{min-height:77px}table{font-size:14px;margin-top:9px}td,th{padding:8px 4px}td:first-child{font-size:13px}.calc{font-size:13px}.calc b{font-size:16px;margin-left:2px}#evidence{padding-top:24px}summary{padding:15px 16px;font-size:14px;gap:12px}summary span{font-size:13px}details p{padding:0 16px 16px;font-size:14px}.kicker{font-size:12px}footer{align-items:start;font-size:12px;flex-direction:column;gap:8px}}
 @media(max-width:370px){.bill,.ledger{padding:16px 12px}.steps button{font-size:12px}table{font-size:13px}td,th{padding:8px 2px}.calc{font-size:12px}.calc b{font-size:14px}.actions button{padding:10px 12px}.metrics div+div{padding-left:13%}em{margin-left:3px;padding:1px 3px}#detail{min-height:101px}}
 details p a{display:inline-block;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-</style>
-</head>
-<body>
-<header>
-<div class="wrap">
-<nav aria-label="项目导航">
-<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#6fe7c8" d="M18 1 33 9 18 17 3 9Z"/><path fill="white" d="M3 13 16 20v8L3 21Z"/><path fill="#6fe7c8" d="M33 13 20 20v8l13-7ZM3 25l15 8 15-8v4L18 36 3 29Z"/></svg><b>海枢</b><span>履约与运费核查</span></div>
+[hidden]{display:none!important}
+main.wrap{margin-top:30px}
+nav{height:68px;border:0}nav a{color:white}
+.tabs{background:#fff;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:42px}
+.tabs a{color:#4c6476;font-weight:600;font-size:16px;padding:16px 0 13px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a:hover,.tabs [aria-current]{color:#006c63;text-decoration:none;border-color:#048274}
+#ops,#case,#screens,#tech{scroll-margin-top:150px}
+.digest,.perf{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:5%;padding:32px 38px;background:#0e354e;color:white;border-radius:12px}
+.digest h1,.perf h2,.intro h2{margin:10px 0 14px;font-size:clamp(27px,2.55vw,36px);letter-spacing:0;font-weight:650;line-height:1.35}
+.digest h1 strong{color:#7af0d5;white-space:nowrap}
+.digest p,.perf p{color:#dfedf4;font-size:16px;line-height:1.8;max-width:34em}
+.balance{background:#082a40;padding:22px 24px;border:1px solid #346078;border-radius:9px}
+.balance small{font-size:13px;display:block;color:#c4d7e3;text-align:center}
+.split{display:grid;grid-template-columns:1fr 1fr;margin:13px 0 11px;gap:4px}
+.split div{display:grid;gap:2px;color:#ffbe77;text-align:right;border-bottom:10px solid currentColor;padding:0 10px 9px}
+.split div+div{text-align:left;color:#6ee3d3}
+.split b{font:650 clamp(22px,2.15vw,30px)/1.35 'Segoe UI',sans-serif;letter-spacing:-.025em}
+.split span{font-size:14px}
+.between,.toolbar,.pager,.source{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.between{margin:27px 0 14px}
+#ops a,.intro a,#screens a{color:var(--teal);font-weight:600;font-size:14px}
+.gridbox{background:white;border:1px solid #d7e3e8;overflow:hidden;border-radius:10px}
+.toolbar{padding:18px 22px}
+#filters{display:flex;gap:5px}
+#ops button,#ops input{border:1px solid #cbdce3;border-radius:6px;background:white;font:inherit;font-size:14px;color:var(--ink);padding:8px 14px;line-height:1.6}
+#ops input{width:270px;max-width:100%}
+#ops button[aria-pressed=true]{background:#10364c;color:white;border-color:#10364c;font-weight:600}
+#ops button:hover:enabled{border-color:#097668}
+#ops button:disabled{cursor:default;color:#748593;background:#f5f8fa}
+#ops table{margin:0}
+#ops :is(th,td){padding:11px 20px;text-align:right;white-space:nowrap}
+#ops :is(th,td):nth-child(-n+3){text-align:left}
+#ops th{background:#f0f5f7;color:#506779}
+#ops td:nth-child(-n+3){font:15px/1.55 Consolas,monospace}
+#ops tr:hover{background:#f7fafb}
+#ops td b{display:inline-block;font-size:14px;color:#007365;background:#e3f7f0;border-radius:5px;padding:2px 10px}
+#ops td b.over{color:#904800;background:#fff0dc}
+.pager{padding:13px 20px;color:var(--muted);font-size:14px}
+.pager button+button{margin-left:6px}
+.source{margin:16px 0 28px;font-size:14px;color:var(--muted)}
+.intro{margin:0 0 20px}
+.intro p{color:var(--muted);font-size:16px}
+#tech .perf{margin-bottom:26px}
+#tech .perf h2{margin:10px 0;color:white;line-height:1.45;font-size:clamp(22px,2.2vw,29px)}
+#tech .perf a{display:inline-block;margin-top:13px;color:#81ecd7;font-size:14px}
+.perf figure{margin:0;display:grid;gap:8px}
+.perf figcaption{color:#dae9ed;font-size:14px}
+.perf .bar{background:#274b62;border-radius:3px;overflow:hidden;margin-bottom:7px}
+.perf .bar i{display:block;height:13px;background:#71e2cc}
+.perf .bar:first-of-type i{background:#c1d7e6}
+#screens video,#screens img{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:white}
+#screens video{max-height:65vh;background:#071e31}
+#screens .captures{display:grid;grid-template-columns:3fr 1fr;gap:16px;align-items:start}
+footer{border-top:1px solid var(--line);margin-top:32px}
+@media(max-width:1020px){.digest,.perf{padding:25px;gap:3%;grid-template-columns:1.1fr 1fr}.balance{padding:16px}.split div{padding-inline:4px}#ops :is(th,td){padding:10px 13px}}
+@media(max-width:890px){.digest,.perf{grid-template-columns:1fr;gap:18px}.tabs .wrap{justify-content:space-between;gap:0}.balance{padding:13px 16px}.split{margin:6px auto;max-width:400px}.digest p,.perf p{max-width:100%}.toolbar{padding:14px}#ops input{width:225px}.logo span{font-size:14px}#ops :is(th,td){padding:10px}}
+@media(max-width:650px){nav{height:58px}main.wrap{margin-top:16px}.tabs a{font-size:clamp(12px,3.6vw,15px);padding:13px 0 10px}.digest,.perf{padding:19px;gap:14px}.digest p,.perf p,.intro p{font-size:14px}.digest h1,.intro h2{font-size:clamp(21px,5.6vw,26px);margin:7px 0}.digest h1 strong{display:inline-block}.balance{padding:10px 8px}.balance small{font-size:12px}.split span{font-size:12px}.split div{border-width:7px;padding-bottom:4px}.split b{font-size:21px}.between{margin:20px 0 10px;gap:6px}.toolbar,.pager{padding:12px;gap:8px}#ops input,#filters{width:100%}#filters button{flex:auto}#ops button{padding:8px;font-size:13px}#ops :is(th,td){font-size:13px;padding:10px 5px}#ops :is(th,td):is(:first-child,:nth-child(3)){display:none}#ops td:nth-child(2){font-size:13px}#ops :is(th,td):nth-child(2){padding-left:10px}#ops td b{font-size:12px;padding:3px 6px}#ops :is(th,td):last-child{padding-right:10px}.pager{font-size:12px}#screens .captures{grid-template-columns:1fr}.source{gap:6px}.source a,#ops a{font-size:13px}}
+
+.sample{margin:-4px 0 15px;line-height:1.7;color:#485f70;font-size:14px}.intro h2{text-wrap:balance} .digest h1{font-weight:700} @media(max-width:650px){.sample{font-size:13px}}
+
+#ops td small{display:none}
+@media(max-width:650px){#ops td small{display:block;font-size:10px;color:var(--muted)}}
+@media(max-width:365px){#ops td small{max-width:72px;white-space:normal}.toolbar,.pager{padding:9px}#ops button{padding:6px}}
+</style><style>
+#tech[hidden]{display:none!important}
+#tech{color:#122f40;line-height:1.7;font-size:15px;font-variant-numeric:tabular-nums;scroll-margin-top:88px}
+#tech .ht-heading,#tech .ht-sources{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+#tech .ht-heading{justify-content:space-between;margin:0 0 14px}
+#tech h2{font-size:clamp(20px,2vw,24px);line-height:1.4;margin:0;color:#122f40}
+#tech .ht-meta{font-size:13px;color:#536a77}
+#tech .ht-stack{background:#fff;border:1px solid #d9e3e6;border-radius:10px;overflow:hidden}
+#tech details{margin:0;padding:0;border:0;background:#fff;border-radius:0}
+#tech details+details{border-top:1px solid #d9e3e6}
+#tech summary{display:flex;align-items:center;list-style:none;gap:16px;cursor:pointer;font-weight:600;padding:17px 24px;font-size:16px;line-height:1.55;color:#122f40}
+#tech summary::-webkit-details-marker{display:none}
+#tech summary:after{content:"";width:8px;height:8px;border:solid #52727b;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-3px 3px 0 auto;flex:none}
+#tech details[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+#tech summary:hover{background:#f7fafb}
+#tech .ht-name{color:#006b60;font-size:14px;flex:0 0 76px}
+#tech .ht-body{padding:0 24px 18px 116px}
+#tech .ht-body p{font-size:15px;line-height:1.75;color:#294654;margin:0;padding:0}
+#tech .ht-body code{background:transparent;color:#174859;font:600 .95em Consolas,monospace;padding:0}
+#tech .ht-body strong{color:#006b60}
+#tech .ht-body table{table-layout:fixed;width:100%;border-spacing:0;border-collapse:collapse;margin:12px 0;font-size:14px}
+#tech .ht-body th,#tech .ht-body td{border:0;border-bottom:1px solid #e4ebee;text-align:left;vertical-align:middle;white-space:normal;padding:8px 12px;color:#183d4b;line-height:1.55;overflow-wrap:anywhere}
+#tech .ht-body th{background:#f0f5f6;font-weight:500;color:#496271}
+#tech .ht-sources{margin-top:12px;font-size:14px}
+#tech .ht-sources a,#tech .ht-meta a{color:#006b60;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#93c8be}
+#tech .ht-sources a:hover,#tech .ht-meta a:hover{text-decoration-color:currentColor}
+#tech .ht-switch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:14px 0 10px}
+#tech .ht-switch button{cursor:pointer;font:inherit;font-size:14px;font-weight:500;line-height:1.4;white-space:normal;background:#fff;color:#305460;border:1px solid #c8dadc;border-radius:6px;padding:9px 2px;min-height:42px}
+#tech .ht-switch button:hover{border-color:#006b60}
+#tech .ht-switch [aria-pressed=true]{background:#006b60;border-color:#006b60;color:white;font-weight:600}
+#tech .ht-body .ht-event{padding:12px 16px;background:#f3f7f8;border-left:3px solid #148472}
+#tech .ht-event p{font-size:14px;margin-top:4px}
+#tech .ht-body .ht-fine{margin-top:10px;font-size:13px;color:#526b76}
+#tech :is(button,a,summary):focus-visible{outline:3px solid #bb711d;outline-offset:2px}
+#tech summary:focus-visible{outline-offset:-4px}
+@media(max-width:800px){
+ #tech .ht-body{padding:0 18px 16px}
+ #tech summary{padding:15px 18px;gap:10px;font-size:15px}
+ #tech .ht-name{flex-basis:62px}
+ #tech .ht-switch{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:540px){
+ #tech .ht-body{padding:0 14px 16px}
+ #tech .ht-body p{font-size:14px}
+ #tech summary{padding:15px 14px;gap:7px;font-size:14px;align-items:baseline}
+ #tech .ht-name{flex-basis:56px;font-size:13px}
+ #tech .ht-body td,#tech .ht-body th{padding:8px 5px;font-size:13px}
+ #tech .ht-sources{gap:6px 14px;font-size:13px}
+ #tech .ht-meta{font-size:12px}
+ #tech .ht-switch button{font-size:13px;min-height:44px}
+}
+</style></head>
+<body><header><div class="wrap"><nav>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#6fe7c8" d="M18 1 33 9 18 17 3 9Z"/><path fill="white" d="M3 13 16 20v8L3 21Z"/><path fill="#6fe7c8" d="M33 13 20 20v8l13-7ZM3 25l15 8 15-8v4L18 36 3 29Z"/></svg><b>海枢</b><span>跨境运费对账与异常工单</span></div>
 <div><a href="https://github.com/rubishma">作品集</a><a href="history.html">版本历程</a><a href="https://github.com/rubishma/haishu">源码 ↗</a></div>
-</nav>
-<div class="hero">
-<div class="eyebrow">模拟订单 H1001　/　账单 INV11</div>
-<h1>包裹 P02 的运费核查单</h1>
-<p class="lead">仓库发了两个包裹，账单上有三笔基础运费。<br>核对出库记录后，服务商确认<strong>多收了 6 美元。</strong></p>
-<svg class="ship" viewBox="0 0 520 240" aria-hidden="true">
-<defs>
-<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fad695"/><stop offset="1" stop-color="#e88844"/></linearGradient>
-<pattern id="rib" patternUnits="userSpaceOnUse" width="6" height="22"><path d="M3 2v18" stroke="#052337" opacity=".24" stroke-width="2"/></pattern>
-<g id="box"><rect width="52" height="22" rx="1"/><rect width="52" height="22" fill="url(#rib)"/><path d="M2 1h48" stroke="#fff" opacity=".3"/></g>
-</defs>
-<circle cx="364" cy="100" r="70" fill="url(#sun)"/>
-<path stroke="#77dace" fill="none" opacity=".28" d="M254 114a110 110 0 0 1 220 0M272 99a92 92 0 0 1 184 0"/>
-<path stroke="#8ce9d8" stroke-width="1.5" stroke-dasharray="5 6" fill="none" d="M38 129Q124 1 264 54T480 63"/>
-<g stroke="#b6fff1" stroke-width="3" fill="#11605d"><circle cx="38" cy="129" r="5"/><circle cx="264" cy="54" r="5"/><circle cx="480" cy="63" r="5"/></g>
-<g stroke="#10364b" stroke-width="2" fill="none"><path d="M342 65q7-4 12 1 4-7 13-7m12 18q5-4 10-1 3-4 9-4"/></g>
-<g fill="#21576a"><path d="M0 178l80-10 60 5 109-21 69 9 106-40 30 11 66-15v85H0Z"/><path d="M387 143V98h12v45m28 0V86h10v57m11 0v-40h9v40m9 0v-24h27v24"/></g>
-<g stroke="#c8efee" fill="#ccedef"><path d="M101 153V96h32v57M95 111V98h44v13Z"/><path d="M115 98V68m-7 10h17m-13 12h15" stroke-width="2"/></g>
-<path stroke="#10364b" stroke-width="5" stroke-dasharray="6 3" d="M98 105h40m-31 14h21m-21 10h21"/>
-<g fill="#6ce2c3"><use href="#box" x="151" y="124"/><use href="#box" x="206" y="100"/><use href="#box" x="261" y="76"/><use href="#box" x="316" y="124"/></g>
-<g fill="#f2aa58"><use href="#box" x="151" y="100"/><use href="#box" x="261" y="124"/><use href="#box" x="316" y="100"/></g>
-<g fill="#34949b"><use href="#box" x="206" y="124"/><use href="#box" x="261" y="100"/><use href="#box" x="206" y="76"/></g>
-<path fill="#092639" d="M58 143h23l10 5h251l21-11h67l-36 47H90Z"/><path fill="#46c7b4" d="M70 158h294l28-11h31l-6 7h-23l-26 10H75Z"/><path fill="#f0af64" d="M84 175h317l-8 10H90Z"/>
-<g fill="#bfdfdc"><circle cx="102" cy="153" r="2"/><circle cx="112" cy="153" r="2"/><circle cx="122" cy="153" r="2"/><circle cx="398" cy="142" r="2"/></g>
-<path fill="#187280" d="M0 185q90-10 173 0t167 0 180-5v60H0Z"/><g fill="none" stroke-linecap="round" stroke-width="2"><path stroke="#5bccc2" d="M11 186h95m14 2h36m57-2h48m22 6h73m22-7h53m8-4h27M90 198h124m8 6h43m151-7h86"/><path stroke="#f5b862" d="M325 186h45m-16 6h32m-50 5h35m-9 6h21"/></g>
-<path fill="#114355" d="M0 208q76-13 154 1t179-2 187 7v26H0Z"/>
-</svg>
-</div>
-</div>
-</header>
+</nav></div></header>
+<div class="tabs"><div class="wrap" role="navigation" aria-label="项目演示">
+<a href="#ops" aria-current="page">百万行对账</a><a href="#case">抵扣跟进</a><a href="#tech">运维复验</a><a href="#screens">实机演示</a>
+</div></div>
 <main class="wrap">
+<section id="ops">
+<div class="digest">
+<div><div class="eyebrow">跨境运费核对　/　本机模拟账单</div>
+<h1>总额相符，逐笔核对却有<br><strong>16,000 笔差异</strong></h1>
+<p>60 万张订单拆成 80 万个包裹。逐项核对 <span style="white-space:nowrap">100 万行</span>收费，多收和少收的金额刚好相抵。</p></div>
+<div class="balance">
+<small>账单与应付总额均为 5,200,000 美元</small>
+<div class="split"><div><span>多收 · 8,000 笔</span><b>+$8,000</b></div><div><span>少收 · 8,000 笔</span><b>−$8,000</b></div></div>
+<small>净差额 $0　·　共 16,000 张异常工单</small></div>
+</div>
+<div class="between"><h2>基础费差异明细</h2><a href="differences.csv" download>下载全部差异 CSV ↓</a></div>
+<p class="sample">拿 P0000065 和 P0000072 来看，基础费各应收 6 美元，账单却分别列了 5 美元和 7 美元。只核对合计的 12 美元，两笔都会漏掉。</p>
+<div class="gridbox">
+<div class="toolbar">
+<div id="filters" role="group" aria-label="差异方向"><button aria-pressed="true">全部差异</button><button aria-pressed="false">多收</button><button aria-pressed="false">少收</button></div>
+<input id="lookup" type="search" placeholder="搜索包裹号、订单号或行号" aria-label="搜索包裹号、订单号或行号" maxlength="32">
+</div>
+<table aria-label="模拟异常收费清单，单位美元"><thead><tr><th>行号</th><th>包裹号</th><th>订单号</th><th>账单</th><th>应付</th><th>差异</th></tr></thead><tbody id="list"></tbody></table>
+<div class="pager"><span id="total" aria-live="polite">正在读取差异明细…</span><div><button id="prev" disabled>上一页</button><button id="more" disabled>下一页</button></div></div>
+</div>
+<div class="source"><span>明细取自同一批模拟单据，只列出金额有差异的收费行。</span><a href="https://github.com/rubishma/haishu/blob/main/outputs/生产化强化_S0/强化报告.md">百万行测试报告 ↗</a></div>
+<div class="between"><h2>多收的运费怎么追回？</h2><a href="#case">回放另一张账单的抵扣过程 →</a></div>
+</section>
+<section id="case" hidden><div class="intro"><h2>两次抵扣后，怎么还差 2 美元？</h2><p>另一份模拟账单 INV11 中，两个包裹收了三次基础费。核对仓库回执后排除补发，服务商确认多收 6 美元。</p></div>
+
 <div class="panel">
 <section class="bill" id="bill">
 <div class="row"><h2>账单明细</h2><span class="kicker code">INV11 / USD</span></div>
@@ -142,8 +250,120 @@ details p a{display:inline-block;color:var(--teal);font-weight:600;text-decorati
 <p>在同一台电脑上重启服务，将备份还原到 PostgreSQL 空库。13 张表和 8 份原件的校验值与备份前一致。工单最后一条记录仍是撤销 SET2，待抵 2 美元。 <a href="https://github.com/rubishma/haishu/blob/main/evidence/restore.json">查看对比结果 ↗</a></p></details>
 </div>
 </section>
-<footer><span>刘霏的个人项目，开发中使用了 AI 辅助。本页只回放模拟账单。</span><a href="https://github.com/rubishma/haishu">在 GitHub 查看海枢 ↗</a></footer>
-</main>
+</section>
+
+<section id="tech" hidden aria-labelledby="ht-title">
+  <div class="perf"><div><div class="eyebrow">本机接口复测　/　FastAPI · PostgreSQL</div>
+<h2>查一个包裹，不必再读整批单据</h2><p>原来每次点开工单，都要解析整批材料。改为导入时按包裹整理凭证，查询更快，代价是预检用时和存储量增加。</p><a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第二轮/第二轮报告.md">查看第二轮测试条件和结果 ↗</a></div>
+<figure><figcaption>证据查询耗时 P95　·　每轮 100 次</figcaption><b>改动前　1,049 毫秒</b><div class="bar"><i></i></div><b>改动后　158 毫秒</b><div class="bar"><i style="width:15.07%"></i></div>
+<figcaption>20 个会话交替查证据和差异解释。证据查询中，1 秒内完成的从 92 次增至 100 次。</figcaption></figure></div>
+
+<div class="ht-heading">
+    <h2 id="ht-title">故障与恢复记录</h2>
+    <div class="ht-meta">本机模拟测试 · 2026 年 12 月 28 日　<a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/第三轮报告.md">第三轮报告</a></div>
+  </div>
+  <div class="ht-stack">
+    <details name="haishu-test" open>
+      <summary><span class="ht-name">停库测试</span>后台还在运行，工单却打不开</summary>
+      <div class="ht-body">
+        <p>停掉 PostgreSQL 后，<code>/health</code> 仍能响应。它只能说明进程还在。新版增加了 <code>/ready</code>，启动时还要检查业务表能否读取、后台任务进程是否按时报告状态。</p>
+        <table aria-label="数据库停止时的两次测试">
+          <thead><tr><th scope="col">停库后检查</th><th scope="col">修改前</th><th scope="col">修改后</th></tr></thead>
+          <tbody>
+            <tr><td>工单查询</td><td>503 暂不可用</td><td>503 暂不可用</td></tr>
+            <tr><td>就绪检查</td><td>404 无此接口</td><td><strong>503 未就绪</strong></td></tr>
+            <tr><td>再次启动</td><td>误报成功</td><td><strong>提示检查数据库</strong></td></tr>
+          </tbody>
+        </table>
+        <p>重启数据库后，在原来的登录会话里就能继续查工单。</p>
+        <div class="ht-sources">
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/base/lifecycle.txt#L7-L11">修改前日志</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/final/lifecycle.txt#L6-L11">复测日志</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/fixed/diagnosis.txt">初版就绪检查的权限错误</a>
+        </div>
+      </div>
+    </details>
+    <details name="haishu-test">
+      <summary><span class="ht-name">进程中断</span>六次中断后重试，每次只生成一张工单</summary>
+      <div class="ht-body">
+        <p>把同一组模拟单据分成六个独立案例，在不同步骤结束后台进程。恢复后重发原请求，逐项核对生效批次、工单和发布记录。</p>
+        <div class="ht-switch" role="group" aria-label="选择中断时点">
+          <button type="button" aria-pressed="false">领取任务</button>
+          <button type="button" aria-pressed="false">读取单据</button>
+          <button type="button" aria-pressed="false">核算完成</button>
+          <button type="button" aria-pressed="false">开始发布</button>
+          <button type="button" aria-pressed="true">提交前</button>
+          <button type="button" aria-pressed="false">提交后</button>
+        </div>
+        <div class="ht-event" aria-live="polite" aria-atomic="true">
+          <strong id="ht-fault-title">FAIL4 · 数据库提交前</strong>
+          <p id="ht-fault-note">数据库还没保存发布结果，只留下预览。后台重新领取任务后，生成一张工单，发布记录也只有一条。</p>
+        </div>
+        <p class="ht-fine">“提交”指数据库正式保存本次更改。这里只测试了进程退出，未模拟整机断电或磁盘损坏。</p>
+        <div class="ht-sources">
+          <a id="ht-fault-log" href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/faults.txt#L9-L10">本次中断与恢复日志</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/faultHealth.txt">恢复后的任务状态</a>
+        </div>
+      </div>
+    </details>
+    <details name="haishu-test">
+      <summary><span class="ht-name">版本回退</span>切回旧程序，保留升级后的认领记录</summary>
+      <div class="ht-body">
+        <p>用第一轮版本的备份恢复出一个新库，在第三轮候选版里认领 161 号工单。再备份一次，把最新数据还原到另一个空库，交给旧程序读取。</p>
+        <table aria-label="三个实例中的工单状态">
+          <thead><tr><th scope="col">程序与数据</th><th scope="col">161 号工单</th><th scope="col">记录版本</th></tr></thead>
+          <tbody>
+            <tr><td>旧程序原库</td><td>待认领</td><td>第 1 版</td></tr>
+            <tr><td>新版认领后</td><td>已认领</td><td>第 2 版</td></tr>
+            <tr><td>旧程序回退库</td><td><strong>已认领</strong></td><td>第 2 版</td></tr>
+          </tbody>
+        </table>
+        <p>64 份原件的校验值保持一致。两版使用相同的备份格式 6，测试在同一台电脑上分库进行。</p>
+        <div class="ht-sources">
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/original.txt">原库记录</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/upgrade.txt">升级后认领</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/restoreBack.txt">还原校验</a>
+          <a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第三轮/evidence/release/back.txt">旧版读取结果</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+<script>
+(() => {
+  const panel = document.getElementById('tech');
+  const buttons = [...panel.querySelectorAll('.ht-switch button')];
+  const log = panel.querySelector('#ht-fault-log');
+  const base = log.getAttribute('href').split('#')[0];
+  const steps = [
+    ['刚领取任务','进程在领取任务后退出，还没有生成批次。原任务的占用时间到期后，后台重新领取任务，最终只发布了一张工单。'],
+    ['读取单据后','单据已读入，尚未保存核算结果。后台重新读取单据并完成核算，最终只生成一张工单。'],
+    ['核算完成后','核算已结束，预览还没有写入数据库。恢复后重新计算，只有一批数据生效，生成一张工单。'],
+    ['开始发布时','预览已保存，生效批次和工单数都是零。后台重新发布这一批数据，生成一张工单。'],
+    [panel.querySelector('#ht-fault-title').textContent.split(' · ')[1],panel.querySelector('#ht-fault-note').textContent],
+    ['数据库提交后','进程退出时，一张工单和一条发布记录已经保存。重发同一请求后，工单和发布记录都没有增加。']
+  ];
+  buttons.forEach((button,i) => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+    panel.querySelector('#ht-fault-title').textContent='FAIL'+i+' · '+steps[i][0];
+    panel.querySelector('#ht-fault-note').textContent=steps[i][1];
+    log.setAttribute('href',base+'#L'+(2*i+1)+'-L'+(2*i+2));
+  }));
+  const rows=[...panel.querySelectorAll('details')];
+  rows.forEach(row=>row.addEventListener('toggle',()=>{
+    if(row.open) rows.forEach(other=>{if(other!==row) other.open=false;});
+  }));
+})();
+</script>
+<section id="screens" hidden>
+<div class="intro"><h2>本机工作台录像</h2><p>第六阶段的操作记录，使用模拟订单。此后修复了抵扣凭证复用等问题。<a href="history.html">查看后续改动 →</a></p></div>
+<video controls playsinline preload="metadata" src="desk.webm#t=0.2" aria-label="第六阶段海枢演示"></video>
+<div class="source"><span>v6.0　·　35 秒　·　无声</span><a href="desk.webm" download>下载 WebM 录像 ↓</a></div>
+<div class="between"><h2>36,000 张模拟工单的翻页测试</h2><a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第二轮/第二轮报告.md">查看逐页核对结果 ↗</a></div>
+<div class="captures"><a href="desk-1440.png"><img loading="lazy" src="desk-1440.png" alt="桌面工作台，点击查看原图"></a><a href="desk-390.png"><img loading="lazy" src="desk-390.png" alt="手机宽度的工单列表第二页，点击查看原图"></a></div>
+</section>
+<footer><span>刘霏的个人项目 · AI 辅助开发。本页回放本机测试数据，未接入真实店铺和付款系统。</span><a href="https://github.com/rubishma">返回作品集 ↗</a></footer></main>
+
 <script>
 const byId = id => document.getElementById(id);
 const moments = [
@@ -169,5 +389,44 @@ function show(i) {
 controls.forEach((el,n) => el.addEventListener('click', () => show(n)));
 byId('next').addEventListener('click', () => show((stage + 1) % moments.length));
 </script>
-</body>
-</html>
+<script>
+(() => {
+const el = id=>document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tabs a')];
+function route(){
+  const key=location.hash.slice(1);
+  const active=['bill','evidence','replay'].includes(key)?'case':['tech','screens','case'].includes(key)?key:'ops';
+  tabs.forEach(tab=>{
+    const id=tab.hash.slice(1);
+    el(id).hidden=id!==active;
+    if(id===active)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+  });
+  if(['evidence','replay','bill'].includes(key))el(key).scrollIntoView();
+  else window.scrollTo(0,0);
+}
+route(); addEventListener('hashchange',route);
+let rows=[],selected=[],page=0,mode=0;
+const size=8,fmt=n=>n.toLocaleString('en-US'),buttons=[...el('filters').children];
+function draw(){
+ const start=page*size,end=Math.min(selected.length,start+size);
+ el('list').innerHTML=selected.slice(start,end).map(([line,parcel,order,billed,due,diff])=>
+  '<tr><td>'+line+'</td><td>'+parcel+'<small>'+order+' · '+line+'</small></td><td>'+order+'</td><td>$'+billed+'</td><td>$'+due+'</td><td><b class="'+(diff>0?'over">多收':'">少收')+' $'+Math.abs(diff)+'</b></td></tr>').join('');
+ el('total').textContent=selected.length?fmt(start+1)+'–'+fmt(end)+' / '+fmt(selected.length)+' 笔':'未找到记录，请调整筛选条件';
+ el('prev').disabled=page===0; el('more').disabled=end===selected.length;
+}
+function filter(){
+ const term=el('lookup').value.trim().toUpperCase();
+ selected=rows.filter(r=>(mode===0||Math.sign(+r[5])===mode)&&(!term||r.slice(0,3).some(x=>x.includes(term))));
+ page=0;draw();
+}
+fetch('differences.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(data=>{
+ const lines=data.trim().split(/\r?\n/).slice(1);
+ if(lines.length!==16000||lines.some(l=>!/^L\d{7},P\d{7},O\d{7},[57],6,-?1$/.test(l)))throw Error('invalid rows');
+ rows=lines.map(l=>l.split(','));
+ buttons.forEach((btn,i)=>btn.onclick=()=>{mode=[0,1,-1][i];buttons.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));filter()});
+ el('lookup').oninput=filter;el('prev').onclick=()=>{page--;draw()};el('more').onclick=()=>{page++;draw()};filter();
+}).catch(()=>{el('total').textContent='明细加载失败，请刷新或下载 CSV';buttons.forEach(b=>b.disabled=true);el('lookup').disabled=true});
+})();
+</script>
+
+</body></html>
