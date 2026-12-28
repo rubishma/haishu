@@ -160,9 +160,59 @@ def history(c,u,before=None,limit=50):
     return dict(batches=rows[:limit],next_before=rows[limit-1]['id'] if len(rows)>limit else None)
 
 
-def desk(c,u):
+STATUSES=('open','claimed','submitted','approved','partial','closed','excluded','frozen')
+
+
+def desk_page(c,u,before=None,limit=50,status='',mine=False,q=''):
+    require(before is None or 0<before<2**63,'无效工单游标',400)
+    require(1<=limit<=200,'每页请指定 1 至 200 条',400)
+    require(not status or status in STATUSES,'无效工单状态',400)
+    require(len(q)<=128 and q.isprintable(),'请缩短搜索词或去除控制字符',400)
+    # Counts and rows share the route's repeatable-read snapshot. Authorize
+    # against current membership, never a client-supplied shop or owner.
+    base=""" FROM jobs j JOIN imports b ON (b.id,b.tenant,b.shop)=(j.batch_id,j.tenant,j.shop)
+              WHERE j.tenant=%s AND j.shop=%s AND b.status='active'"""
+    args=scope(u)
+    stats=dict.fromkeys(STATUSES,0)
+    stats.update({r['status']:r['n'] for r in c.execute(
+        'SELECT j.status,count(*) n'+base+' GROUP BY j.status',args)})
+    conditions=''
+    if status:
+        conditions+=' AND j.status=%s'
+        args+=(status,)
+    if mine:
+        conditions+=' AND j.owner=%s'
+        args+=(u['name'],)
+    q=q.strip()
+    if q:
+        # Literal substring search, including % and _. No JSON keys or
+        # unrelated fields participate in the search.
+        conditions+=""" AND strpos(lower(concat_ws(chr(31),j.invoice,j.owner,j.id::text,
+            j.spec->>'parcel',j.spec->>'fee',j.spec->>'reason',j.spec->>'code',
+            array_to_string(ARRAY(SELECT jsonb_array_elements_text(j.spec->'orders')),','),
+            array_to_string(ARRAY(SELECT jsonb_array_elements_text(j.spec->'lines')),','))),lower(%s))>0"""
+        args+=(q,)
+    total=(c.execute('SELECT count(*) n'+base+conditions,args).fetchone()['n']
+           if mine or q else stats[status] if status else sum(stats.values()))
+    if before is not None:
+        conditions+=' AND j.id<%s'
+        args+=(before,)
+    # Limit keys first. Only that page needs the ledger aggregation in job_view.
+    rows=c.execute("""WITH ids AS MATERIALIZED (SELECT j.id"""+base+conditions+"""
+        ORDER BY j.id DESC LIMIT %s)
+        SELECT v.*,'active'::text batch_state FROM ids JOIN job_view v ON v.id=ids.id
+        ORDER BY v.id DESC""",args+(limit+1,)).fetchall()
+    tickets=[]
+    for row in rows[:limit]:
+        spec=row.pop('spec')
+        tickets.append({**spec,**row})
+    return dict(tickets=tickets,total=total,stats=stats,
+                next_before=tickets[-1]['id'] if len(rows)>limit else None)
+
+
+def desk(c,u,summary=False):
     batches=summaries(c,u)
-    return dict(batches=batches,tickets=tickets(c,u),events=events(c,u))
+    return dict(batches=batches,tickets=[] if summary else tickets(c,u),events=events(c,u))
 
 def ledger(c,tid):
     return c.execute("""SELECT a.id,a.credit,a.proof,a.amount_cents,a.actor,a.created,

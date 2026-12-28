@@ -124,11 +124,21 @@ def logout(req:Request,res:Response):
         return {}
 
 @app.get('/api/desk')
-def desk(req:Request):
+def desk(req:Request,summary:bool=False):
     with reads.reader() as c:
-        data=s.desk(c,identity(c,req)[0])
+        data=s.desk(c,identity(c,req)[0],summary)
         return Response(json.dumps(data,default=lambda v:v.isoformat(),ensure_ascii=False,
                                    separators=(',',':'),allow_nan=False),media_type='application/json')
+
+@app.get('/api/desk/page')
+def desk_page(req:Request,before:int=None,limit:int=50,status:str='',mine:bool=False,q:str=''):
+    with reads.reader() as c:
+        u=identity(c,req)[0]
+        keys=[k for k,_ in req.query_params.multi_items()]
+        s.require(len(keys)==len(set(keys)) and set(keys)<={'before','limit','status','mine','q'},
+                  '无效或重复的筛选条件',400)
+        return s.desk_page(c,u,before,limit,status,mine,q)
+
 
 @app.get('/api/history')
 def history(req:Request,before:int=None,limit:int=50):
