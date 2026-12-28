@@ -6,7 +6,6 @@ import io
 import re
 import shutil
 import tempfile
-import threading
 from pathlib import Path
 
 from psycopg.types.json import Jsonb
@@ -157,15 +156,7 @@ def insert_jobs(c,u,bid,acct,inv):
         (*s.scope(u),bid,acct,inv,u['name']))
 
 
-# Single-process, single-database cache of one immutable large snapshot.
-# Never cache access, payment, workflow or batch status. Recheck both the
-# ticket and the batch in the caller's transaction before every lookup.
-_snapshot=None
-_snapshot_lock=threading.Lock()
-
-
 def ticket_batch(c,u,bid,job):
-    global _snapshot
     s.require(job['batch_id']==bid,'工单不属于此批次',404)
     meta=c.execute("""SELECT i.id,i.tenant,i.shop,i.account,i.invoice,i.as_of,
         i.fingerprint,i.status,i.creator,i.created,i.parent_id,p.large
@@ -174,16 +165,22 @@ def ticket_batch(c,u,bid,job):
     s.require(meta,'未找到该批次',404)
     if not meta.pop('large'):
         return s.batch(c,u,bid)
-    key=(*s.scope(u),bid,meta['created'],meta['fingerprint'])
-    with _snapshot_lock:
-        if not _snapshot or _snapshot[0]!=key:
-            _snapshot=None
-            original=s.batch(c,u,bid)['payload']
-            _snapshot=(key,original)
-        original=_snapshot[1]
-        # narrow replaces lists only. No shared container is edited.
-        data=dict(original,tables=original['tables'].copy(),results=original['results'].copy())
-        narrow(data,job['parcel'])
+    # Only immutable input is projected. Authorization and ticket status
+    # come from this request's transaction, including after restore.
+    row=c.execute('''SELECT h.data header,e.data evidence FROM imports i
+        JOIN ticket_evidence h ON h.batch_id=i.id AND h.parcel=''
+        JOIN ticket_evidence e ON e.batch_id=i.id AND e.parcel=%s
+        WHERE i.tenant=%s AND i.shop=%s AND i.id=%s''',
+        (job['parcel'],*s.scope(u),bid)).fetchone()
+    s.require(row and job['parcel'],'缺少包裹证据，请核对原件',409)
+    data,part=row['header'],row['evidence']
+    s.require(any(t['key']==job['key'] for t in part.get('tickets',[])) and
+              data['fingerprint']==meta['fingerprint'],'证据与工单不匹配',409)
+    for name in ('orders','items','parcels','invoice'):
+        data['tables'][name]=part.get(name,[])
+    for name in ('charges','findings','fulfillment'):
+        data['results'][name]=part.get(name,[])
+    data.update(evidence_parcel=job['parcel'],tickets=part['tickets'])
     meta['payload']=data
     return meta
 
