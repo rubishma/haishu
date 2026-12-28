@@ -120,6 +120,17 @@ footer{border-top:1px solid var(--line);margin-top:32px}
 @media(max-width:650px){nav{height:58px}main.wrap{margin-top:16px}.tabs a{font-size:clamp(12px,3.6vw,15px);padding:13px 0 10px}.digest,.perf{padding:19px;gap:14px}.digest p,.perf p,.intro p{font-size:14px}.digest h1,.intro h2{font-size:clamp(21px,5.6vw,26px);margin:7px 0}.digest h1 strong{display:inline-block}.balance{padding:10px 8px}.balance small{font-size:12px}.split span{font-size:12px}.split div{border-width:7px;padding-bottom:4px}.split b{font-size:21px}.between{margin:20px 0 10px;gap:6px}.toolbar,.pager{padding:12px;gap:8px}#ops input,#filters{width:100%}#filters button{flex:auto}#ops button{padding:8px;font-size:13px}#ops :is(th,td){font-size:13px;padding:10px 5px}#ops :is(th,td):is(:first-child,:nth-child(3)){display:none}#ops td:nth-child(2){font-size:13px}#ops :is(th,td):nth-child(2){padding-left:10px}#ops td b{font-size:12px;padding:3px 6px}#ops :is(th,td):last-child{padding-right:10px}.pager{font-size:12px}#screens .captures{grid-template-columns:1fr}.source{gap:6px}.source a,#ops a{font-size:13px}}
 
 .sample{margin:-4px 0 15px;line-height:1.7;color:#485f70;font-size:14px}.intro h2{text-wrap:balance} .digest h1{font-weight:700} @media(max-width:650px){.sample{font-size:13px}}
+#ops button.parcel-link{color:#006960;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8aacae;border:0;padding:0;background:none;font:600 15px/1.7 Consolas,monospace}
+#parcel{background:white;color:var(--ink);padding:26px;border:0;width:min(94vw,495px);border-radius:12px;box-shadow:0 10px 50px #051e333b}
+#parcel::backdrop{background:#04273ac2}
+#parcel form{float:right}#parcel h2{margin:8px 0 2px}
+#parcel p{color:#476172;font-size:14px;line-height:1.8}
+#parcel .contract{font-size:14px;background:#edf5f6;padding:13px 16px;margin:20px 0 12px;border-radius:7px}
+#why{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+#why strong{display:block;font-size:18px;margin:14px 0 8px;color:#006c60}
+#why strong.extra{color:#944a00}
+#screens img{height:auto}
+@media(max-width:650px){#parcel{padding:19px}#ops button.parcel-link{font-size:14px}#parcel .kicker{font-size:11px}#parcel h2{font-size:19px}}
 
 #ops td small{display:none}
 @media(max-width:650px){#ops td small{display:block;font-size:10px;color:var(--muted)}}
@@ -195,15 +206,21 @@ footer{border-top:1px solid var(--line);margin-top:32px}
 <small>净差额 $0　·　共 16,000 张异常工单</small></div>
 </div>
 <div class="between"><h2>基础费差异明细</h2><a href="differences.csv" download>下载全部差异 CSV ↓</a></div>
-<p class="sample">拿 P0000065 和 P0000072 来看，基础费各应收 6 美元，账单却分别列了 5 美元和 7 美元。只核对合计的 12 美元，两笔都会漏掉。</p>
+<p class="sample">点包裹号可查计费依据。例如 P0000065 和 P0000072 各应收 6 美元，账单却分别列了 5 美元和 7 美元。只核对合计的 12 美元，两笔都会漏掉。</p>
 <div class="gridbox">
 <div class="toolbar">
 <div id="filters" role="group" aria-label="差异方向"><button aria-pressed="true">全部差异</button><button aria-pressed="false">多收</button><button aria-pressed="false">少收</button></div>
 <input id="lookup" type="search" placeholder="搜索包裹号、订单号或行号" aria-label="搜索包裹号、订单号或行号" maxlength="32">
 </div>
-<table aria-label="模拟异常收费清单，单位美元"><thead><tr><th>行号</th><th>包裹号</th><th>订单号</th><th>账单</th><th>应付</th><th>差异</th></tr></thead><tbody id="list"></tbody></table>
+<table aria-label="模拟异常收费清单，单位美元"><thead><tr><th>行号</th><th>包裹号 ↗</th><th>订单号</th><th>账单</th><th>应付</th><th>差异</th></tr></thead><tbody id="list"></tbody></table>
 <div class="pager"><span id="total" aria-live="polite">正在读取差异明细…</span><div><button id="prev" disabled>上一页</button><button id="more" disabled>下一页</button></div></div>
 </div>
+<dialog id="parcel" aria-labelledby="parcelName">
+<form method="dialog"><button autofocus>关闭 ×</button></form><span class="kicker">模拟运费单　SC1000000-61227</span><h2 id="parcelName"></h2>
+<p id="ids"></p><div id="why" aria-live="polite"></div>
+<div class="contract">依据　CT1 合同 · C1 标准配送<br>V1 价卡适用于 2026 年 11 月出库的包裹。每包基础费 6 美元，偏远地区另加 2 美元。</div>
+<a href="https://github.com/rubishma/haishu/blob/main/qa/scale_data.py">查阅模拟单据与价卡规则 ↗</a>
+</dialog>
 <div class="source"><span>明细取自同一批模拟单据，只列出金额有差异的收费行。</span><a href="https://github.com/rubishma/haishu/blob/main/outputs/生产化强化_S0/强化报告.md">百万行测试报告 ↗</a></div>
 <div class="between"><h2>多收的运费怎么追回？</h2><a href="#case">回放另一张账单的抵扣过程 →</a></div>
 </section>
@@ -360,7 +377,7 @@ footer{border-top:1px solid var(--line);margin-top:32px}
 <video controls playsinline preload="metadata" src="desk.webm#t=0.2" aria-label="第六阶段海枢演示"></video>
 <div class="source"><span>v6.0　·　35 秒　·　无声</span><a href="desk.webm" download>下载 WebM 录像 ↓</a></div>
 <div class="between"><h2>36,000 张模拟工单的翻页测试</h2><a href="https://github.com/rubishma/haishu/blob/main/outputs/专项质量_第二轮/第二轮报告.md">查看逐页核对结果 ↗</a></div>
-<div class="captures"><a href="desk-1440.png"><img loading="lazy" src="desk-1440.png" alt="桌面工作台，点击查看原图"></a><a href="desk-390.png"><img loading="lazy" src="desk-390.png" alt="手机宽度的工单列表第二页，点击查看原图"></a></div>
+<div class="captures"><a href="desk-1440.png"><img width="1440" height="900" loading="lazy" src="desk-1440.png" alt="桌面工作台，点击查看原图"></a><a href="desk-390.png"><img width="390" height="900" loading="lazy" src="desk-390.png" alt="手机宽度的工单列表第二页，点击查看原图"></a></div>
 </section>
 <footer><span>刘霏的个人项目 · AI 辅助开发。本页回放本机测试数据，未接入真实店铺和付款系统。</span><a href="https://github.com/rubishma">返回作品集 ↗</a></footer></main>
 
@@ -410,7 +427,7 @@ const size=8,fmt=n=>n.toLocaleString('en-US'),buttons=[...el('filters').children
 function draw(){
  const start=page*size,end=Math.min(selected.length,start+size);
  el('list').innerHTML=selected.slice(start,end).map(([line,parcel,order,billed,due,diff])=>
-  '<tr><td>'+line+'</td><td>'+parcel+'<small>'+order+' · '+line+'</small></td><td>'+order+'</td><td>$'+billed+'</td><td>$'+due+'</td><td><b class="'+(diff>0?'over">多收':'">少收')+' $'+Math.abs(diff)+'</b></td></tr>').join('');
+  '<tr><td>'+line+'</td><td><button class="parcel-link">'+parcel+'</button><small>'+order+' · '+line+'</small></td><td>'+order+'</td><td>$'+billed+'</td><td>$'+due+'</td><td><b class="'+(diff>0?'over">多收':'">少收')+' $'+Math.abs(diff)+'</b></td></tr>').join('');
  el('total').textContent=selected.length?fmt(start+1)+'–'+fmt(end)+' / '+fmt(selected.length)+' 笔':'未找到记录，请调整筛选条件';
  el('prev').disabled=page===0; el('more').disabled=end===selected.length;
 }
@@ -419,6 +436,41 @@ function filter(){
  selected=rows.filter(r=>(mode===0||Math.sign(+r[5])===mode)&&(!term||r.slice(0,3).some(x=>x.includes(term))));
  page=0;draw();
 }
+let proofs;
+async function loadProofs(){
+  const response=await fetch('parcel-fees.csv');
+  if(!response.ok)throw Error(response.status);
+  const lines=(await response.text()).trim().split(/\r?\n/).slice(1);
+  if(lines.length!==rows.length)throw Error('incomplete data');
+  return new Map(lines.map((line,i)=>{
+    if(!/^P\d{7},T\d{7},2026-11-\d\d,Z\d+,(L\d{7},2|,0)$/.test(line))throw Error('invalid format');
+    const [key,...rest]=line.split(',');
+    if(key!==rows[i][1])throw Error('unexpected parcel');
+    return [key,rest];
+  }));
+}
+el('list').addEventListener('click',async event=>{
+  const button=event.target.closest('button.parcel-link');
+  if(!button)return;
+  const [line,parcel,order,amount,base,delta]=selected[page*size+button.closest('tr').sectionRowIndex];
+  el('parcelName').textContent='包裹 '+parcel;
+  el('ids').textContent='订单 '+order+'　·　基础费行 '+line;
+  el('why').textContent='正在读取出库凭证…';
+  el('parcel').showModal();
+  try {
+    if(!proofs)proofs=loadProofs();
+    const [track,date,zone,remoteLine,surcharge]=(await proofs).get(parcel);
+    if(el('parcelName').textContent!=='包裹 '+parcel)return;
+    const remote=Number(surcharge);
+    const note=remote?'偏远区，附加费 $2 与价卡一致，见 '+remoteLine+'。':'普通区，无偏远附加费。';
+    el('why').innerHTML='<p>'+date+'　出库运单 '+track+'<br>区域凭证 '+zone+'　'+note+'</p><strong class="'+(delta>0?'extra">基础费多收':'">基础费少收')+' $'+Math.abs(delta)+'</strong><p>基础费列账 $'+amount+'，合同应收 $'+base+'。<br>整包合计列账 $'+(+amount+remote)+'，应付 $'+(+base+remote)+'。</p>';
+  } catch(e){
+    proofs=null;
+    el('why').textContent='出库凭证加载失败，请关闭后重试。';
+  }
+});
+el('parcel').onclick=e=>{if(e.target===el('parcel') && !el('parcel').matches(':hover'))el('parcel').close()};
+
 fetch('differences.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(data=>{
  const lines=data.trim().split(/\r?\n/).slice(1);
  if(lines.length!==16000||lines.some(l=>!/^L\d{7},P\d{7},O\d{7},[57],6,-?1$/.test(l)))throw Error('invalid rows');
