@@ -100,11 +100,13 @@ def readiness():
     # Anonymous probe discloses no identities, balances, task contents or secrets.
     try:
         with reads.reader() as c:
-            row=c.execute("""SELECT (SELECT max(version) FROM schema_migrations)=6
-                 AND to_regclass('public.import_briefs') IS NOT NULL
-                 AND to_regclass('public.ticket_evidence') IS NOT NULL AS schema_ok,
+            row=c.execute("""SELECT coalesce(bool_and(has_table_privilege(
+                    current_user,to_regclass('public.'||relation),'SELECT')),false)
+                 AND count(to_regclass('public.'||relation))=5 AS schema_ok,
                  EXISTS(SELECT 1 FROM worker_health
-                        WHERE heartbeat >= %s AND heartbeat>now()-interval '10 seconds') AS recent""",
+                        WHERE heartbeat >= %s AND heartbeat>now()-interval '10 seconds') AS recent
+                 FROM unnest(ARRAY['imports','jobs','large_parts','import_briefs','ticket_evidence'])
+                 AS required(relation)""",
                  (STARTED,)).fetchone()
         ok=bool(row['schema_ok'] and row['recent'])
         return JSONResponse(dict(ready=ok,database=True,schema=bool(row['schema_ok']),

@@ -189,20 +189,30 @@ def main():
             raise RuntimeError('启动失败，请检查 runs 下的 web.log')
     # /health proves process identity only. Never announce a usable desk
     # while the DB or task heartbeat is unavailable.
-    for attempt in range(25):
-        try:
-            with opener.open(url+'/ready',timeout=5) as res:
-                if json.load(res).get('ready') is True:
-                    break
-        except urllib.error.HTTPError as exc:
-            if exc.code!=503 or already:
-                raise RuntimeError('服务未就绪，请运行 tools/ops4.py '+args.instance+' 检查数据库与任务进程') from None
-        except (OSError,ValueError):
-            if already:
-                raise RuntimeError('就绪检查未响应，请核对实例日志') from None
-        time.sleep(.25)
-    else:
-        raise RuntimeError('任务进程或数据库未就绪，请查看 worker.log 并运行 tools/ops4.py '+args.instance)
+    try:
+        for attempt in range(25):
+            try:
+                with opener.open(url+'/ready',timeout=5) as res:
+                    if json.load(res).get('ready') is True:
+                        break
+            except urllib.error.HTTPError as exc:
+                if exc.code!=503 or already:
+                    raise RuntimeError('服务未就绪，请运行 tools/ops4.py '+args.instance+' 检查数据库与任务进程') from None
+            except (OSError,ValueError):
+                if already:
+                    raise RuntimeError('就绪检查未响应，请核对实例日志') from None
+            time.sleep(.25)
+        else:
+            raise RuntimeError('任务进程或数据库未就绪，请查看 worker.log 并运行 tools/ops4.py '+args.instance)
+    except RuntimeError:
+        # A failed probe must not leave a freshly launched instance behind,
+        # or tear down one started by another invocation.
+        if not already:
+            (home/('stop-'+env['HS_LAUNCH'])).touch()
+            proc.wait(timeout=20)
+            if not db_was_up:
+                cluster(home,args.pg_port,True)
+        raise
     print(url,home/'登录说明.txt')
     if args.open:
         os.startfile(str(home/'登录说明.txt'))
