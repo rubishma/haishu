@@ -1,0 +1,15 @@
+{"utc":"2026-12-28T01:31:29.899Z","event":"start","instance":"qaopsui","edge":"159.0.4402.78","synthetic":true}
+{"utc":"2026-12-28T01:31:31.238Z","event":"screen","file":"02-empty.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:31.353Z","event":"empty","batches":0,"tickets":0}
+{"utc":"2026-12-28T01:31:31.601Z","event":"screen","file":"03-loading.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:31.685Z","event":"screen","file":"04-interrupted.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:31.688Z","event":"failed-read","simulation":"aborted one local list GET","disrupted":1,"advice":"本地服务连接中断。请先刷新并核对操作记录，再决定是否重试。\n×"}
+{"utc":"2026-12-28T01:31:31.801Z","event":"screen","file":"05-recovered.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:31.806Z","event":"recovered","status":200,"filterRetained":true,"staleError":false,"advice":""}
+{"utc":"2026-12-28T01:31:32.042Z","event":"screen","file":"06-validation.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:33.156Z","event":"screen","file":"07-preview.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:33.156Z","event":"preview","task":1,"asOf":"2026-12-07","amounts":["$20.00","$14.00","$6.00","$4.00"]}
+{"utc":"2026-12-28T01:31:33.315Z","event":"screen","file":"08-original.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:31:33.670Z","event":"source","rows":4,"bytes":274,"sha256":"4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"}
+{"utc":"2026-12-28T01:31:33.735Z","event":"screen","file":"09-original-390.png","width":390,"scrollWidth":390,"overflow":false}
+{"utc":"2026-12-28T01:31:34.020Z","event":"complete","preview":1,"submitted":1,"published":0,"disrupted":1,"errors":0}

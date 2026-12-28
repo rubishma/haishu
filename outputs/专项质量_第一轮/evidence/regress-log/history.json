@@ -1,0 +1,912 @@
+{
+  "scope": "合成单据时点投影，仅检查历史复算与输入不变，不验证数据库写权限",
+  "currency": "USD",
+  "unit": "cent",
+  "source_sha256": {
+    "main": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "normal": {
+      "controls.csv": "70d62a4937355e113f842561d29d2bf2d5a219f42a2f1383104e356a3ba1149d",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "76ae7d8f8ffb075164c343a5dd8350a4fffec10ab59a44d2847b1da256956820",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "undo": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a",
+      "reversals.csv": "d321c240b828d26a4b8a504b3e6bba8a8093d540b12be6505ff270610df21a06"
+    },
+    "correction": {
+      "alternative.csv": "b78b47d3d059ae376eae03edb3951df7aa912c23e129e93936891c74360c4c61",
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "missing_map": {
+      "alternative.csv": "22e6ab7f95e7ab2985ae869f0ed52518f3f184f0c89c5c790d4d2079c89e8766",
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "no_rate": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "mixed": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea",
+      "invoice.csv": "c0b6968c3eb79712c8751fec1585737387be550e19af2c52dfe7580911964943",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "shared_proof": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "54a36f30e688415000812079f2c792e4f9eaabb7002d79dc948507154d1fb856",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    },
+    "over": {
+      "controls.csv": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4",
+      "credits.csv": "76290618b525325da062c2cea3f433460ada54070b7d4a17ce84c63bd2e95e41",
+      "invoice.csv": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1",
+      "items.csv": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c",
+      "orders.csv": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0",
+      "parcels.csv": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a",
+      "rates.csv": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d",
+      "receipts.csv": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+    }
+  },
+  "cases": [
+    {
+      "branch": "normal",
+      "as_of": "2026-11-25",
+      "expected": {
+        "raw_cents": 1400,
+        "due_cents": 1400,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 1400,
+        "status": "正常",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 1400,
+        "due_cents": 1400,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 1400,
+        "status": "正常",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-11-25",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待核实",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待核实",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-11-29",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-11-30",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-12-06",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-12-07",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-12-17",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "main",
+      "as_of": "2026-12-18",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "undo",
+      "as_of": "2026-12-18",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "undo",
+      "as_of": "2026-12-19",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "重开",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "重开",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "correction",
+      "as_of": "2026-11-26",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 2000,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "排除",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 2000,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "排除",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "missing_map",
+      "as_of": "2026-11-26",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "CORRECTION_PENDING"
+        ],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "CORRECTION_PENDING"
+        ],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "correction",
+      "as_of": "2026-12-18",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 2000,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "UNASSIGNED_CREDIT",
+          "UNMATCHED_RECEIPT"
+        ],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 2000,
+        "delta_cents": 0,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "UNASSIGNED_CREDIT",
+          "UNMATCHED_RECEIPT"
+        ],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "no_rate",
+      "as_of": "2026-11-25",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": null,
+        "delta_cents": null,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待补证",
+        "eligible": [],
+        "issues": [
+          "RATE_MISSING"
+        ],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": null,
+        "delta_cents": null,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待补证",
+        "eligible": [],
+        "issues": [
+          "RATE_MISSING"
+        ],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "mixed",
+      "as_of": "2026-11-25",
+      "expected": {
+        "raw_cents": null,
+        "due_cents": null,
+        "delta_cents": null,
+        "confirmed_cents": null,
+        "applied_cents": null,
+        "outstanding_cents": null,
+        "net_cents": null,
+        "status": "阻断",
+        "eligible": [],
+        "issues": [
+          "CURRENCY"
+        ],
+        "blocked": true
+      },
+      "actual": {
+        "raw_cents": null,
+        "due_cents": null,
+        "delta_cents": null,
+        "confirmed_cents": null,
+        "applied_cents": null,
+        "outstanding_cents": null,
+        "net_cents": null,
+        "status": "阻断",
+        "eligible": [],
+        "issues": [
+          "CURRENCY"
+        ],
+        "blocked": true
+      },
+      "differences": {}
+    },
+    {
+      "branch": "shared_proof",
+      "as_of": "2026-12-18",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "SHARED_PROOF"
+        ],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待复核",
+        "eligible": [],
+        "issues": [
+          "SHARED_PROOF"
+        ],
+        "blocked": false
+      },
+      "differences": {}
+    },
+    {
+      "branch": "over",
+      "as_of": "2026-12-18",
+      "expected": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "待复核",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [
+          "OVER_CREDIT"
+        ],
+        "blocked": false
+      },
+      "actual": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "待复核",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [
+          "OVER_CREDIT"
+        ],
+        "blocked": false
+      },
+      "differences": {}
+    }
+  ],
+  "reverse_replay": [
+    {
+      "as_of": "2026-12-18",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 600,
+        "outstanding_cents": 0,
+        "net_cents": 1400,
+        "status": "结清",
+        "eligible": [
+          "DEC-07",
+          "DEC-08"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-12-17",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-12-07",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200,
+        "net_cents": 1600,
+        "status": "部分抵扣",
+        "eligible": [
+          "DEC-07"
+        ],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-12-06",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-11-30",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-11-29",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": 600,
+        "applied_cents": 0,
+        "outstanding_cents": 600,
+        "net_cents": 2000,
+        "status": "待抵扣",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    },
+    {
+      "as_of": "2026-11-25",
+      "original_repeat": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待核实",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "later_file": {
+        "raw_cents": 2000,
+        "due_cents": 1400,
+        "delta_cents": 600,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null,
+        "net_cents": 2000,
+        "status": "待核实",
+        "eligible": [],
+        "issues": [],
+        "blocked": false
+      },
+      "unchanged": true
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": 17,
+  "total": 17,
+  "ok": true
+}

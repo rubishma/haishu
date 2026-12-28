@@ -1,0 +1,15 @@
+start 0
+preserved False blocked False
+guide login 401
+stop 0
+start 0
+original login OK
+stop 0
+Traceback (most recent call last):
+  File "[HAISHU]\work\quality-d3c7250\base\qa\ops_credentials.py", line 47, in <module>
+    test()
+  File "[HAISHU]\work\quality-d3c7250\base\qa\ops_credentials.py", line 44, in test
+    check(preserved and blocked,'wrong local credentials accepted at bootstrap')
+  File "[HAISHU]\work\quality-d3c7250\base\qa\http_accept.py", line 28, in check
+    raise Failure(label)
+http_accept.Failure: wrong local credentials accepted at bootstrap

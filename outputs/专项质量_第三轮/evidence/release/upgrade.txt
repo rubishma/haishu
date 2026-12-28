@@ -1,0 +1,2 @@
+{"event": "post_upgrade_write", "job": 161, "version": 2, "stale_backup_equal": false}
+{"event": "live", "mode": "upgrade", "instance": "qasize09", "confirmed": 600, "applied": 201, "outstanding": 399, "tickets": 161, "source_sha256": "5516610127b9a3c3f2fe2e9ee66692995a973d534bca1aa892140c0f7c17227c", "source_rows": 10000, "job": 161, "status_at_login": "open", "version": 1, "isolation_404": 6}

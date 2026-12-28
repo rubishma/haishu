@@ -1,0 +1,48 @@
+test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) ... 
+======================================================================
+FAIL: test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) (table='invoice', field='line')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 91, in test_invisible_references_cannot_validate_evidence
+    result = self.case.invoke('2026-12-18',expected=2)
+  File "[HAISHU]\tests\test_acceptance.py", line 65, in invoke
+    self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+AssertionError: 0 != 2 : {"run_dir": "[TEMP]\\haishu_gj4vp8hi\\核查结果\\run-20261227T213703274532Z-b99a0fa8", "outcome": "COMPLETE", "replay": false, "summary": {"raw_cents": 2000, "due_cents": 1400, "delta_cents": 600, "net_cents": 1400, "excess_cents": 600, "short_cents": 0, "unresolved_cents": 0, "status": "结清", "corrected": 0, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0, "reversed": false}, "issue_count": 0}
+
+
+======================================================================
+FAIL: test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) (table='parcels', field='proof')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 92, in test_invisible_references_cannot_validate_evidence
+    self.assertIn(name+'.csv',{r['file'] for r in cli.read_rows(result/'rejected.csv')
+AssertionError: 'parcels.csv' not found in set()
+
+======================================================================
+FAIL: test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) (table='receipts', field='basis')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 92, in test_invisible_references_cannot_validate_evidence
+    self.assertIn(name+'.csv',{r['file'] for r in cli.read_rows(result/'rejected.csv')
+AssertionError: 'receipts.csv' not found in set()
+
+======================================================================
+FAIL: test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) (table='credits', field='settlement')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 92, in test_invisible_references_cannot_validate_evidence
+    self.assertIn(name+'.csv',{r['file'] for r in cli.read_rows(result/'rejected.csv')
+AssertionError: 'credits.csv' not found in set()
+
+======================================================================
+FAIL: test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) (table='rates', field='clause')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 92, in test_invisible_references_cannot_validate_evidence
+    self.assertIn(name+'.csv',{r['file'] for r in cli.read_rows(result/'rejected.csv')
+AssertionError: 'rates.csv' not found in set()
+
+----------------------------------------------------------------------
+Ran 1 test in 0.874s
+
+FAILED (failures=5)

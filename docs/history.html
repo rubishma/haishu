@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海枢 · 版本历程 | 刘霏的作品集</title>
+<meta name="description" content="从包裹 P02 的重复运费到百万行模拟账单，查看海枢各版的原始代码、测试结果和修复记录。">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f46;background:#f2f6f7;font:16px/1.75 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}a{color:#006c60;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}a:focus-visible{outline:3px solid #eca539;outline-offset:3px}
+.wrap{width:min(1000px,92%);margin:auto}
+header{background:#09273d;color:white}nav,.logo,.links,footer,.jump,.item,section>div{display:flex;align-items:center}
+nav,footer,.jump,section>div{justify-content:space-between}
+nav{height:74px;border-bottom:1px solid #ffffff26}
+.logo{gap:10px}.logo b{font-size:22px;letter-spacing:.06em}.logo span{font-size:15px;color:#bed4e1;letter-spacing:.04em;border-left:1px solid #66818c;padding-left:14px;margin-left:4px;line-height:1.1}
+.links{gap:24px;font-size:14px}header a{color:#e4f1f6}
+.intro{padding:30px 0 66px}.intro>span{font-size:14px;letter-spacing:.06em;color:#67e4c8;font-weight:600}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.3;margin:8px 0 12px}
+.intro p{font-size:17px;color:#d9eaf0;text-wrap:pretty}.intro strong{color:#ffcb78}
+main.wrap{margin-top:-30px}
+.jump,.log{background:white;border:1px solid #dce6e9;border-radius:10px}
+.jump{padding:8px 24px;gap:14px;flex-wrap:wrap}
+.jump a{font-size:15px;font-weight:600;padding:8px 0}.jump a:last-child{margin-left:auto;color:#415e70}
+section{scroll-margin-top:16px;margin-top:30px}section>div{margin-bottom:13px;gap:10px}h2{font-size:23px;line-height:1.45}
+time{white-space:nowrap;font-size:14px;color:#516a7b}
+section>.log{display:block;padding:0 28px}
+article{padding:20px 0 22px 46px;position:relative}
+article+article{border-top:1px solid #e1eaed}
+.num{display:grid;place-items:center;position:absolute;left:0;top:20px;width:32px;height:32px;border-radius:50%;color:#00695b;background:#e4f7f1;font-weight:600;font-size:14px}
+.item{gap:6px 14px;flex-wrap:wrap;justify-content:space-between}
+h3{font-size:18px;line-height:1.6}
+.item a{font:14px/1.55 Consolas,monospace}
+.item a:after{content:' ↗';font-family:"Segoe UI",sans-serif}
+article p{margin-top:5px;color:#435e71;line-height:1.8;text-wrap:pretty}
+article strong{font-weight:600;color:#0b3648}
+.plan{background:#fff7e8;border:1px solid #eadcc4;border-radius:10px;padding:20px 28px;margin-top:18px}
+.plan h3{color:#884600}.plan p{margin-top:5px;color:#594e3b}
+footer{font-size:14px;color:#526979;padding:24px 0 35px;gap:16px;flex-wrap:wrap}
+@media(max-width:740px){.logo span{display:none}.jump{padding:6px 16px;gap:0 16px}.jump a{font-size:14px}.jump a:last-child{margin:0}
+section>.log{padding:0 18px}article{padding:17px 0}.num{top:16px;width:29px;height:29px}
+.item{display:block;padding-left:40px}.item a{font-size:13px;display:inline-block;padding:3px 0}article p,.plan p{font-size:15px;margin-top:6px}h3{font-size:17px}
+nav{height:60px}.logo{gap:7px}.logo b{font-size:19px}.logo svg{width:30px}.links{font-size:13px;gap:14px}
+.intro{padding:22px 0 48px}.intro p{font-size:15px}.intro>span,time{font-size:13px}h1{font-size:25px;text-wrap:balance}
+h2{font-size:19px}section{margin-top:21px}section>div{margin-bottom:10px}
+.plan{padding:16px 18px}footer{gap:8px;font-size:13px;align-items:start;flex-direction:column}}
+@media(max-width:540px){.jump{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:8px 16px}.jump a{padding:7px 0}.jump a:nth-child(even){text-align:right}section>.log{padding:0 14px}}
+@media(max-width:375px){.links{gap:10px}h1{font-size:22px}.intro p{font-size:14px}.jump a{font-size:13px}h2{font-size:17px}time{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="项目导航">
+<div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#6fe7c8" d="M18 1 33 9 18 17 3 9Z"/><path fill="white" d="M3 13 16 20v8L3 21Z"/><path fill="#6fe7c8" d="M33 13 20 20v8l13-7ZM3 25l15 8 15-8v4L18 36 3 29Z"/></svg><b>海枢</b><span>履约与运费核查</span></div>
+<div class="links"><a href="index.html">账单回放</a><a href="https://github.com/rubishma/haishu">项目源码 ↗</a></div>
+</nav>
+<div class="intro">
+<span>版本历程 · 本机模拟测试</span>
+<h1>从一笔重复运费到百万行账单</h1>
+<p>第一版用 Excel 算清一笔 6 美元的差额。后来把核查做成工单系统，又遇到一个更难发现的问题。<br>一张模拟账单的总额分毫不差，逐笔核对却查出了 <strong>16,000 笔异常</strong>。</p>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="jump" role="navigation" aria-label="版本索引"><a href="#phases">六个开发阶段 ↓</a><a href="#acceptance">终验与强化 ↓</a><a href="#quality">三轮专项复测 ↓</a><a href="https://github.com/rubishma/haishu/blob/main/CHANGELOG.md">完整变更记录 ↗</a></div>
+<section id="phases">
+<div><h2>六个开发阶段</h2><time datetime="2026-12-26">2026.12.26 — 12.27</time></div>
+<div class="log">
+<article><span class="num" aria-hidden="true">01</span><div class="item"><h3>先算清一张账单</h3><a href="https://github.com/rubishma/haishu/tree/phase1-v1.0" aria-label="查看 phase1-v1.0 源码">phase1-v1.0</a></div><p>订单 H1001 拆成两个包裹，账单却列了三笔基础费。用 Excel 对照出库记录和价卡，应付 14 美元，账单收了 20 美元。<strong>包裹 P02 多收了 6 美元。</strong></p></article>
+<article><span class="num" aria-hidden="true">02</span><div class="item"><h3>按日期重算余额</h3><a href="https://github.com/rubishma/haishu/tree/phase2-v2.0" aria-label="查看 phase2-v2.0 源码">phase2-v2.0</a></div><p>把 Excel 的核对步骤写成 Python 程序，直接读取 CSV。回看 12 月 7 日，只能算入当时已确认的 4 美元抵扣。后来才生效的 2 美元不能提前算进去。</p></article>
+<article><span class="num" aria-hidden="true">03</span><div class="item"><h3>两人同时核销，只入账一次</h3><a href="https://github.com/rubishma/haishu/tree/phase3-v3.0" aria-label="查看 phase3-v3.0 源码">phase3-v3.0</a></div><p>把认领、审批和核销分给不同角色。两人同时核销剩下的 2 美元，PostgreSQL 只记一笔。撤销这笔抵扣后，余额回到 2 美元，原来的结清记录仍能查到。</p></article>
+<article><span class="num" aria-hidden="true">04</span><div class="item"><h3>发布到一半，进程停了</h3><a href="https://github.com/rubishma/haishu/tree/phase4-v4.0" aria-label="查看 phase4-v4.0 源码">phase4-v4.0</a></div><p>在六个时点模拟中断。其中一次，发布状态刚改完，数据库还没提交。重启后只留下未发布的预览，后台重新领取任务才生成整批工单。</p></article>
+<article><span class="num" aria-hidden="true">05</span><div class="item"><h3>同步成功，却没收到回执</h3><a href="https://github.com/rubishma/haishu/tree/phase5-v5.0-local" aria-label="查看 phase5-v5.0-local 源码">phase5-v5.0-local</a></div><p>模拟飞书表格写入后丢失响应。系统先暂停重发，查到原行后再关联，表里仍只有一行。说明草稿也只用本地规则生成，没有调用外部模型。</p></article>
+<article><span class="num" aria-hidden="true">06</span><div class="item"><h3>十人同时查工单</h3><a href="https://github.com/rubishma/haishu/tree/phase6-v6.0-local" aria-label="查看 phase6-v6.0-local 源码">phase6-v6.0-local</a></div><p>每轮导入一万行账单，十人并发查详情，共测五轮。最初 50 次请求中只有 12 次在一秒内正确返回。缩小凭证查询范围、缩短持锁时间后，<strong>复测的 50 次请求全部达标</strong>。</p></article>
+</div>
+</section>
+<section id="acceptance">
+<div><h2>独立终验与大单强化</h2><time datetime="2026-12-27">2026.12.27 — 12.28</time></div>
+<div class="log">
+<article><span class="num" aria-hidden="true">07</span><div class="item"><h3>一张凭证被用了两次</h3><a href="https://github.com/rubishma/haishu/tree/s0-acceptance-2871bba" aria-label="查看 s0-acceptance-2871bba 源码">s0-acceptance-2871bba</a></div><p>第六版在扩展测试中误判结清。把两笔抵扣的结算单号都改为 SET4，命令行程序仍把 6 美元全部抵掉。修复后，两笔都转人工复核，<strong>6 美元全部保留为待抵扣</strong>。</p></article>
+<article><span class="num" aria-hidden="true">08</span><div class="item"><h3>总额相等，明细仍有差错</h3><a href="https://github.com/rubishma/haishu/tree/s0-hardening-local" aria-label="查看 s0-hardening-local 源码">s0-hardening-local</a></div><p>单独为六张完整数据表做了分片上传和断点续传。百万行模拟账单中，多收和少收各 8,000 美元，恰好相抵。按包裹分别核对，生成 16,000 张异常工单，与独立复算结果一致。</p></article>
+</div>
+</section>
+<section id="quality">
+<div><h2>三轮专项复测</h2><time datetime="2026-12-28">2026.12.28</time></div>
+<div class="log">
+<article><span class="num" aria-hidden="true">01</span><div class="item"><h3>同一笔抵扣，两种写法</h3><a href="https://github.com/rubishma/haishu/tree/quality-r1-local" aria-label="查看 quality-r1-local 源码">quality-r1-local</a></div><p>同一笔金额先写成 −4.00，再写成 −4，系统误以为原单被改过，已抵金额从 4 美元变成了零。改用整数美分比较金额，单号、日期和凭证仍逐项核对，余额恢复正确。</p></article>
+<article><span class="num" aria-hidden="true">02</span><div class="item"><h3>先读当前页，再查单个包裹</h3><a href="https://github.com/rubishma/haishu/tree/quality-r2-local" aria-label="查看 quality-r2-local 源码">quality-r2-local</a></div><p>工单积到 36,000 张，首页改为先取 50 张。服务重启后，20 个会话同时查不同包裹，一秒内正确返回的请求从 12 个增至 20 个。按包裹保存证据也增加了入库时间和存储占用。</p></article>
+<article><span class="num" aria-hidden="true">03</span><div class="item"><h3>服务还在运行，数据库却断了</h3><a href="https://github.com/rubishma/haishu/tree/quality-r3-local" aria-label="查看 quality-r3-local 源码">quality-r3-local</a></div><p>停掉数据库，旧版健康检查仍显示进程存活。新增就绪检查后，数据库不可用时会返回 503。另一次升级回退测试中，旧版读到了新版刚认领的工单，64 份原件的校验值保持一致。</p></article>
+</div>
+</section>
+<aside class="plan"><h3>第四轮 · 仅有计划</h3>
+<p>第三轮测试里，两万行全部异常的账单预检用了 9.24 秒，整批详情约 31.28 MB。下一步计划分别测量完整接口和浏览器首屏，保留原始明细供核对。尚无第四轮复测结果。</p></aside>
+<footer><span>刘霏的个人项目 · AI 辅助开发。测试使用本机合成数据，未在企业环境部署验证。</span><a href="index.html">返回账单回放 →</a></footer>
+</main>
+</body>
+</html>

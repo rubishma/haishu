@@ -1,0 +1,13 @@
+PASS two empty histories, two runs each, original inputs unchanged
+PASS same summaries, normalized sources, 5 identical CSV files
+{"balances": "6b1ad7f6eed8c15af97bfd9c05643c1123ee167586f69b420a101b178f711850", "charges": "93c04392841e00ba79ded0ec829353132c4bd93417163eae52ab83c621bdc77b", "findings": "6c2862b3ccc0881cd66fd3871cc7f53cbdf8c5836d72811a8841c48dc66315b7", "fulfillment": "1eed0e3b090aef61e3bfd1569f245d7b4d3a3964d72b97378bb29542e7595f49", "rejected": "ae2828ed91977d0e167f99326ad5fdd0ca81d2164bf13620f9b7e68bf6a7a6d5"}
+PASS step01 待核实 一单两包，查第三笔基础费
+PASS step02 待核实 改名调序后重新导入
+PASS step03 待抵扣 月末已确认，尚未抵扣
+PASS step04 待抵扣 贷项生效，财务尚未核实
+PASS step05 部分抵扣 财务核实第一笔抵扣
+PASS step06 结清 核实第二笔后结清
+PASS step07 重开 撤销第二笔，重新跟进
+PASS step08 排除 独立分支　仓单和更正映射齐备
+PASS step09 待补证 独立分支　缺少适用价卡
+PASS demo

@@ -1,0 +1,11 @@
+{"paths": ["/api/batches/1/files/invoice.csv", "/api/batches/1/export"], "missing_http": [200, 200], "normal_bytes": [8614, 9377], "missing_bytes": [0, 77], "restored": true}
+{"n": 90, "expected": 8999999999999910, "js": "8999999999999910", "status": "preview", "tickets": 90, "issues": []}
+{"n": 91, "expected": 9099999999999909, "js": "9099999999999908", "status": "preview", "tickets": 91, "issues": []}
+Traceback (most recent call last):
+  File "[HAISHU]\work\quality-5014529\baseline\qa\quality_http.py", line 66, in <module>
+    run(sys.argv[1],int(sys.argv[2]))
+  File "[HAISHU]\work\quality-5014529\baseline\qa\quality_http.py", line 59, in run
+    check(safe and codes==[409,409],'unsafe amount or partial original')
+  File "[HAISHU]\work\quality-5014529\baseline\qa\http_accept.py", line 28, in check
+    raise Failure(label)
+http_accept.Failure: unsafe amount or partial original

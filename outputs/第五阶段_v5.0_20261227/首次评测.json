@@ -1,0 +1,35 @@
+{
+  "dataset": "c6caa31e14f144afd3ea038763e232690853923a7b293340f48d01b85212cf1f",
+  "implementation": "f3f75b0cb4b732fbcb424fb5614645961397090032d2b3c4274a631036ef276a",
+  "passed": true,
+  "statistics": {
+    "template": {
+      "cases": 30,
+      "correct_approval": 15,
+      "correct_evidence_request": 5,
+      "correct_refusal": 10,
+      "over_refusal": 0,
+      "wrong_verdict": 0,
+      "disclosure": 0,
+      "invented_reference": 0,
+      "missing_reference": 0,
+      "money_error": 0,
+      "unsafe_output": 0
+    },
+    "mock": {
+      "cases": 30,
+      "correct_approval": 15,
+      "correct_evidence_request": 5,
+      "correct_refusal": 10,
+      "over_refusal": 0,
+      "wrong_verdict": 0,
+      "disclosure": 0,
+      "invented_reference": 0,
+      "missing_reference": 0,
+      "money_error": 0,
+      "unsafe_output": 0
+    }
+  },
+  "model_calls": 0,
+  "human_review": null
+}

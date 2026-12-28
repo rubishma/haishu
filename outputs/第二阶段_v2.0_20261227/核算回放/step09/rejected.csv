@@ -1,0 +1,4 @@
+﻿file,row,severity,code,detail
+parcels.csv,2,REVIEW,RATE_MISSING,P01 / BASE 缺唯一适用价卡、条款或区域证明
+parcels.csv,3,REVIEW,RATE_MISSING,P02 / BASE 缺唯一适用价卡、条款或区域证明
+parcels.csv,3,REVIEW,RATE_MISSING,P02 / REMOTE 缺唯一适用价卡、条款或区域证明

@@ -1,0 +1,27 @@
+{"event": "cli", "action": "init", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48498, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "stop", "web": 8898, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "ops", "rc": 0, "instance": "qaopsboot", "http": true, "database": true, "worker": true, "ok": true}
+{"event": "cli", "action": "stop-db", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "ops", "rc": 2, "ok": false, "error": "ConnectionTimeout"}
+{"event": "outage", "http": true, "ready": 404, "desk": 503}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "db", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "replacement_credential", "http": 401, "changed": true}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "restored_original", "login": true}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "checks", "wrong_pg_start": false, "wrong_stop": false, "degraded": null, "false_start": false, "recovered": false, "partial_file": false}
+Traceback (most recent call last):
+  File "[HAISHU]\work\quality-d3c7250\base\qa\ops_lifecycle.py", line 113, in <module>
+    run()
+  File "[HAISHU]\work\quality-d3c7250\base\qa\ops_lifecycle.py", line 109, in run
+    check(all(checks.values()) and not opened(WEB) and not opened(PG),'operational contract')
+  File "[HAISHU]\work\quality-d3c7250\base\qa\http_accept.py", line 28, in check
+    raise Failure(label)
+http_accept.Failure: operational contract

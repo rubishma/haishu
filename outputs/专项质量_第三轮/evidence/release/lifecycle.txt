@@ -1,0 +1,18 @@
+{"event": "cli", "action": "init", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48498, "rc": 1, "diagnostic": "海枢操作失败。数据库端口与本实例 local.json 不一致，未执行操作"}
+{"event": "cli", "action": "stop", "web": 8898, "pg": 48491, "rc": 1, "diagnostic": "海枢操作失败。HTTP 端口与正在运行的实例不一致，未执行操作"}
+{"event": "ops", "rc": 0, "instance": "qaopsboot", "http": true, "database": true, "worker": true, "ok": true}
+{"event": "cli", "action": "stop-db", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "ops", "rc": 2, "instance": "qaopsboot", "http": true, "database": false, "worker": false, "ok": false, "error": "ConnectionTimeout", "action": "check_database"}
+{"event": "outage", "http": true, "ready": 503, "desk": 503}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 1, "diagnostic": "海枢操作失败。服务未就绪，请运行 tools/ops4.py qaopsboot 检查数据库与任务进程"}
+{"event": "cli", "action": "db", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "ops", "rc": 0, "instance": "qaopsboot", "http": true, "database": true, "worker": true, "ok": true}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 1, "diagnostic": "海枢操作失败。Command '['[HAISHU]\\\\work\\\\quality-d3c7250\\\\release\\\\work\\\\phase3\\\\venv\\\\Scripts\\\\python.exe', '-B', '-m', 'haishu.web.db']' returned non-zero exit status 1."}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "cli", "action": "start", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "restored_original", "login": true}
+{"event": "cli", "action": "stop", "web": 8891, "pg": 48491, "rc": 0, "diagnostic": ""}
+{"event": "checks", "wrong_pg_start": true, "wrong_stop": true, "degraded": true, "false_start": true, "recovered": true, "partial_file": true}

@@ -1,0 +1,223 @@
+{
+  "instance": "verify689e73f",
+  "restore": {
+    "ok": true,
+    "differences": [],
+    "cutoff": "2026-12-27T06:40:26.160273+00:00",
+    "counts": {
+      "imports": 2,
+      "documents": 14,
+      "jobs": 2,
+      "acknowledgments": 1,
+      "allocations": 1,
+      "reversals": 0,
+      "audit": 11,
+      "requests": 5,
+      "tasks": 4,
+      "sync_links": 0,
+      "mock_sheet": 0
+    },
+    "hashes": {
+      "imports": "15359699003718bffd889945df1d9419a0898ccb001ee730c0739939af41c24f",
+      "documents": "a4805fb9536e2aa7b519bad9d6f6814ccacbcbcfcf63bdb5fff8a0210a733e8a",
+      "jobs": "cac683e2cdcb393bb1a30bca47ea2d64efbbc60cea0891f855323f4aef921a12",
+      "acknowledgments": "50c10234f8f58a532f78ea0b4a81944aa87c9d998ff0769810eab9d4d7565e4f",
+      "allocations": "857c128d00442330e87bb90f64492f71411ac5e3df8f6d543e0c0d1e7e0cc1d3",
+      "reversals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "audit": "011a6895e3acac481d5a914d11c028fc6763ecdba1a294ccd87296983642bd65",
+      "requests": "5e9a5c9c56bc3c537bb906970de3a7b5d1fd5c191b45e52eb3224e1b9a8f86c9",
+      "tasks": "37259dedf1426d9737cacac224f30d04dcbe66d9bf462e1b948008968fa0c7c6",
+      "sync_links": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mock_sheet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "members": [
+      {
+        "name": "auditor",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "auditor"
+      },
+      {
+        "name": "auditorS2",
+        "tenant": "T1",
+        "shop": "S2",
+        "role": "auditor"
+      },
+      {
+        "name": "clerk",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "clerk"
+      },
+      {
+        "name": "clerk2",
+        "tenant": "T1",
+        "shop": "S2",
+        "role": "clerk"
+      },
+      {
+        "name": "finance1",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "finance"
+      },
+      {
+        "name": "finance2",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "finance"
+      },
+      {
+        "name": "financeS2",
+        "tenant": "T1",
+        "shop": "S2",
+        "role": "finance"
+      },
+      {
+        "name": "manager",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "supervisor"
+      },
+      {
+        "name": "manager2",
+        "tenant": "T1",
+        "shop": "S1",
+        "role": "supervisor"
+      },
+      {
+        "name": "managerS2",
+        "tenant": "T1",
+        "shop": "S2",
+        "role": "supervisor"
+      },
+      {
+        "name": "other",
+        "tenant": "T2",
+        "shop": "S1",
+        "role": "clerk"
+      }
+    ],
+    "active_jobs": [
+      {
+        "tenant": "T1",
+        "shop": "S1",
+        "account": "AC1",
+        "invoice": "INV11",
+        "id": 1,
+        "status": "partial",
+        "version": 6,
+        "confirmed_cents": 600,
+        "applied_cents": 400,
+        "outstanding_cents": 200
+      },
+      {
+        "tenant": "T1",
+        "shop": "S1",
+        "account": "AC1",
+        "invoice": "GAP5",
+        "id": 2,
+        "status": "open",
+        "version": 1,
+        "confirmed_cents": null,
+        "applied_cents": 0,
+        "outstanding_cents": null
+      }
+    ],
+    "balances": [
+      {
+        "tenant": "T1",
+        "shop": "S1",
+        "account": "AC1",
+        "currency": "USD",
+        "confirmed": 600,
+        "applied": 400,
+        "outstanding": 200
+      }
+    ],
+    "attachments": [
+      {
+        "batch_id": 1,
+        "name": "controls.csv",
+        "sha256": "39ecd2f93a81b2d7f268c3d4cd6cbce3917603fe76610116c09fc26caed700f4"
+      },
+      {
+        "batch_id": 1,
+        "name": "credits.csv",
+        "sha256": "02e98862d474052981c8dbab430ecd1707e0741f562685c5471cc6f82f1c16ea"
+      },
+      {
+        "batch_id": 1,
+        "name": "invoice.csv",
+        "sha256": "4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"
+      },
+      {
+        "batch_id": 1,
+        "name": "items.csv",
+        "sha256": "185e37bd5cd6a1fd3f24631c7f9b52111f1794dd17231adb8c3bdd8829b66c0c"
+      },
+      {
+        "batch_id": 1,
+        "name": "orders.csv",
+        "sha256": "cbf48cb1074bad88cdcb4908cd5d486156704996be98895ab5fd368a3bbfb6d0"
+      },
+      {
+        "batch_id": 1,
+        "name": "parcels.csv",
+        "sha256": "0eaba5e51aac465a7b74da0839cb01694492c3039015f130a47227eed7adf98a"
+      },
+      {
+        "batch_id": 1,
+        "name": "rates.csv",
+        "sha256": "d21206f69cfa31e15eefdd56c32abc7bd9a8011554d6742ffbcb589de827b95d"
+      },
+      {
+        "batch_id": 1,
+        "name": "receipts.csv",
+        "sha256": "50c1bdfcb2c169aa768d90dc619a53a6091f2b5c7e718a95253d60bbf242d17a"
+      },
+      {
+        "batch_id": 2,
+        "name": "controls.csv",
+        "sha256": "8a5eb6ecbf592f26adfe461f32d6dfdfd80fecf5d5fa31c7e31627322603d33f"
+      },
+      {
+        "batch_id": 2,
+        "name": "invoice.csv",
+        "sha256": "ff4d0a42562fd4589b42f9471a9a4f172059e2f74b2ff59045c932d8b100ff0f"
+      },
+      {
+        "batch_id": 2,
+        "name": "items.csv",
+        "sha256": "98023f7c566e24af9bb1b912cdc6de24a5c8a37a98a93e1b31db2b69f2b12e67"
+      },
+      {
+        "batch_id": 2,
+        "name": "orders.csv",
+        "sha256": "af6966b696a05e48016a949173f565bdfea72285f304df0e251044a1ef274de6"
+      },
+      {
+        "batch_id": 2,
+        "name": "parcels.csv",
+        "sha256": "55a27d22d686d599a2aebaff8653cf7491d6c0585e26f141767eb76897c3a6d9"
+      },
+      {
+        "batch_id": 2,
+        "name": "rates.csv",
+        "sha256": "940f0594e519b98dde04f97e7b57ec872b032110d2f5e5d07ac0447f6de23546"
+      }
+    ],
+    "last_event": [
+      {
+        "id": 11,
+        "tenant": "T1",
+        "shop": "S1",
+        "actor": "clerk",
+        "action": "publish",
+        "created": "2026-12-27 06:34:37.507579+00:00"
+      }
+    ],
+    "elapsed_ms": 188
+  },
+  "second_comparison_identical": true
+}

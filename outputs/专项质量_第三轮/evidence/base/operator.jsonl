@@ -1,0 +1,15 @@
+{"utc":"2026-12-28T01:26:32.246Z","event":"start","instance":"qaopsui","edge":"159.0.4402.78","synthetic":true}
+{"utc":"2026-12-28T01:26:33.695Z","event":"screen","file":"02-empty.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:33.806Z","event":"empty","batches":0,"tickets":0}
+{"utc":"2026-12-28T01:26:34.052Z","event":"screen","file":"03-loading.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:34.158Z","event":"screen","file":"04-interrupted.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:34.161Z","event":"failed-read","simulation":"aborted one local list GET","disrupted":1,"advice":"本地服务连接中断。请先刷新并核对操作记录，再决定是否重试。\n×"}
+{"utc":"2026-12-28T01:26:34.271Z","event":"screen","file":"05-recovered.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:34.275Z","event":"recovered","status":200,"filterRetained":true,"staleError":true,"advice":"本地服务连接中断。请先刷新并核对操作记录，再决定是否重试。\n×"}
+{"utc":"2026-12-28T01:26:34.574Z","event":"screen","file":"06-validation.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:35.819Z","event":"screen","file":"07-preview.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:35.820Z","event":"preview","task":1,"asOf":"2026-12-07","amounts":["$20.00","$14.00","$6.00","$4.00"]}
+{"utc":"2026-12-28T01:26:35.968Z","event":"screen","file":"08-original.png","width":1440,"scrollWidth":1440,"overflow":false}
+{"utc":"2026-12-28T01:26:36.350Z","event":"source","rows":4,"bytes":274,"sha256":"4b965ee412e316d6bebafc481a4672925d63138541358f21e6ce8cac217edac1"}
+{"utc":"2026-12-28T01:26:36.420Z","event":"screen","file":"09-original-390.png","width":390,"scrollWidth":390,"overflow":false}
+{"utc":"2026-12-28T01:26:36.729Z","event":"complete","preview":1,"submitted":1,"published":0,"disrupted":1,"errors":0}

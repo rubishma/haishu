@@ -1,0 +1,10 @@
+2026-12-28T09:42:33.3034080+08:00
+Windows Microsoft Windows NT 10.0.26200.0
+logical CPUs 16
+PowerShell 7.7.0
+Python Python 3.9.10
+runtime Python 3.9.10
+postgres (PostgreSQL) 17.12
+Node v24.24.0
+no TCP listeners 8894 48494 8893 48493 8891 48491 8898 48498 8899 48499 8897 48497 8896 48496 8890 48490 8888 48488 8733 55439
+no Python or PostgreSQL process matched project test path

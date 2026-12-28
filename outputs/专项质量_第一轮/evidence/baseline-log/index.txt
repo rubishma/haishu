@@ -1,0 +1,15 @@
+2026-12-28T01:06:40.4389339+08:00 2026-12-28T01:06:54.0912685+08:00 0 init python -B local_web.py init --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T01:06:54.0947938+08:00 2026-12-28T01:07:12.8830636+08:00 0 restore work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup restore [HAISHU]\work\quality-5014529\baseline\runs\backups\qasize01-ce04ed535916-5cf574da22814c9af6dcd174ffd536fb482176a3f9e200295cf512b76737409a.hsb qasizequality
+2026-12-28T01:07:12.8846586+08:00 2026-12-28T01:07:17.0141431+08:00 0 start python -B local_web.py start --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T01:07:17.0163754+08:00 2026-12-28T01:08:58.8614005+08:00 0 soak work/phase3/venv/Scripts/python.exe -B qa/scale_soak.py qasizequality 8895 [HAISHU]\work\quality-5014529/baseline-log/soak.jsonl
+2026-12-28T01:08:58.8632865+08:00 2026-12-28T01:09:03.6471422+08:00 0 stop python -B local_web.py stop --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T05:37:17.1245421+08:00 2026-12-28T05:37:18.2518039+08:00 1 money work/phase3/venv/Scripts/python.exe -B qa/quality_density.py money [HAISHU]\work\quality-5014529/baseline-log
+2026-12-28T05:37:18.2788096+08:00 2026-12-28T05:37:32.7034871+08:00 0 startScope python -B local_web.py start --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T05:37:32.7086428+08:00 2026-12-28T05:37:46.3621872+08:00 0 scope work/phase3/venv/Scripts/python.exe -B qa/quality_scope.py qascope01 8896 [HAISHU]\work\quality-5014529/baseline-log/scope.jsonl
+2026-12-28T05:37:46.3640543+08:00 2026-12-28T05:37:51.1453354+08:00 0 stopScope python -B local_web.py stop --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T05:37:51.1477078+08:00 2026-12-28T05:38:05.1369521+08:00 0 startDense python -B local_web.py start --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T05:38:05.1397290+08:00 2026-12-28T05:38:59.3555255+08:00 0 dense work/phase3/venv/Scripts/python.exe -B qa/quality_density.py qadense01 8897 [HAISHU]\work\quality-5014529/baseline-log/dense.jsonl
+2026-12-28T05:38:59.3569128+08:00 2026-12-28T05:39:04.1777492+08:00 0 stopDense python -B local_web.py stop --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T05:43:40.4422445+08:00 2026-12-28T05:43:49.3671018+08:00 0 startHttp python -B local_web.py start --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T05:43:49.3742567+08:00 2026-12-28T05:43:53.9686671+08:00 1 http work/phase3/venv/Scripts/python.exe -B qa/quality_http.py qascope01 8896
+2026-12-28T05:43:53.9813832+08:00 2026-12-28T05:43:58.8014924+08:00 0 stopHttp python -B local_web.py stop --instance qascope01 --port 8896 --pg-port 48496

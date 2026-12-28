@@ -1,0 +1,6 @@
+{"case": "no_runtime", "rc": 1, "detail": "海枢操作失败。缺少本机运行环境。请按第六阶段手册使用 tools/install_local.py 从已验证的本地副本安装。"}
+{"case": "zero", "rc": 2, "detail": "local_web.py: error: 两个端口须在 1–65535 范围内且不能相同"}
+{"case": "equal", "rc": 2, "detail": "local_web.py: error: 两个端口须在 1–65535 范围内且不能相同"}
+{"case": "occupied", "rc": 1, "detail": "海枢操作失败。HTTP 端口被占用"}
+{"case": "invalid_json", "rc": 1, "detail": "配置文件格式错误，请核对实例的 local.json、http.json 和账号文件。JSONDecodeError"}
+PASS no PG created, bad config retained

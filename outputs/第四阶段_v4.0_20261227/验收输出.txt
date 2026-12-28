@@ -1,0 +1,48 @@
+Ran 43 tests in 12.988s
+OK
+PASS two empty histories, two runs each, original inputs unchanged
+PASS same summaries, normalized sources, 5 identical CSV files
+PASS step01 待核实 一单两包，查第三笔基础费
+PASS step02 待核实 改名调序后重新导入
+PASS step03 待抵扣 月末已确认，尚未抵扣
+PASS step04 待抵扣 贷项生效，财务尚未核实
+PASS step05 部分抵扣 财务核实第一笔抵扣
+PASS step06 结清 核实第二笔后结清
+PASS step07 重开 撤销第二笔，重新跟进
+PASS step08 排除 独立分支　仓单和更正映射齐备
+PASS step09 待补证 独立分支　缺少适用价卡
+PASS demo
+Ran 11 tests in 0.328s
+OK
+No broken requirements found.
+task 13 attempt 1 TimeoutError
+task 13 attempt 2 TimeoutError
+task 13 attempt 3 TimeoutError
+PASS six crash points, replay, delayed retry, supervisor recovery
+v3 -> v4 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0} elapsed_ms 250
+v3 -> v3 [{'tenant': 'T1', 'shop': 'S1', 'account': 'AC1', 'currency': 'USD', 'confirmed': 600, 'applied': 400, 'outstanding': 200}] {'imports': 1, 'documents': 8, 'jobs': 1, 'acknowledgments': 1, 'allocations': 1, 'reversals': 0, 'audit': 7, 'requests': 0} elapsed_ms 282
+PASS v3 frozen snapshot to fresh v4 and independent v3 rollback; source unchanged
+PASS anonymous denied; six isolated demo logins
+PASS sample USD 20.00 vs 14.00; raw CSV retrieved; no implicit application
+PASS read-only, missing CSRF and other tenant denied incl. original CSV
+PASS identical request replay caused no version/event change; changed payload rejected
+PASS claim, note, submit, forbidden clerk approval, supervisor approval (600 cents)
+PASS A08 two HTTP connections, same version, distinct keys, HTTP [200, 409], applied 600, open 0, 2 entries, replay unchanged
+PASS A09 closed to partial; applied 400, open 200, reversed allocation preserved, double reversal blocked
+PASS eight synthetic multipart CSV files; USD 2.00 excess; supervisor own submission not approved
+PASS forged amount, reuse of reversed/used credit, wrong role and auditor upload denied
+PASS missing control isolated, reordered input reuses batch, November historical read cannot publish
+PASS financially incompatible revision rolled back; reason and supervisor required; stable carry and stale preview
+PASS unapproved correction 1400 to 2000, prior owner and snapshot preserved, historical mutation denied
+PASS 12 update/delete attempts denied by PostgreSQL web role; logout invalidates session
+PASS A12 T1/S1 400+200 vs T1/S2 600+0: same invoice, receipt and both credit IDs. T2 denied.
+PASS A12 list/detail/write/history/task/retry/download/export isolated; AI absent 404; old cookie 401
+PASS A15 missing row and mixed currency blocked from publication
+PASS A16 net 0 retained separate -600 and +600 cent findings after publish
+PASS heartbeat live, publication timestamp present and zero balance anomalies
+PASS Edge live monitor 1440/390 refresh, scope and logout
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors
+PASS truncated archive refused before write
+PASS overwrite refused
+PASS A14 all tables, tickets, attachments, final event and USD cents [1200, 1000, 200]
+PASS restart: original invoice, 2 retained allocations, 1 reversal, 200 cents open, audit actors

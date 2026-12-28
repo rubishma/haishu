@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 829D504544D4DE77667B64D38102366EF90A6CA13BBD78AD5ACBADD4CA6D429E
+Path      : [HAISHU]\work\quality-d3c7250\legacy\runs\backups\qasizelegacy-d3721cc930b2-829d504544d4de77667b64d38102366ef90a6ca13bbd78ad5acbadd4ca6d429e.hsb
+

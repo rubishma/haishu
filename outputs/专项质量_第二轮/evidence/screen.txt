@@ -1,0 +1,7 @@
+{"label":"第 1 页 · 共 36000 条","rows":50,"bytes":33938,"first":36000,"elapsed_since_login_ms":654}
+{"label":"第 2 页 · 共 36000 条","rows":50,"bytes":33858,"first":35950,"elapsed_since_login_ms":811}
+{"label":"第 1 页 · 共 5000 条","rows":50,"bytes":33681,"first":6000,"elapsed_since_login_ms":1393}
+{"label":"第 1 页 · 共 0 条","rows":0,"bytes":152,"elapsed_since_login_ms":1476}
+{"label":"第 1 页 · 共 36000 条","rows":50,"bytes":33938,"first":36000,"elapsed_since_login_ms":1578}
+{"label":"第 1 页 · 共 0 条","rows":0,"bytes":152,"elapsed_since_login_ms":1622}
+PASS 36k desk, status/mine, cross-page filter, reset, logout; no full desk request

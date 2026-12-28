@@ -1,0 +1,390 @@
+{
+  "inputs_equal": true,
+  "unit": "ms except bytes, percentages and MiB",
+  "before": {
+    "instance": "qap59bca386",
+    "start": {
+      "ms": {
+        "n": 5,
+        "minimum": 8940.225,
+        "mean": 10123.348,
+        "p50": 9030.748,
+        "p95": 14624.818,
+        "maximum": 14624.818
+      }
+    },
+    "desk": {
+      "ms": {
+        "n": 5,
+        "minimum": 165.041,
+        "mean": 297.269,
+        "p50": 309.479,
+        "p95": 431.498,
+        "maximum": 431.498
+      }
+    },
+    "assist": {
+      "ms": {
+        "n": 5,
+        "minimum": 390.899,
+        "mean": 411.683,
+        "p50": 404.567,
+        "p95": 439.529,
+        "maximum": 439.529
+      }
+    },
+    "replay": {
+      "ms": {
+        "n": 5,
+        "minimum": 1517.073,
+        "mean": 1688.824,
+        "p50": 1574.273,
+        "p95": 1923.892,
+        "maximum": 1923.892
+      },
+      "db_growth": {
+        "n": 5,
+        "minimum": 2138112,
+        "mean": 2213478.4,
+        "p50": 2162688,
+        "p95": 2449408,
+        "maximum": 2449408
+      }
+    },
+    "whole": {
+      "fetch_ms": {
+        "n": 5,
+        "minimum": 97.076,
+        "mean": 137.126,
+        "p50": 99.125,
+        "p95": 208.2,
+        "maximum": 208.2
+      },
+      "decode_ms": {
+        "n": 5,
+        "minimum": 133.362,
+        "mean": 187.438,
+        "p50": 145.621,
+        "p95": 278.049,
+        "maximum": 278.049
+      },
+      "size": {
+        "n": 5,
+        "minimum": 12537628,
+        "mean": 12537640.6,
+        "p50": 12537645,
+        "p95": 12537651,
+        "maximum": 12537651
+      }
+    },
+    "slice": {
+      "fetch_ms": {
+        "n": 5,
+        "minimum": 8.661,
+        "mean": 10.677,
+        "p50": 9.556,
+        "p95": 13.354,
+        "maximum": 13.354
+      },
+      "decode_ms": {
+        "n": 5,
+        "minimum": 0.051,
+        "mean": 0.062,
+        "p50": 0.063,
+        "p95": 0.075,
+        "maximum": 0.075
+      },
+      "size": {
+        "n": 5,
+        "minimum": 48,
+        "mean": 48,
+        "p50": 48,
+        "p95": 48,
+        "maximum": 48
+      }
+    },
+    "import": {
+      "total_ms": {
+        "n": 5,
+        "minimum": 3950.874,
+        "mean": 4253.623,
+        "p50": 4300.439,
+        "p95": 4408.758,
+        "maximum": 4408.758
+      },
+      "preview_ms": {
+        "n": 5,
+        "minimum": 2176.941,
+        "mean": 2240.797,
+        "p50": 2246.709,
+        "p95": 2318.162,
+        "maximum": 2318.162
+      },
+      "batch_ms": {
+        "n": 5,
+        "minimum": 662.507,
+        "mean": 690.443,
+        "p50": 694.117,
+        "p95": 706.62,
+        "maximum": 706.62
+      },
+      "publish_ms": {
+        "n": 5,
+        "minimum": 1067.282,
+        "mean": 1322.353,
+        "p50": 1339.978,
+        "p95": 1518.01,
+        "maximum": 1518.01
+      },
+      "host_cpu_pct": {
+        "n": 5,
+        "minimum": 28.01,
+        "mean": 32.45,
+        "p50": 33.36,
+        "p95": 36.22,
+        "maximum": 36.22
+      }
+    },
+    "memory_free_mib": {
+      "n": 10,
+      "minimum": 3937,
+      "mean": 4014.9,
+      "p50": 4011,
+      "p95": 4114,
+      "maximum": 4114
+    },
+    "detail": {
+      "n": 50,
+      "minimum": 106.432,
+      "mean": 336.152,
+      "p50": 321.259,
+      "p95": 556.027,
+      "maximum": 577.298,
+      "ok": 50,
+      "conflicts": 0,
+      "unexpected": 0,
+      "under_1s": 50,
+      "percent": 100
+    },
+    "distinct": {
+      "n": 50,
+      "minimum": 114.1,
+      "mean": 344.768,
+      "p50": 329.241,
+      "p95": 564.074,
+      "maximum": 676.583,
+      "ok": 50,
+      "conflicts": 0,
+      "unexpected": 0,
+      "under_1s": 50,
+      "percent": 100
+    },
+    "compete": {
+      "n": 50,
+      "minimum": 114.612,
+      "mean": 354.236,
+      "p50": 350.829,
+      "p95": 604.521,
+      "maximum": 825.131,
+      "ok": 5,
+      "conflicts": 45,
+      "unexpected": 0,
+      "under_1s": 5,
+      "percent": 10
+    },
+    "passed": true
+  },
+  "after": {
+    "instance": "qapf4633570",
+    "start": {
+      "ms": {
+        "n": 5,
+        "minimum": 8857.001,
+        "mean": 10096.343,
+        "p50": 8963.375,
+        "p95": 14755.951,
+        "maximum": 14755.951
+      }
+    },
+    "desk": {
+      "ms": {
+        "n": 5,
+        "minimum": 110.076,
+        "mean": 133.398,
+        "p50": 140.138,
+        "p95": 155.956,
+        "maximum": 155.956
+      }
+    },
+    "assist": {
+      "ms": {
+        "n": 5,
+        "minimum": 366.356,
+        "mean": 399.051,
+        "p50": 390.928,
+        "p95": 441.31,
+        "maximum": 441.31
+      }
+    },
+    "replay": {
+      "ms": {
+        "n": 5,
+        "minimum": 566.867,
+        "mean": 654.576,
+        "p50": 586.987,
+        "p95": 915.399,
+        "maximum": 915.399
+      },
+      "db_growth": {
+        "n": 5,
+        "minimum": 1777664,
+        "mean": 1864499.2,
+        "p50": 1802240,
+        "p95": 2129920,
+        "maximum": 2129920
+      }
+    },
+    "whole": {
+      "fetch_ms": {
+        "n": 5,
+        "minimum": 87.885,
+        "mean": 94.107,
+        "p50": 92.487,
+        "p95": 103.194,
+        "maximum": 103.194
+      },
+      "decode_ms": {
+        "n": 5,
+        "minimum": 122.917,
+        "mean": 126.98,
+        "p50": 125.372,
+        "p95": 137.575,
+        "maximum": 137.575
+      },
+      "size": {
+        "n": 5,
+        "minimum": 12537628,
+        "mean": 12537640.6,
+        "p50": 12537645,
+        "p95": 12537651,
+        "maximum": 12537651
+      }
+    },
+    "slice": {
+      "fetch_ms": {
+        "n": 5,
+        "minimum": 7.516,
+        "mean": 8.247,
+        "p50": 7.892,
+        "p95": 9.177,
+        "maximum": 9.177
+      },
+      "decode_ms": {
+        "n": 5,
+        "minimum": 0.046,
+        "mean": 0.049,
+        "p50": 0.048,
+        "p95": 0.054,
+        "maximum": 0.054
+      },
+      "size": {
+        "n": 5,
+        "minimum": 48,
+        "mean": 48,
+        "p50": 48,
+        "p95": 48,
+        "maximum": 48
+      }
+    },
+    "import": {
+      "total_ms": {
+        "n": 5,
+        "minimum": 3608.12,
+        "mean": 3787.925,
+        "p50": 3711.338,
+        "p95": 3962.632,
+        "maximum": 3962.632
+      },
+      "preview_ms": {
+        "n": 5,
+        "minimum": 2161.076,
+        "mean": 2317.938,
+        "p50": 2208.901,
+        "p95": 2526.975,
+        "maximum": 2526.975
+      },
+      "batch_ms": {
+        "n": 5,
+        "minimum": 635.692,
+        "mean": 670.742,
+        "p50": 658.931,
+        "p95": 724.722,
+        "maximum": 724.722
+      },
+      "publish_ms": {
+        "n": 5,
+        "minimum": 758.048,
+        "mean": 799.224,
+        "p50": 799.954,
+        "p95": 860.367,
+        "maximum": 860.367
+      },
+      "host_cpu_pct": {
+        "n": 5,
+        "minimum": 19.55,
+        "mean": 26.854,
+        "p50": 29.4,
+        "p95": 34.74,
+        "maximum": 34.74
+      }
+    },
+    "memory_free_mib": {
+      "n": 10,
+      "minimum": 4873,
+      "mean": 5220.7,
+      "p50": 5249,
+      "p95": 5336,
+      "maximum": 5336
+    },
+    "detail": {
+      "n": 50,
+      "minimum": 106.027,
+      "mean": 330.659,
+      "p50": 315.072,
+      "p95": 543.879,
+      "maximum": 570.451,
+      "ok": 50,
+      "conflicts": 0,
+      "unexpected": 0,
+      "under_1s": 50,
+      "percent": 100
+    },
+    "distinct": {
+      "n": 50,
+      "minimum": 110.464,
+      "mean": 328.833,
+      "p50": 323.88,
+      "p95": 546.807,
+      "maximum": 556.648,
+      "ok": 50,
+      "conflicts": 0,
+      "unexpected": 0,
+      "under_1s": 50,
+      "percent": 100
+    },
+    "compete": {
+      "n": 50,
+      "minimum": 106.392,
+      "mean": 330.387,
+      "p50": 333.137,
+      "p95": 536.22,
+      "maximum": 571.384,
+      "ok": 5,
+      "conflicts": 45,
+      "unexpected": 0,
+      "under_1s": 5,
+      "percent": 10
+    },
+    "passed": true
+  }
+}

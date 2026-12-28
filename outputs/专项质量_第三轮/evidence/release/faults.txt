@@ -1,0 +1,20 @@
+{"utc": "2026-12-28T01:35:49.600632+00:00", "point": "claim", "exit": 71, "invoice": "FAIL0", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-28T01:35:51.601804+00:00", "point": "recovered", "invoice": "FAIL0", "replay_id": 2, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 1}
+{"utc": "2026-12-28T01:35:52.699611+00:00", "point": "read", "exit": 71, "invoice": "FAIL1", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-28T01:35:54.656157+00:00", "point": "recovered", "invoice": "FAIL1", "replay_id": 4, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 2}
+{"utc": "2026-12-28T01:35:55.797633+00:00", "point": "calculated", "exit": 71, "invoice": "FAIL2", "batches": 0, "active": 0, "raw": null, "due": null, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-28T01:35:57.783221+00:00", "point": "recovered", "invoice": "FAIL2", "replay_id": 6, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 3}
+{"utc": "2026-12-28T01:35:59.410691+00:00", "point": "publishing", "exit": 71, "invoice": "FAIL3", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-28T01:36:00.987134+00:00", "point": "recovered", "invoice": "FAIL3", "replay_id": 8, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 4}
+{"utc": "2026-12-28T01:36:02.803039+00:00", "point": "before_commit", "exit": 71, "invoice": "FAIL4", "batches": 1, "active": 0, "raw": 2000, "due": 1400, "jobs": 0, "cap": 0, "publishes": 0, "status": "running", "attempts": 1, "batch_id": null}
+{"utc": "2026-12-28T01:36:04.389803+00:00", "point": "recovered", "invoice": "FAIL4", "replay_id": 10, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 2, "batch_id": 5}
+{"utc": "2026-12-28T01:36:06.017148+00:00", "point": "after_commit", "exit": 71, "invoice": "FAIL5", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+{"utc": "2026-12-28T01:36:06.479682+00:00", "point": "recovered", "invoice": "FAIL5", "replay_id": 12, "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+task 13 attempt 1 TimeoutError
+{"utc": "2026-12-28T01:36:06.960499+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 1, "batch_id": null}
+task 13 attempt 2 TimeoutError
+{"utc": "2026-12-28T01:36:08.432969+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "retry", "attempts": 2, "batch_id": null}
+task 13 attempt 3 TimeoutError
+{"utc": "2026-12-28T01:36:11.007388+00:00", "point": "timeout", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "failed", "attempts": 3, "batch_id": null}
+{"utc": "2026-12-28T01:36:11.466835+00:00", "point": "manual-retry", "batches": 1, "active": 1, "raw": 2000, "due": 1400, "jobs": 1, "cap": 600, "publishes": 1, "status": "done", "attempts": 1, "batch_id": 6}
+PASS six crash points, replay, delayed retry, supervisor recovery

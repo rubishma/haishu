@@ -1,0 +1,208 @@
+{
+  "sizes": [
+    {
+      "rows": 10000,
+      "bytes": 1762131,
+      "parts": 6,
+      "jobs": 160,
+      "low_mib": 5292,
+      "ms": {
+        "manifest": 120.35,
+        "upload": 839.316,
+        "finish": 636.368,
+        "publish": 475.591,
+        "replay": 568.289,
+        "originals": 1276.001,
+        "export": 410.313,
+        "oracle": 218.677
+      }
+    },
+    {
+      "rows": 20001,
+      "bytes": 3531148,
+      "parts": 7,
+      "jobs": 320,
+      "low_mib": 5353,
+      "ms": {
+        "manifest": 113.9,
+        "upload": 1021.849,
+        "finish": 1053.126,
+        "publish": 554.619,
+        "replay": 650.304,
+        "originals": 1278.404,
+        "export": 395.302,
+        "oracle": 270.264
+      }
+    },
+    {
+      "rows": 100000,
+      "bytes": 17797335,
+      "parts": 20,
+      "jobs": 1600,
+      "low_mib": 5278,
+      "ms": {
+        "manifest": 136.195,
+        "upload": 2945.375,
+        "finish": 4771.835,
+        "publish": 763.465,
+        "replay": 590.706,
+        "originals": 1366.26,
+        "export": 1169.518,
+        "oracle": 888.063
+      }
+    },
+    {
+      "rows": 1000000,
+      "bytes": 179769339,
+      "parts": 176,
+      "jobs": 16000,
+      "low_mib": 4728,
+      "ms": {
+        "manifest": 323.455,
+        "upload": 27056.505,
+        "finish": 53274.312,
+        "publish": 2181.794,
+        "replay": 586.461,
+        "originals": 3254.946,
+        "export": 10210.013,
+        "oracle": 7685.06
+      }
+    }
+  ],
+  "confirmed": [
+    {
+      "rows": 10000,
+      "bytes": 1762131,
+      "parts": 6,
+      "jobs": 160,
+      "low_mib": 5251,
+      "ms": {
+        "manifest": 133.028,
+        "upload": 958.013,
+        "finish": 626.607,
+        "publish": 496.703,
+        "replay": 544.168,
+        "originals": 1369.027,
+        "export": 322.732,
+        "oracle": 197.345
+      }
+    },
+    {
+      "rows": 20001,
+      "bytes": 3531148,
+      "parts": 7,
+      "jobs": 320,
+      "low_mib": 4779,
+      "ms": {
+        "manifest": 127.926,
+        "upload": 906.067,
+        "finish": 1966.426,
+        "publish": 761.609,
+        "replay": 558.354,
+        "originals": 1288.745,
+        "export": 424.399,
+        "oracle": 305.476
+      }
+    },
+    {
+      "rows": 100000,
+      "bytes": 17797335,
+      "parts": 20,
+      "jobs": 1600,
+      "low_mib": 4739,
+      "ms": {
+        "manifest": 132.507,
+        "upload": 3055.063,
+        "finish": 4814.005,
+        "publish": 480.271,
+        "replay": 502.264,
+        "originals": 1392.812,
+        "export": 1245.722,
+        "oracle": 952.767
+      }
+    },
+    {
+      "rows": 1000000,
+      "bytes": 179769339,
+      "parts": 176,
+      "jobs": 16000,
+      "low_mib": 4216,
+      "ms": {
+        "manifest": 318.851,
+        "upload": 32251.905,
+        "finish": 70755.921,
+        "publish": 3792.083,
+        "replay": 515.376,
+        "originals": 2902.77,
+        "export": 12560.623,
+        "oracle": 12167.327
+      }
+    }
+  ],
+  "soak": {
+    "utc": "2026-12-27T16:43:11.390341+00:00",
+    "phase": "summary",
+    "ok": true,
+    "waves": 36,
+    "elapsed_s": 90.019,
+    "host_cpu_pct": 24.73,
+    "free_mib": [
+      5178,
+      5291
+    ],
+    "routes": {
+      "history": {
+        "requests": 360,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "wrong_content": 0,
+        "correct_under_1s": 341,
+        "p50_ms": 570.579,
+        "p95_ms": 1002.141,
+        "max_ms": 1058.254
+      },
+      "detail": {
+        "requests": 360,
+        "errors": 0,
+        "error_rate": 0.0,
+        "http_errors": 0,
+        "wrong_content": 0,
+        "correct_under_1s": 338,
+        "p50_ms": 579.763,
+        "p95_ms": 1011.892,
+        "max_ms": 1092.818
+      }
+    },
+    "logout_errors": 0,
+    "requests": 720,
+    "errors": 0,
+    "error_rate": 0.0,
+    "http_errors": 0,
+    "wrong_content": 0,
+    "correct_under_1s": 679,
+    "p50_ms": 573.044,
+    "p95_ms": 1005.561,
+    "max_ms": 1092.818
+  },
+  "speed": {
+    "before": {
+      "desk_ms": 309.479,
+      "replay_ms": 1574.273,
+      "replay_growth": 2162688,
+      "import_ms": 4300.439
+    },
+    "after": {
+      "desk_ms": 146.327,
+      "replay_ms": 688.814,
+      "replay_growth": 2162688,
+      "import_ms": 3931.797
+    },
+    "final": {
+      "desk_ms": 140.138,
+      "replay_ms": 586.987,
+      "replay_growth": 1802240,
+      "import_ms": 3711.338
+    }
+  }
+}

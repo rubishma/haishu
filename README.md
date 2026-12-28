@@ -1,8 +1,10 @@
 # 海枢 · 跨境电商运费核查
 
-**[打开交互演示 ↗](https://rubishma.github.io/haishu/)**　·　[查看核查记录](evidence/)　·　[本地运行](RUNBOOK.md)　·　[刘霏的作品集](https://github.com/rubishma)
+**[打开交互演示 ↗](https://rubishma.github.io/haishu/)**　·　[版本历程](https://rubishma.github.io/haishu/history.html)　·　[核查记录](evidence/)　·　[本地运行](RUNBOOK.md)　·　[刘霏的作品集](https://github.com/rubishma)
 
 一张 20 美元的物流账单，按合同只应支付 14 美元。海枢把收费行对应到具体包裹，找出多收的 6 美元，再跟踪服务商承认的差额是否真的抵完。
+
+**版本与下载**　[11 个版本的变更记录](CHANGELOG.md) · [92 次开发提交](COMMITS.md) · [最新公开交付包](https://github.com/rubishma/haishu/releases/tag/quality-r3-local)
 
 ### 账单 INV11 的核查结果
 
@@ -24,6 +26,10 @@
 - **数据库故障**　模拟数据库停机，Web 进程仍在，FastAPI 就绪接口和工单查询均返回 503。数据库恢复后原会话可继续查询。[接口实现](haishu/web/app.py) · [演练摘录](evidence/checks.json)
 - **恢复核验**　将备份还原至新的 PostgreSQL 空库，核对 13 张表、8 份原件的摘要，工单版本、撤销记录与余额一致。[备份逻辑](haishu/web/backup.py) · [恢复对比](evidence/restore.json)
 - **分页核验**　在另一次本机演练中，逐页核对 36,000 张模拟工单，共 180 页，未发现重复或遗漏。[查询逻辑](haishu/web/reads.py) · [核验结果](evidence/checks.json)
+
+### 开发记录
+
+海枢最早用 [Excel 底稿](outputs/第一阶段_v1.0_20261226/04_模拟对账底稿.xlsx)核算运费，后来加入多人审批、撤销和备份恢复。[第六阶段录像](outputs/第六阶段_v6.0_20261227/海枢演示.webm)记录了当时的工作台。之后的[扩展终验](outputs/独立终验_20261227/独立终验报告.md)发现两笔抵扣共用一张凭证时可能误结清。修复记录和未解决的问题都保留在[版本记录](CHANGELOG.md)中。
 
 ### 本地运行
 

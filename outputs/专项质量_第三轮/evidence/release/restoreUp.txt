@@ -1,0 +1,7 @@
+{"event": "rejected", "cause": "checksum", "imports": 0}
+Traceback (most recent call last):
+  File "[HAISHU]\work\quality-d3c7250\release\qa\ops_upgrade.py", line 107, in <module>
+    restore(target,path)
+  File "[HAISHU]\work\quality-d3c7250\release\qa\ops_upgrade.py", line 30, in restore
+    counts=result['counts'],balances=result['balances'],last=result['last_event']['id'])
+TypeError: list indices must be integers or slices, not str

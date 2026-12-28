@@ -1,0 +1,35 @@
+test_actual_revision_remains_quarantined_on_knowledge_date (qa.test_quality_money.QualityMoney) ... ok
+test_equal_amount_different_source_stays_conflicting (qa.test_quality_money.QualityMoney) ... ok
+test_future_bad_proof_does_not_erase_earlier_partial (qa.test_quality_money.QualityMoney) ... ok
+test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) ... ok
+test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) ... ok
+test_large_legal_rate_total_is_exact_in_cli (qa.test_quality_money.QualityMoney) ... ok
+test_one_cent_rollover_and_reversal (qa.test_quality_money.QualityMoney) ... ok
+test_same_credit_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... ok
+test_same_receipt_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... ok
+test_complete_download_and_export (qa.test_quality_large.QualityLarge) ... ok
+test_invisible_evidence_and_charge_keys (qa.test_quality_large.QualityLarge) ... ok
+test_manifest_preflight_before_http_body (qa.test_quality_large.QualityLarge) ... ok
+test_other_file_with_internally_consistent_parts (qa.test_quality_large.QualityLarge) ... ok
+test_truncated_download_and_export (qa.test_quality_large.QualityLarge) ... ok
+test_valid_bom_and_sale_match (qa.test_quality_large.QualityLarge) ... ok
+test_canonical_order_and_date_are_distinct (qa.test_large_engine.LargeSnapshot) ... ok
+test_every_business_key_unique (qa.test_large_engine.LargeSnapshot) ... ok
+test_expansion_limits (qa.test_large_engine.LargeSnapshot) ... ok
+test_generated_fixture_and_small_stage_agree (qa.test_large_engine.LargeSnapshot) ... ok
+test_missing_and_absent_fees (qa.test_large_engine.LargeSnapshot) ... ok
+test_reject_invalid_evidence (qa.test_large_engine.LargeSnapshot) ... ok
+test_split_and_sparse_evidence (qa.test_large_engine.LargeSnapshot) ... ok
+test_tariff_boundary_and_cents (qa.test_large_engine.LargeSnapshot) ... ok
+test_zero_total_keeps_positive_and_negative (qa.test_large_engine.LargeSnapshot) ... ok
+qa.test_width.Width.test_bad_layouts_never_publish width-d4845e4d18
+test_bad_layouts_never_publish (qa.test_width.Width) ... ok
+qa.test_width.Width.test_changed_line_cannot_replace_baseline width-e1c099d1d0
+test_changed_line_cannot_replace_baseline (qa.test_width.Width) ... ok
+qa.test_width.Width.test_three_layouts_and_independent_credit width-20f9840a11
+test_three_layouts_and_independent_credit (qa.test_width.Width) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 9.950s
+
+OK

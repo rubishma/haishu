@@ -1,0 +1,74 @@
+test_actual_revision_remains_quarantined_on_knowledge_date (qa.test_quality_money.QualityMoney) ... ok
+test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) ... test_large_legal_rate_total_is_exact_in_cli (qa.test_quality_money.QualityMoney) ... ok
+test_one_cent_rollover_and_reversal (qa.test_quality_money.QualityMoney) ... ok
+test_same_credit_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... FAIL
+test_same_receipt_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... FAIL
+
+======================================================================
+FAIL: test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) (key='parcels', zone='-08:75')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 55, in test_invalid_offset_minutes
+    result = self.case.invoke('2026-12-18',expected=2)
+  File "[HAISHU]\tests\test_acceptance.py", line 65, in invoke
+    self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+AssertionError: 0 != 2 : {"run_dir": "[TEMP]\\haishu_fugym4tr\\核查结果\\run-20261227T170632575794Z-23b68b9b", "outcome": "COMPLETE", "replay": false, "summary": {"raw_cents": 2000, "due_cents": 1400, "delta_cents": 600, "net_cents": 1400, "excess_cents": 600, "short_cents": 0, "unresolved_cents": 0, "status": "结清", "corrected": 0, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0, "reversed": false}, "issue_count": 0}
+
+
+======================================================================
+FAIL: test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) (key='parcels', zone='+00:60')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 55, in test_invalid_offset_minutes
+    result = self.case.invoke('2026-12-18',expected=2)
+  File "[HAISHU]\tests\test_acceptance.py", line 65, in invoke
+    self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+AssertionError: 0 != 2 : {"run_dir": "[TEMP]\\haishu_fugym4tr\\核查结果\\run-20261227T170632759352Z-7473b998", "outcome": "COMPLETE", "replay": true, "summary": {"raw_cents": 2000, "due_cents": 1400, "delta_cents": 600, "net_cents": 1400, "excess_cents": 600, "short_cents": 0, "unresolved_cents": 0, "status": "结清", "corrected": 0, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0, "reversed": false}, "issue_count": 0}
+
+
+======================================================================
+FAIL: test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) (key='orders', zone='-08:75')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 55, in test_invalid_offset_minutes
+    result = self.case.invoke('2026-12-18',expected=2)
+  File "[HAISHU]\tests\test_acceptance.py", line 65, in invoke
+    self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+AssertionError: 0 != 2 : {"run_dir": "[TEMP]\\haishu_fugym4tr\\核查结果\\run-20261227T170632949426Z-ed759104", "outcome": "COMPLETE", "replay": true, "summary": {"raw_cents": 2000, "due_cents": 1400, "delta_cents": 600, "net_cents": 1400, "excess_cents": 600, "short_cents": 0, "unresolved_cents": 0, "status": "结清", "corrected": 0, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0, "reversed": false}, "issue_count": 0}
+
+
+======================================================================
+FAIL: test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) (key='orders', zone='+00:60')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 55, in test_invalid_offset_minutes
+    result = self.case.invoke('2026-12-18',expected=2)
+  File "[HAISHU]\tests\test_acceptance.py", line 65, in invoke
+    self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
+AssertionError: 0 != 2 : {"run_dir": "[TEMP]\\haishu_fugym4tr\\核查结果\\run-20261227T170633130677Z-d538ddd2", "outcome": "COMPLETE", "replay": true, "summary": {"raw_cents": 2000, "due_cents": 1400, "delta_cents": 600, "net_cents": 1400, "excess_cents": 600, "short_cents": 0, "unresolved_cents": 0, "status": "结清", "corrected": 0, "confirmed_cents": 600, "applied_cents": 600, "outstanding_cents": 0, "reversed": false}, "issue_count": 0}
+
+
+======================================================================
+FAIL: test_same_credit_reformatted_and_replayed (qa.test_quality_money.QualityMoney)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 19, in test_same_credit_reformatted_and_replayed
+    self.case.totals(result,confirmed=600,applied=400,outstanding=200,net=1600)
+  File "[HAISHU]\tests\test_acceptance.py", line 90, in totals
+    self.assertEqual(summary[key + "_cents"], value, (key, summary))
+AssertionError: 0 != 400 : ('applied', {'applied_cents': 0, 'confirmed_cents': 600, 'corrected': 0, 'delta_cents': 600, 'due_cents': 1400, 'excess_cents': 600, 'net_cents': 2000, 'outstanding_cents': 600, 'raw_cents': 2000, 'reversed': False, 'short_cents': 0, 'status': '待复核', 'unresolved_cents': 0})
+
+======================================================================
+FAIL: test_same_receipt_reformatted_and_replayed (qa.test_quality_money.QualityMoney)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_money.py", line 26, in test_same_receipt_reformatted_and_replayed
+    self.case.totals(result,confirmed=600,applied=600,outstanding=0,net=1400)
+  File "[HAISHU]\tests\test_acceptance.py", line 90, in totals
+    self.assertEqual(summary[key + "_cents"], value, (key, summary))
+AssertionError: None != 600 : ('confirmed', {'applied_cents': 0, 'confirmed_cents': None, 'corrected': 0, 'delta_cents': 600, 'due_cents': 1400, 'excess_cents': 600, 'net_cents': 2000, 'outstanding_cents': None, 'raw_cents': 2000, 'reversed': False, 'short_cents': 0, 'status': '待复核', 'unresolved_cents': 0})
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.617s
+
+FAILED (failures=6)

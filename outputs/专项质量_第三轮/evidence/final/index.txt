@@ -1,0 +1,9 @@
+2026-12-28T09:38:25.0444844+08:00 2026-12-28T09:38:25.6879438+08:00 0 boot python -X utf8 -B -m unittest qa.ops_boot -v
+2026-12-28T09:39:52.2406517+08:00 2026-12-28T09:41:16.8443571+08:00 0 lifecycle work/phase3/venv/Scripts/python.exe -B qa/ops_lifecycle.py
+2026-12-28T09:41:16.8461340+08:00 2026-12-28T09:41:49.7180320+08:00 0 mismatched work/phase3/venv/Scripts/python.exe -B qa/ops_credentials.py
+2026-12-28T09:41:49.7598543+08:00 2026-12-28T09:42:02.4178915+08:00 0 init python -B local_web.py init --instance qaguide --port 8890 --pg-port 48490
+2026-12-28T09:42:02.4192878+08:00 2026-12-28T09:42:03.1594461+08:00 0 restore work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup restore [HAISHU]\work\quality-d3c7250\final\runs\backups\qasize09-468f033eaaf9-40dea789b43a114bf14104eec135ac2ef13b025e14280b73f296f7235b43223e.hsb qaguide
+2026-12-28T09:42:03.1610639+08:00 2026-12-28T09:42:03.7185930+08:00 0 compare work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup compare qaguide [HAISHU]\work\quality-d3c7250\final\runs\backups\qasize09-468f033eaaf9-40dea789b43a114bf14104eec135ac2ef13b025e14280b73f296f7235b43223e.hsb
+2026-12-28T09:42:03.7207731+08:00 2026-12-28T09:42:10.6759950+08:00 0 start python -B local_web.py start --instance qaguide --port 8890 --pg-port 48490
+2026-12-28T09:42:10.6773751+08:00 2026-12-28T09:42:11.6206761+08:00 0 ops work/phase3/venv/Scripts/python.exe -B tools/ops4.py qaguide
+2026-12-28T09:42:11.6220553+08:00 2026-12-28T09:42:16.6274297+08:00 0 stop python -B local_web.py stop --instance qaguide --port 8890 --pg-port 48490

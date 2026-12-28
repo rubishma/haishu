@@ -1,0 +1,2 @@
+PASS old markers rejected, fresh upload stable, transaction rolled back
+PASS 20+20 reads, backend counts before/after 4 4

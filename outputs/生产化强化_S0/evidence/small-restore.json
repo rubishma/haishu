@@ -1,0 +1,153 @@
+{
+  "ok": true,
+  "source": "qasize01",
+  "target": "qarest01",
+  "source_port": 55590,
+  "target_port": 55591,
+  "archive": "qasize01-ede4e3cdf2c4-85f10ff10590207916bf7ad55dc812e5ae7221246e5a2c67f83d6b235a553fdc.hsb",
+  "sha256": "85f10ff10590207916bf7ad55dc812e5ae7221246e5a2c67f83d6b235a553fdc",
+  "archive_bytes": 1333901,
+  "cutoff": "2026-12-27T16:38:58.798206+00:00",
+  "create_ms": 563,
+  "restore_ms": 641,
+  "total_ms": 2360,
+  "counts": {
+    "imports": 2,
+    "documents": 0,
+    "jobs": 480,
+    "acknowledgments": 0,
+    "allocations": 0,
+    "reversals": 0,
+    "audit": 487,
+    "requests": 35,
+    "tasks": 2,
+    "sync_links": 0,
+    "mock_sheet": 0,
+    "large_uploads": 3,
+    "large_parts": 20
+  },
+  "hashes": {
+    "imports": "e03f03c4bd575d9b4beffaf73f61f23d84361f3c3027ccbf3f12438a7e8555d4",
+    "documents": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "jobs": "8413c0c2dc1d389b0268d311d13bceb4d2a2b3b17133c35f841c3d3487f20424",
+    "acknowledgments": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allocations": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reversals": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit": "9a6f3aa947f63011a6fd98735614346ace325b3df7c9854e553e32137f4b1c06",
+    "requests": "136d7725d44a4526471a8f5fbeb1d7a8900f45535fdff8f5d32656045ecb16a2",
+    "tasks": "f3b796aa48750ff66486e06ab1b89fc891f367f073a047b4b604c83f58b22be5",
+    "sync_links": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mock_sheet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "large_uploads": "62cb3cd419473a370f454d8add35eb58f86aa60602abe1de99d53c4d7365df9d",
+    "large_parts": "d257f62838924a05d12d4f58236212511ac75bdc899bf10c6df60d50fa27ee7b"
+  },
+  "balances": [
+    {
+      "tenant": "T1",
+      "shop": "S1",
+      "account": "AC1",
+      "currency": "USD",
+      "confirmed": 0,
+      "applied": 0,
+      "outstanding": 0
+    }
+  ],
+  "last_event": [
+    {
+      "id": 808,
+      "tenant": "T1",
+      "shop": "S1",
+      "actor": "clerk",
+      "action": "export",
+      "created": "2026-12-27 16:38:44.039983+00:00"
+    }
+  ],
+  "differences": [],
+  "active_jobs": 480,
+  "no_sessions": true,
+  "source_unchanged": true,
+  "briefs": 2,
+  "uploads": {
+    "parts": 20,
+    "bytes": 8824427,
+    "combined_sha256": "1e0daca966884c89e3c34a29af9fbd638d419295edce1a11718ebd456ef8352c",
+    "linked_uploads": 2,
+    "unlinked_uploads": 1,
+    "originals": {
+      "1": {
+        "items.csv": "e3c84d6bc3e3a994ce3d0cbf490926c022aa98bfb1396fa37348dd9e1a3a1542",
+        "rates.csv": "759e2344c09172f4564b38d241edef3eda19ddb574a66a86d292681f42a429fb",
+        "orders.csv": "6529f584f53a5d43982db9ce259108d51a4e7aec215c279d4ed8e3c20e85476a",
+        "invoice.csv": "5516610127b9a3c3f2fe2e9ee66692995a973d534bca1aa892140c0f7c17227c",
+        "parcels.csv": "e66f2e2eb8b9897a528c5cc871654524a7c8f454b47a9df65f68014d47dc2f73",
+        "controls.csv": "005e3e4bfca583386efb24de88942e082ff31e9f6783aebc142e37483be6baac"
+      },
+      "2": {
+        "items.csv": "5142a8232cd1ec9d593070ac4db35a06f3b9f83089df5a1f04d78dc3f02e03b8",
+        "rates.csv": "759e2344c09172f4564b38d241edef3eda19ddb574a66a86d292681f42a429fb",
+        "orders.csv": "3c6371a3dce7fa1e7291d1d92349e6b31e5f42e7e8d77ae6219bd21c70020d0d",
+        "invoice.csv": "43daa28ec95b3d8c7a2d3853d905de9a2321fcd56c800fb79ef66bcb547d933f",
+        "parcels.csv": "0827765531c19b72bdc0c5f3b47569ee41470151bb11f3b5462eee8cb23a58b0",
+        "controls.csv": "cc73cd6ea7059e9e137fbf5eda90de13054a1486d643b4a8510a8ec87ce62721"
+      }
+    }
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "status": "active",
+      "summary": {
+        "status": "待核实",
+        "reversed": false,
+        "corrected": 0,
+        "due_cents": 5200000,
+        "net_cents": 5200000,
+        "raw_cents": 5200000,
+        "delta_cents": 0,
+        "short_cents": 8000,
+        "excess_cents": 8000,
+        "applied_cents": 0,
+        "confirmed_cents": null,
+        "unresolved_cents": 0,
+        "outstanding_cents": null
+      },
+      "counts": {
+        "items": 8000,
+        "rates": 1,
+        "orders": 6000,
+        "invoice": 10000,
+        "parcels": 8000,
+        "controls": 1
+      },
+      "jobs": 160
+    },
+    {
+      "batch": 2,
+      "status": "active",
+      "summary": {
+        "status": "待核实",
+        "reversed": false,
+        "corrected": 0,
+        "due_cents": 10400600,
+        "net_cents": 10400600,
+        "raw_cents": 10400600,
+        "delta_cents": 0,
+        "short_cents": 16000,
+        "excess_cents": 16000,
+        "applied_cents": 0,
+        "confirmed_cents": null,
+        "unresolved_cents": 0,
+        "outstanding_cents": null
+      },
+      "counts": {
+        "items": 16001,
+        "rates": 1,
+        "orders": 12001,
+        "invoice": 20001,
+        "parcels": 16001,
+        "controls": 1
+      },
+      "jobs": 320
+    }
+  ]
+}

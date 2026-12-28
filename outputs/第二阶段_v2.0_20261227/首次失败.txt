@@ -1,0 +1,15 @@
+FAIL: test_correction_cannot_add_charge_after_invoice (tests.test_replay.Replay)
+AssertionError: 1 != 0
+FAIL: test_future_credit_cannot_change_month_end (tests.test_replay.Replay)
+AssertionError: 2 != 0
+FAIL: test_unpriced_area_blocks_confirmation_on_same_box (tests.test_replay.Replay)
+AssertionError: 600 is not None
+Ran 14 tests in 5.942s
+FAILED (failures=3)
+
+修正后
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 6.164s
+
+OK

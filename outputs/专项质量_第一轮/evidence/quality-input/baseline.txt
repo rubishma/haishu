@@ -1,0 +1,56 @@
+test_complete_download_and_export (qa.test_quality_large.QualityLarge) ... ok
+test_invisible_evidence_and_charge_keys (qa.test_quality_large.QualityLarge) ... test_other_file_with_internally_consistent_parts (qa.test_quality_large.QualityLarge) ... FAIL
+test_truncated_download_and_export (qa.test_quality_large.QualityLarge) ... test_valid_bom_and_sale_match (qa.test_quality_large.QualityLarge) ... ok
+
+======================================================================
+FAIL: test_invisible_evidence_and_charge_keys (qa.test_quality_large.QualityLarge) (key='parcels')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 34, in test_invisible_evidence_and_charge_keys
+    self.run_large()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invisible_evidence_and_charge_keys (qa.test_quality_large.QualityLarge) (key='rates')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 34, in test_invisible_evidence_and_charge_keys
+    self.run_large()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invisible_evidence_and_charge_keys (qa.test_quality_large.QualityLarge) (key='invoice')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 34, in test_invisible_evidence_and_charge_keys
+    self.run_large()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_other_file_with_internally_consistent_parts (qa.test_quality_large.QualityLarge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 71, in test_other_file_with_internally_consistent_parts
+    self.stream(last.replace(b'6.00',b'5.00'),False)
+AssertionError: HTTPException not raised
+
+======================================================================
+FAIL: test_truncated_download_and_export (qa.test_quality_large.QualityLarge) (export=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 66, in test_truncated_download_and_export
+    self.stream(None,export)
+AssertionError: HTTPException not raised
+
+======================================================================
+FAIL: test_truncated_download_and_export (qa.test_quality_large.QualityLarge) (export=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\test_quality_large.py", line 66, in test_truncated_download_and_export
+    self.stream(None,export)
+AssertionError: HTTPException not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.121s
+
+FAILED (failures=6)

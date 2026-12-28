@@ -1,0 +1,104 @@
+{"utc": "2026-12-28T00:57:08.528634+00:00", "event": "plan", "instance": "qascope01", "port": 8896, "seed": 43217, "rows": 125, "raw_cents": 65000, "due_cents": 65000, "directional_cents": [100, 100], "failed_finish": "no imports/jobs", "publish": "one 200, one 409 and two jobs"}
+{"utc": "2026-12-28T00:57:08.620773+00:00", "event": "ledger", "actual": {"batches": 0, "active": 0, "jobs": 0, "created": 0, "published": 0, "briefs": 0}, "expected": [0, 0, 0, 0, 0, 0]}
+{"utc": "2026-12-28T00:57:11.219508+00:00", "event": "request", "actor": "clerk", "path": "/api/large", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:11.219508+00:00", "event": "inputs", "manifest": {"as_of": "2026-12-18", "files": {"controls.csv": {"bytes": 101, "parts": ["44c03eaf8e2578c4335511af06d143c9828bcad25181448ae5d16dd0ec3d5789"]}, "invoice.csv": {"bytes": 8614, "parts": ["ef7e989f32fed73989fc34656bc2c3abd57cf4d9d8334775a6bc2c8b1cda7ac6"]}, "items.csv": {"bytes": 3347, "parts": ["fb0f54b1dc4f6ae8e8efee9feb045b952157d05b7d18077cb4c7d3ab21f6a312"]}, "orders.csv": {"bytes": 3774, "parts": ["3d8f37e1fd37786b619acc0b02972ca2df823c5f6f8258c7f1f717bf4cabf599"]}, "parcels.csv": {"bytes": 6055, "parts": ["7e35d1eda48c3da930e35025bc92f8dd5d6e7ee5fb9e7ea1fd741cda35e673d3"]}, "rates.csv": {"bytes": 113, "parts": ["759e2344c09172f4564b38d241edef3eda19ddb574a66a86d292681f42a429fb"]}}}}
+{"utc": "2026-12-28T00:57:11.337138+00:00", "event": "request", "actor": "clerk", "path": "/api/large", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:11.432656+00:00", "event": "request", "actor": "clerk", "path": "/api/large", "expected": 409, "code": 409, "size": 52}
+{"utc": "2026-12-28T00:57:11.542443+00:00", "event": "request", "actor": "clerk", "path": "/api/large", "expected": 403, "code": 403, "size": 31}
+{"utc": "2026-12-28T00:57:11.657922+00:00", "event": "request", "actor": "finance1", "path": "/api/large", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:11.756464+00:00", "event": "request", "actor": "auditor", "path": "/api/large", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:11.862499+00:00", "event": "request", "actor": "anonymous", "path": "/api/large/1", "expected": 401, "code": 401, "size": 25}
+{"utc": "2026-12-28T00:57:11.969927+00:00", "event": "request", "actor": "anonymous", "path": "/api/large/1/parts/controls.csv/0", "expected": 401, "code": 401, "size": 25}
+{"utc": "2026-12-28T00:57:12.083805+00:00", "event": "request", "actor": "anonymous", "path": "/api/large/1/finish", "expected": 401, "code": 401, "size": 25}
+{"utc": "2026-12-28T00:57:12.173307+00:00", "event": "request", "actor": "manager", "path": "/api/large/1", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.278849+00:00", "event": "request", "actor": "manager", "path": "/api/large/1/parts/controls.csv/0", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.390182+00:00", "event": "request", "actor": "manager", "path": "/api/large/1/finish", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.483848+00:00", "event": "request", "actor": "clerk2", "path": "/api/large/1", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.573445+00:00", "event": "request", "actor": "clerk2", "path": "/api/large/1/parts/controls.csv/0", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.699311+00:00", "event": "request", "actor": "clerk2", "path": "/api/large/1/finish", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.797646+00:00", "event": "request", "actor": "other", "path": "/api/large/1", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:12.910030+00:00", "event": "request", "actor": "other", "path": "/api/large/1/parts/controls.csv/0", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:13.022597+00:00", "event": "request", "actor": "other", "path": "/api/large/1/finish", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:13.244679+00:00", "event": "request", "actor": "auditor", "path": "/api/large/1", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.339704+00:00", "event": "request", "actor": "auditor", "path": "/api/large/1/parts/controls.csv/0", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.453296+00:00", "event": "request", "actor": "auditor", "path": "/api/large/1/finish", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.558921+00:00", "event": "request", "actor": "finance1", "path": "/api/large/1", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.646408+00:00", "event": "request", "actor": "finance1", "path": "/api/large/1/parts/controls.csv/0", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.747854+00:00", "event": "request", "actor": "finance1", "path": "/api/large/1/finish", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:13.860706+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1", "expected": 200, "code": 200, "size": 135}
+{"utc": "2026-12-28T00:57:13.967863+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 403, "code": 403, "size": 31}
+{"utc": "2026-12-28T00:57:14.090586+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 200, "code": 200, "size": 108}
+{"utc": "2026-12-28T00:57:14.207794+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 200, "code": 200, "size": 108}
+{"utc": "2026-12-28T00:57:14.301809+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 200, "code": 200, "size": 108}
+{"utc": "2026-12-28T00:57:14.409519+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 409, "code": 409, "size": 52}
+{"utc": "2026-12-28T00:57:14.519610+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/controls.csv/0", "expected": 422, "code": 422, "size": 40}
+{"utc": "2026-12-28T00:57:14.627251+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/items.csv/0", "expected": 409, "code": 409, "size": 52}
+{"utc": "2026-12-28T00:57:14.742218+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/finish", "expected": 409, "code": 409, "size": 43}
+{"utc": "2026-12-28T00:57:14.858166+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1", "expected": 200, "code": 200, "size": 136}
+{"utc": "2026-12-28T00:57:14.944506+00:00", "event": "ledger", "actual": {"batches": 0, "active": 0, "jobs": 0, "created": 0, "published": 0, "briefs": 0}, "expected": [0, 0, 0, 0, 0, 0]}
+{"utc": "2026-12-28T00:57:15.059082+00:00", "event": "request", "actor": "clerk", "path": "/api/large", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:15.177382+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/controls.csv/0", "expected": 200, "code": 200, "size": 108}
+{"utc": "2026-12-28T00:57:15.285973+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/invoice.csv/0", "expected": 200, "code": 200, "size": 107}
+{"utc": "2026-12-28T00:57:15.398553+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/items.csv/0", "expected": 200, "code": 200, "size": 105}
+{"utc": "2026-12-28T00:57:15.610738+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/orders.csv/0", "expected": 200, "code": 200, "size": 106}
+{"utc": "2026-12-28T00:57:15.730051+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/parcels.csv/0", "expected": 200, "code": 200, "size": 107}
+{"utc": "2026-12-28T00:57:15.838622+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/parts/rates.csv/0", "expected": 200, "code": 200, "size": 105}
+{"utc": "2026-12-28T00:57:15.973179+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2/finish", "expected": 422, "code": 422, "size": 46}
+{"utc": "2026-12-28T00:57:16.085884+00:00", "event": "request", "actor": "clerk", "path": "/api/large/2", "expected": 200, "code": 200, "size": 141}
+{"utc": "2026-12-28T00:57:16.171603+00:00", "event": "ledger", "actual": {"batches": 0, "active": 0, "jobs": 0, "created": 0, "published": 0, "briefs": 0}, "expected": [0, 0, 0, 0, 0, 0]}
+{"utc": "2026-12-28T00:57:16.303727+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/invoice.csv/0", "expected": 200, "code": 200, "size": 107}
+{"utc": "2026-12-28T00:57:16.399716+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/items.csv/0", "expected": 200, "code": 200, "size": 105}
+{"utc": "2026-12-28T00:57:16.514885+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/orders.csv/0", "expected": 200, "code": 200, "size": 106}
+{"utc": "2026-12-28T00:57:16.621500+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/parcels.csv/0", "expected": 200, "code": 200, "size": 107}
+{"utc": "2026-12-28T00:57:16.728873+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/parts/rates.csv/0", "expected": 200, "code": 200, "size": 105}
+{"utc": "2026-12-28T00:57:16.883904+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/finish", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:17.039074+00:00", "event": "request", "actor": "clerk", "path": "/api/large/1/finish", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:17.219582+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/files/invoice.csv", "expected": 200, "code": 200, "size": 8614}
+{"utc": "2026-12-28T00:57:17.352875+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1/publish", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:17.459647+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1/files/invoice.csv", "expected": 404, "code": 404, "size": 28}
+{"utc": "2026-12-28T00:57:17.565539+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:17.777632+00:00", "event": "request", "actor": "other", "path": "/api/batches/1/publish", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:17.884788+00:00", "event": "request", "actor": "other", "path": "/api/batches/1/files/invoice.csv", "expected": 404, "code": 404, "size": 28}
+{"utc": "2026-12-28T00:57:17.905362+00:00", "event": "request", "actor": "other", "path": "/api/batches/1", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:18.005439+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1/publish", "expected": 403, "code": 403, "size": 46}
+{"utc": "2026-12-28T00:57:18.114186+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/publish", "expected": 409, "code": 409, "size": 43}
+{"utc": "2026-12-28T00:57:18.206749+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/export", "expected": 409, "code": 409, "size": 49}
+{"utc": "2026-12-28T00:57:18.293797+00:00", "event": "ledger", "actual": {"batches": 1, "active": 0, "jobs": 0, "created": 0, "published": 0, "briefs": 1}, "expected": [1, 0, 0, 0, 0, 1]}
+{"utc": "2026-12-28T00:57:18.826137+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/publish", "expected": [200, 409], "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:19.140233+00:00", "event": "request", "actor": "manager", "path": "/api/batches/1/publish", "expected": [200, 409], "code": 409, "size": 58}
+{"utc": "2026-12-28T00:57:19.140233+00:00", "event": "race", "codes": [200, 409]}
+{"utc": "2026-12-28T00:57:19.343536+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/publish", "expected": 200, "code": 200, "size": 8}
+{"utc": "2026-12-28T00:57:19.434308+00:00", "event": "request", "actor": "clerk", "path": "/api/batches/1/publish", "expected": 409, "code": 409, "size": 43}
+{"utc": "2026-12-28T00:57:19.518954+00:00", "event": "ledger", "actual": {"batches": 1, "active": 1, "jobs": 2, "created": 2, "published": 1, "briefs": 1}, "expected": [1, 1, 2, 2, 1, 1]}
+{"utc": "2026-12-28T00:57:19.546618+00:00", "event": "request", "actor": "clerk", "path": "/api/desk", "expected": 200, "code": 200, "size": 3299}
+{"utc": "2026-12-28T00:57:19.558617+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=2", "expected": 200, "code": 200, "size": 3763}
+{"utc": "2026-12-28T00:57:19.575006+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=1", "expected": 200, "code": 200, "size": 3747}
+{"utc": "2026-12-28T00:57:19.592558+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/2/assist", "expected": 200, "code": 200, "size": 613}
+{"utc": "2026-12-28T00:57:19.606075+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/1/assist", "expected": 200, "code": 200, "size": 344}
+{"utc": "2026-12-28T00:57:19.620794+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=2", "expected": 200, "code": 200, "size": 3763}
+{"utc": "2026-12-28T00:57:19.636109+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=1", "expected": 200, "code": 200, "size": 3747}
+{"utc": "2026-12-28T00:57:19.648114+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=1", "expected": 200, "code": 200, "size": 3747}
+{"utc": "2026-12-28T00:57:19.653113+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/2/assist", "expected": 200, "code": 200, "size": 613}
+{"utc": "2026-12-28T00:57:19.668108+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/1/assist", "expected": 200, "code": 200, "size": 344}
+{"utc": "2026-12-28T00:57:19.670110+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/1/assist", "expected": 200, "code": 200, "size": 344}
+{"utc": "2026-12-28T00:57:19.683029+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=2", "expected": 200, "code": 200, "size": 3763}
+{"utc": "2026-12-28T00:57:19.696149+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=2", "expected": 200, "code": 200, "size": 3763}
+{"utc": "2026-12-28T00:57:19.697158+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1?ticket=1", "expected": 200, "code": 200, "size": 3747}
+{"utc": "2026-12-28T00:57:19.716680+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/2/assist", "expected": 200, "code": 200, "size": 613}
+{"utc": "2026-12-28T00:57:19.718678+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/2/assist", "expected": 200, "code": 200, "size": 613}
+{"utc": "2026-12-28T00:57:19.718678+00:00", "event": "request", "actor": "clerk", "path": "/api/tickets/1/assist", "expected": 200, "code": 200, "size": 344}
+{"utc": "2026-12-28T00:57:19.744694+00:00", "event": "request", "actor": "clerk2", "path": "/api/history", "expected": 200, "code": 200, "size": 33}
+{"utc": "2026-12-28T00:57:19.872824+00:00", "event": "request", "actor": "clerk2", "path": "/api/large/1", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:19.968733+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1/files/invoice.csv", "expected": 404, "code": 404, "size": 28}
+{"utc": "2026-12-28T00:57:20.079599+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1/export", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.101471+00:00", "event": "request", "actor": "clerk2", "path": "/api/batches/1?ticket=2", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.117420+00:00", "event": "request", "actor": "clerk2", "path": "/api/tickets/2", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.146699+00:00", "event": "request", "actor": "other", "path": "/api/history", "expected": 200, "code": 200, "size": 33}
+{"utc": "2026-12-28T00:57:20.277217+00:00", "event": "request", "actor": "other", "path": "/api/large/1", "expected": 404, "code": 404, "size": 34}
+{"utc": "2026-12-28T00:57:20.391683+00:00", "event": "request", "actor": "other", "path": "/api/batches/1/files/invoice.csv", "expected": 404, "code": 404, "size": 28}
+{"utc": "2026-12-28T00:57:20.499624+00:00", "event": "request", "actor": "other", "path": "/api/batches/1/export", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.522801+00:00", "event": "request", "actor": "other", "path": "/api/batches/1?ticket=2", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.539806+00:00", "event": "request", "actor": "other", "path": "/api/tickets/2", "expected": 404, "code": 404, "size": 31}
+{"utc": "2026-12-28T00:57:20.769687+00:00", "event": "request", "actor": "auditor", "path": "/api/batches/1/files/invoice.csv", "expected": 200, "code": 200, "size": 8614}
+{"utc": "2026-12-28T00:57:21.366426+00:00", "event": "verified", "batch": 1, "summary": {"status": "待核实", "reversed": false, "corrected": 0, "due_cents": 65000, "net_cents": 65000, "raw_cents": 65000, "delta_cents": 0, "short_cents": 100, "excess_cents": 100, "applied_cents": 0, "confirmed_cents": null, "unresolved_cents": 0, "outstanding_cents": null}, "revoked": 3}
+{"event": "complete"}

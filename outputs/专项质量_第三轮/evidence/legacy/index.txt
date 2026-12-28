@@ -1,0 +1,10 @@
+2026-12-28T09:24:18.6961662+08:00 2026-12-28T09:24:33.5643877+08:00 0 start python -B local_web.py start --instance qasizelegacy --port 8893 --pg-port 48493
+2026-12-28T09:24:33.5686739+08:00 2026-12-28T09:24:49.8516665+08:00 0 ledger python -B qa/audit_ledger.py qasizelegacy 8893
+2026-12-28T09:24:49.8535076+08:00 2026-12-28T09:24:56.6493536+08:00 0 large work/phase3/venv/Scripts/python.exe -B qa/scale_run.py qasizelegacy 8893 48493 10000 [HAISHU]\work\quality-d3c7250/legacy-log/fixture
+2026-12-28T09:24:56.6510381+08:00 2026-12-28T09:24:57.6181089+08:00 0 health work/phase3/venv/Scripts/python.exe -B tools/ops4.py qasizelegacy
+2026-12-28T09:24:57.6203121+08:00 2026-12-28T09:24:58.2982179+08:00 0 backup work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup create qasizelegacy
+2026-12-28T09:24:58.3503330+08:00 2026-12-28T09:24:58.8163884+08:00 1 compare work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup compare [HAISHU]\work\quality-d3c7250\legacy\runs\backups\qasizelegacy-d3721cc930b2-829d504544d4de77667b64d38102366ef90a6ca13bbd78ad5acbadd4ca6d429e.hsb qasizelegacy
+2026-12-28T09:24:58.8277924+08:00 2026-12-28T09:25:03.8165588+08:00 0 stop python -B local_web.py stop --instance qasizelegacy --port 8893 --pg-port 48493
+2026-12-28T09:25:32.4884284+08:00 2026-12-28T09:25:35.5941086+08:00 0 dbOld python -B local_web.py db --instance qasizelegacy --port 8893 --pg-port 48493
+2026-12-28T09:25:35.6063181+08:00 2026-12-28T09:25:36.1808515+08:00 0 compareOld work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup compare qasizelegacy [HAISHU]\work\quality-d3c7250\legacy\runs\backups\qasizelegacy-d3721cc930b2-829d504544d4de77667b64d38102366ef90a6ca13bbd78ad5acbadd4ca6d429e.hsb
+2026-12-28T09:25:36.1830043+08:00 2026-12-28T09:25:36.5589101+08:00 0 dbOldStop python -B local_web.py stop-db --instance qasizelegacy --port 8893 --pg-port 48493

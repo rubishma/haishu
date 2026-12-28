@@ -1,0 +1,54 @@
+test_actual_revision_remains_quarantined_on_knowledge_date (qa.test_quality_money.QualityMoney) ... ok
+test_equal_amount_different_source_stays_conflicting (qa.test_quality_money.QualityMoney) ... ok
+test_future_bad_proof_does_not_erase_earlier_partial (qa.test_quality_money.QualityMoney) ... ok
+test_invalid_offset_minutes (qa.test_quality_money.QualityMoney) ... ok
+test_invisible_references_cannot_validate_evidence (qa.test_quality_money.QualityMoney) ... ok
+test_large_legal_rate_total_is_exact_in_cli (qa.test_quality_money.QualityMoney) ... ok
+test_one_cent_rollover_and_reversal (qa.test_quality_money.QualityMoney) ... ok
+test_same_credit_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... ok
+test_same_receipt_reformatted_and_replayed (qa.test_quality_money.QualityMoney) ... ok
+test_bad_dates_money_and_currency_block (tests.test_finance.FinancialProjection) ... ok
+test_bad_or_missing_evidence (tests.test_finance.FinancialProjection) ... ok
+test_cent_math (tests.test_finance.FinancialProjection) ... ok
+test_claim_cannot_exceed_charge (tests.test_finance.FinancialProjection) ... ok
+test_conflicting_version_does_not_leak_into_prior_snapshot (tests.test_finance.FinancialProjection) ... ok
+test_duplicate_reversal (tests.test_finance.FinancialProjection) ... ok
+test_invalid_reversal_cannot_close (tests.test_finance.FinancialProjection) ... ok
+test_known_time_and_no_mutation (tests.test_finance.FinancialProjection) ... ok
+test_multiple_receipts_for_one_line (tests.test_finance.FinancialProjection) ... ok
+test_no_input (tests.test_finance.FinancialProjection) ... ok
+test_orphan_does_not_reduce_balance (tests.test_finance.FinancialProjection) ... ok
+test_repeat_idempotent (tests.test_finance.FinancialProjection) ... ok
+test_replacement_after_reversal (tests.test_finance.FinancialProjection) ... ok
+test_same_day_overflow_order_independent (tests.test_finance.FinancialProjection) ... ok
+test_same_group_limit (tests.test_finance.FinancialProjection) ... ok
+test_unsupported_acknowledgements (tests.test_finance.FinancialProjection) ... ok
+test_changed_proof_cannot_hide_an_identity_conflict (tests.test_audit_money.EvidenceIdentity) ... ok
+test_credit_identity_cannot_reuse_a_settlement (tests.test_audit_money.EvidenceIdentity) ... ok
+test_repeat_rows_keep_one_copy_per_credit (tests.test_audit_money.EvidenceIdentity) ... ok
+test_block (qa.test_staging.StageImport) ... ok
+test_conflicting_reversal_holds_credit (qa.test_staging.StageImport) ... ok
+test_correction_and_prior_credit (qa.test_staging.StageImport) ... ok
+test_duplicate_source (qa.test_staging.StageImport) ... ok
+test_large_attachment (qa.test_staging.StageImport) ... ok
+test_missing_and_negative (qa.test_staging.StageImport) ... ok
+test_month_end (qa.test_staging.StageImport) ... ok
+test_orphan_and_overcredit (qa.test_staging.StageImport) ... ok
+test_padded_credit_uses_finance_precision (qa.test_staging.StageImport) ... ok
+test_reorder_and_key (qa.test_staging.StageImport) ... ok
+test_reversal (qa.test_staging.StageImport) ... ok
+test_snapshot (qa.test_staging.StageImport) ... ok
+test_canonical_order_and_date_are_distinct (qa.test_large_engine.LargeSnapshot) ... ok
+test_every_business_key_unique (qa.test_large_engine.LargeSnapshot) ... ok
+test_expansion_limits (qa.test_large_engine.LargeSnapshot) ... ok
+test_generated_fixture_and_small_stage_agree (qa.test_large_engine.LargeSnapshot) ... ok
+test_missing_and_absent_fees (qa.test_large_engine.LargeSnapshot) ... ok
+test_reject_invalid_evidence (qa.test_large_engine.LargeSnapshot) ... ok
+test_split_and_sparse_evidence (qa.test_large_engine.LargeSnapshot) ... ok
+test_tariff_boundary_and_cents (qa.test_large_engine.LargeSnapshot) ... ok
+test_zero_total_keeps_positive_and_negative (qa.test_large_engine.LargeSnapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 6.351s
+
+OK

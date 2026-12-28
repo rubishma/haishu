@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 7A9189FBAFE7CD9ABAF7611E6273A36DF5CA8F0B60CC77314FAE4AB319441536
+Path      : [HAISHU]\work\quality-5014529\fixed\qa\benchmark6.py
+

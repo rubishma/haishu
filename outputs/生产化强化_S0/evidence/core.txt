@@ -1,0 +1,51 @@
+test_A01_two_parcels_one_order (test_acceptance.Acceptance) ... ok
+test_A02_charge_conflict_is_not_a_duplicate_import (test_acceptance.Acceptance) ... ok
+test_A03_replay_renamed_reordered_twice (test_acceptance.Acceptance) ... ok
+test_A04_reshipment_requires_corroboration (test_acceptance.Acceptance) ... ok
+test_A05_rate_gap_and_overlap_prevent_financial_confirmation (test_acceptance.Acceptance) ... ok
+test_A06_local_midnight_selects_new_rate (test_acceptance.Acceptance) ... ok
+test_A07_historical_cutoffs_and_reopening_month_end_view (test_acceptance.Acceptance) ... ok
+test_A16_opposite_deltas_survive_zero_total (test_acceptance.Acceptance) ... ok
+test_bad_currency_and_invalid_amounts (test_acceptance.Acceptance) ... ok
+test_control_count_and_sum (test_acceptance.Acceptance) ... ok
+test_missing_column (test_acceptance.Acceptance) ... ok
+test_new_identifiers_new_rates_and_cents (test_acceptance.Acceptance) ... ok
+test_same_line_revised_does_not_replace_accepted_batch (test_acceptance.Acceptance) ... ok
+test_changed_proof_cannot_hide_an_identity_conflict (test_audit_money.EvidenceIdentity) ... ok
+test_credit_identity_cannot_reuse_a_settlement (test_audit_money.EvidenceIdentity) ... ok
+test_repeat_rows_keep_one_copy_per_credit (test_audit_money.EvidenceIdentity) ... ok
+test_bad_dates_money_and_currency_block (test_finance.FinancialProjection) ... ok
+test_bad_or_missing_evidence (test_finance.FinancialProjection) ... ok
+test_cent_math (test_finance.FinancialProjection) ... ok
+test_claim_cannot_exceed_charge (test_finance.FinancialProjection) ... ok
+test_conflicting_version_does_not_leak_into_prior_snapshot (test_finance.FinancialProjection) ... ok
+test_duplicate_reversal (test_finance.FinancialProjection) ... ok
+test_invalid_reversal_cannot_close (test_finance.FinancialProjection) ... ok
+test_known_time_and_no_mutation (test_finance.FinancialProjection) ... ok
+test_multiple_receipts_for_one_line (test_finance.FinancialProjection) ... ok
+test_no_input (test_finance.FinancialProjection) ... ok
+test_orphan_does_not_reduce_balance (test_finance.FinancialProjection) ... ok
+test_repeat_idempotent (test_finance.FinancialProjection) ... ok
+test_replacement_after_reversal (test_finance.FinancialProjection) ... ok
+test_same_day_overflow_order_independent (test_finance.FinancialProjection) ... ok
+test_same_group_limit (test_finance.FinancialProjection) ... ok
+test_unsupported_acknowledgements (test_finance.FinancialProjection) ... ok
+test_conflicting_mapping_with_same_tracking (test_replay.Replay) ... ok
+test_correction_cannot_add_charge_after_invoice (test_replay.Replay) ... ok
+test_frozen_amounts (test_replay.Replay) ... ok
+test_future_credit_cannot_change_month_end (test_replay.Replay) ... ok
+test_late_data_conflict (test_replay.Replay) ... ok
+test_missing_tracking_and_ambiguous_reassignment (test_replay.Replay) ... ok
+test_new_package_evidence_dates (test_replay.Replay) ... ok
+test_no_formula_or_html_execution (test_replay.Replay) ... ok
+test_no_reference_dependency (test_replay.Replay) ... ok
+test_old_tracking_number_and_quantity (test_replay.Replay) ... ok
+test_revision_and_recovery (test_replay.Replay) ... ok
+test_statement_cutoff_and_control (test_replay.Replay) ... ok
+test_two_items_in_one_box (test_replay.Replay) ... ok
+test_unpriced_area_blocks_confirmation_on_same_box (test_replay.Replay) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 14.742s
+
+OK

@@ -1,0 +1,4 @@
+2026-12-28T09:27:57.7389762+08:00 2026-12-28T09:27:58.3687544+08:00 0 boot python -X utf8 -B -m unittest qa.ops_boot -v
+2026-12-28T09:27:58.3728857+08:00 2026-12-28T09:28:30.0567321+08:00 1 lifecycle work/phase3/venv/Scripts/python.exe -B qa/ops_lifecycle.py
+2026-12-28T09:28:30.0667289+08:00 2026-12-28T09:28:51.0121289+08:00 1 uiStart python -B local_web.py start --instance qaopsui --port 8894 --pg-port 48494
+2026-12-28T09:29:11.7892743+08:00 2026-12-28T09:29:16.6286616+08:00 0 cleanUi python -B local_web.py stop --instance qaopsui --port 8894 --pg-port 48494

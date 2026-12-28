@@ -1,0 +1,139 @@
+test_different_launch_does_not_stop_database (qa.ops_boot.Bootstrap) ... FAIL
+test_invalid_first_pg_port_rejected_before_bootstrap (qa.ops_boot.Bootstrap) ... FAIL
+test_matched_shutdown (qa.ops_boot.Bootstrap) ... ok
+test_missing_existing_account_is_not_silently_reissued (qa.ops_boot.Bootstrap) ... FAIL
+test_missing_runtime_rejected_before_first_boot (qa.ops_boot.Bootstrap) ... test_offline_install_requires_both_pg_utilities (qa.ops_boot.Bootstrap) ... test_unconfirmed_http_does_not_stop_database (qa.ops_boot.Bootstrap) ... FAIL
+test_wrong_http_port_does_not_signal (qa.ops_boot.Bootstrap) ... FAIL
+test_wrong_pg_port_does_not_signal (qa.ops_boot.Bootstrap) ... FAIL
+
+======================================================================
+FAIL: test_different_launch_does_not_stop_database (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 140, in test_different_launch_does_not_stop_database
+    self.safe_refusal()
+  File "[HAISHU]\qa\ops_boot.py", line 123, in safe_refusal
+    self.assertEqual((ok,self.marker.exists(),self.stops()),(False,False,0),
+AssertionError: Tuples differ: (True, False, 1) != (False, False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, False, 1)
++ (False, False, 0) : Expected failure before HTTP signal or PostgreSQL shutdown
+
+======================================================================
+FAIL: test_invalid_first_pg_port_rejected_before_bootstrap (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 145, in test_invalid_first_pg_port_rejected_before_bootstrap
+    self.assertEqual((ok,(self.home/'local.json').exists(),self.run.call_count),(False,False,0))
+AssertionError: Tuples differ: (True, True, 3) != (False, False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, True, 3)
++ (False, False, 0)
+
+======================================================================
+FAIL: test_missing_existing_account_is_not_silently_reissued (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 192, in test_missing_existing_account_is_not_silently_reissued
+    ns['init']()
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_missing_runtime_rejected_before_first_boot (qa.ops_boot.Bootstrap) (missing='initdb.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 154, in test_missing_runtime_rejected_before_first_boot
+    ns['install']()
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_missing_runtime_rejected_before_first_boot (qa.ops_boot.Bootstrap) (missing='pg_ctl.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 154, in test_missing_runtime_rejected_before_first_boot
+    ns['install']()
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_offline_install_requires_both_pg_utilities (qa.ops_boot.Bootstrap) (missing='initdb.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 169, in test_offline_install_requires_both_pg_utilities
+    ns['install'](src)
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_offline_install_requires_both_pg_utilities (qa.ops_boot.Bootstrap) (missing='pg_ctl.exe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 169, in test_offline_install_requires_both_pg_utilities
+    ns['install'](src)
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_unconfirmed_http_does_not_stop_database (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 136, in test_unconfirmed_http_does_not_stop_database
+    self.safe_refusal()
+  File "[HAISHU]\qa\ops_boot.py", line 123, in safe_refusal
+    self.assertEqual((ok,self.marker.exists(),self.stops()),(False,False,0),
+AssertionError: Tuples differ: (True, False, 1) != (False, False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, False, 1)
++ (False, False, 0) : Expected failure before HTTP signal or PostgreSQL shutdown
+
+======================================================================
+FAIL: test_wrong_http_port_does_not_signal (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 128, in test_wrong_http_port_does_not_signal
+    self.safe_refusal(port=HTTP+5)
+  File "[HAISHU]\qa\ops_boot.py", line 123, in safe_refusal
+    self.assertEqual((ok,self.marker.exists(),self.stops()),(False,False,0),
+AssertionError: Tuples differ: (True, True, 1) != (False, False, 0)
+
+First differing element 0:
+True
+False
+
+- (True, True, 1)
++ (False, False, 0) : Expected failure before HTTP signal or PostgreSQL shutdown
+
+======================================================================
+FAIL: test_wrong_pg_port_does_not_signal (qa.ops_boot.Bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[HAISHU]\qa\ops_boot.py", line 132, in test_wrong_pg_port_does_not_signal
+    self.safe_refusal(pg=PG+5)
+  File "[HAISHU]\qa\ops_boot.py", line 123, in safe_refusal
+    self.assertEqual((ok,self.marker.exists(),self.stops()),(False,False,0),
+AssertionError: Tuples differ: (False, True, 0) != (False, False, 0)
+
+First differing element 1:
+True
+False
+
+- (False, True, 0)
+?         ^^^
+
++ (False, False, 0)
+?         ^^^^
+ : Expected failure before HTTP signal or PostgreSQL shutdown
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.425s
+
+FAILED (failures=10)
