@@ -1,0 +1,36 @@
+2026-12-28T08:54:09.6764745+08:00 2026-12-28T08:54:24.3943623+08:00 0 startDense python -B local_web.py start --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T08:54:24.3984215+08:00 2026-12-28T08:55:08.8622585+08:00 0 dense work/phase3/venv/Scripts/python.exe -B qa/quality_density.py qadense01 8897 [HAISHU]\work\quality-f6c5a52/round2-log/dense.jsonl
+2026-12-28T08:55:08.8637538+08:00 2026-12-28T08:55:13.9568350+08:00 0 material work/phase3/venv/Scripts/python.exe -B qa/quality_evidence.py qadense01
+2026-12-28T08:55:13.9593180+08:00 2026-12-28T08:55:36.0111630+08:00 0 pages work/phase3/venv/Scripts/python.exe -B qa/quality_pages.py 8897 [HAISHU]\work\quality-f6c5a52/round2-log/pages.jsonl
+2026-12-28T08:55:36.0127447+08:00 2026-12-28T08:55:40.7913180+08:00 0 stopDense python -B local_web.py stop --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T08:55:43.7544671+08:00 2026-12-28T08:55:52.7733206+08:00 0 startBurst python -B local_web.py start --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T08:55:52.7819345+08:00 2026-12-28T08:56:18.9493262+08:00 0 burst work/phase3/venv/Scripts/python.exe -B qa/quality_burst.py 8897 [HAISHU]\work\quality-f6c5a52/round2-log/burst.jsonl
+2026-12-28T08:56:18.9510062+08:00 2026-12-28T08:56:23.7563333+08:00 0 stopBurst python -B local_web.py stop --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T08:56:23.7608170+08:00 2026-12-28T08:56:37.6411918+08:00 0 uiStart python -B local_web.py start --instance qasizeui02 --port 8892 --pg-port 48492
+2026-12-28T08:56:37.6427844+08:00 2026-12-28T08:56:48.3886148+08:00 0 pagesEdge node qa/scale_edge.cjs qasizeui02 8892 [HAISHU]/work/scale-2871/volume/10000/csv 2026-12-18 [HAISHU]\work\quality-f6c5a52/round2-log/edge-pages --fresh
+2026-12-28T08:56:48.3901059+08:00 2026-12-28T08:56:53.1687712+08:00 0 uiStop python -B local_web.py stop --instance qasizeui02 --port 8892 --pg-port 48492
+2026-12-28T08:56:53.1713518+08:00 2026-12-28T08:56:54.1217877+08:00 0 money work/phase3/venv/Scripts/python.exe -B qa/quality_density.py money [HAISHU]\work\quality-f6c5a52/round2-log
+2026-12-28T08:56:54.1230636+08:00 2026-12-28T08:57:08.0849642+08:00 0 startScope python -B local_web.py start --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T08:57:08.0864632+08:00 2026-12-28T08:57:22.0264049+08:00 0 scope work/phase3/venv/Scripts/python.exe -B qa/quality_scope.py qascope01 8896 [HAISHU]\work\quality-f6c5a52/round2-log/scope.jsonl
+2026-12-28T08:57:22.0282859+08:00 2026-12-28T08:57:26.8077272+08:00 0 http work/phase3/venv/Scripts/python.exe -B qa/quality_http.py qascope01 8896
+2026-12-28T08:57:26.8095472+08:00 2026-12-28T08:57:31.6193151+08:00 0 stopScope python -B local_web.py stop --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T08:57:31.6243741+08:00 2026-12-28T08:57:45.9798403+08:00 0 tests work/phase3/venv/Scripts/python.exe -B -m unittest discover -s tests -q
+2026-12-28T08:57:45.9819429+08:00 2026-12-28T08:57:57.2330598+08:00 0 extra work/phase3/venv/Scripts/python.exe -B -m unittest qa.test_staging qa.test_quality_money qa.test_quality_large qa.test_large_engine qa.test_width -q
+2026-12-28T08:57:57.3883778+08:00 2026-12-28T08:58:09.9539690+08:00 0 init python -B local_web.py init --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T08:58:09.9552921+08:00 2026-12-28T08:58:32.4165512+08:00 0 restore work/phase3/venv/Scripts/python.exe -B -m haishu.web.backup restore [HAISHU]\work\quality-f6c5a52\round2\runs\backups\qasize01-ce04ed535916-5cf574da22814c9af6dcd174ffd536fb482176a3f9e200295cf512b76737409a.hsb qasizequality
+2026-12-28T08:58:32.4178808+08:00 2026-12-28T08:58:36.5603973+08:00 0 start python -B local_web.py start --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T08:58:36.5618930+08:00 2026-12-28T09:00:18.6658113+08:00 0 soak work/phase3/venv/Scripts/python.exe -B qa/scale_soak.py qasizequality 8895 [HAISHU]\work\quality-f6c5a52/round2-log/soak.jsonl
+2026-12-28T09:00:18.6671528+08:00 2026-12-28T09:00:21.8133544+08:00 0 restoredEvidence work/phase3/venv/Scripts/python.exe -B qa/quality_evidence.py qasizequality
+2026-12-28T09:00:21.8145868+08:00 2026-12-28T09:00:26.8969825+08:00 0 stop python -B local_web.py stop --instance qasizequality --port 8895 --pg-port 48495
+2026-12-28T09:00:28.0077712+08:00 2026-12-28T09:00:31.0610796+08:00 0 dbJoint python -B local_web.py db --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T09:00:31.0795190+08:00 2026-12-28T09:00:32.1897356+08:00 0 joint work/phase3/venv/Scripts/python.exe -B qa/quality_joint.py
+2026-12-28T09:00:32.1911557+08:00 2026-12-28T09:00:32.5909517+08:00 0 stopJoint python -B local_web.py stop-db --instance qascope01 --port 8896 --pg-port 48496
+2026-12-28T09:00:32.5951801+08:00 2026-12-28T09:00:41.7105248+08:00 0 screenStart python -B local_web.py start --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T09:00:41.7118930+08:00 2026-12-28T09:00:45.8014845+08:00 0 screen node qa/quality_screen.cjs [HAISHU]\work\quality-f6c5a52/round2-log
+2026-12-28T09:00:45.8029209+08:00 2026-12-28T09:00:50.7917165+08:00 0 screenStop python -B local_web.py stop --instance qadense01 --port 8897 --pg-port 48497
+2026-12-28T09:00:50.7933260+08:00 2026-12-28T09:01:04.6266376+08:00 0 start python -B local_web.py start --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T09:01:04.6295918+08:00 2026-12-28T09:01:14.3439825+08:00 0 edge node qa/edge.cjs
+2026-12-28T09:01:14.3454331+08:00 2026-12-28T09:01:19.0206001+08:00 0 stop python -B local_web.py stop --instance qaedge --port 8733 --pg-port 55439
+2026-12-28T09:01:19.0225829+08:00 2026-12-28T09:01:32.9674491+08:00 0 ledgerstart python -B local_web.py start --instance qaledgerfinal --port 8881 --pg-port 55581
+2026-12-28T09:01:32.9691367+08:00 2026-12-28T09:01:48.6793778+08:00 0 ledger python -B qa/audit_ledger.py qaledgerfinal 8881
+2026-12-28T09:01:48.6812916+08:00 2026-12-28T09:01:53.6567585+08:00 0 ledgerstop python -B local_web.py stop --instance qaledgerfinal --port 8881 --pg-port 55581
