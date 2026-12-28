@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="刘霏的海枢个人项目。跟着一笔模拟运费，从发现重复收费到核对抵扣余额，再看数据库恢复验证。">
+<meta name="description" content="包裹 P02 运费核查单。对照物流账单、仓库记录和两张结算单，查看重复收费及抵扣进度。">
 <title>海枢 · 运费核查回放 | 刘霏的作品集</title>
 <link rel="icon" href="data:,">
 <style>
@@ -13,18 +13,18 @@ body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.65 "Segoe UI","Pin
 a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
 h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ea941c;outline-offset:3px}
 .wrap{width:min(1120px,92%);margin:auto}
-header{background:radial-gradient(ellipse 55% 110% at 85% 95%,#165b69 10%,transparent 100%),var(--navy);color:white;overflow:hidden}
+header{background:var(--navy);color:white;overflow:hidden}
 nav,.logo,.row,.actions,.status,footer{display:flex;align-items:center}
 nav,footer,.row,.actions{justify-content:space-between}
 nav{height:74px;border-bottom:1px solid #ffffff26}
 .logo{gap:10px}.logo b{font-size:22px;letter-spacing:.06em}.logo span{font-weight:500;font-size:15px;color:#bed4e1;letter-spacing:.04em;border-left:1px solid #66818c;padding-left:14px;margin-left:4px;line-height:1.1}
 nav a{font-size:14px;color:#dce8ed;margin-left:24px}
-.hero{padding:39px 0 100px;position:relative;isolation:isolate}
+.hero{padding:24px 0 86px;position:relative;isolation:isolate}
 .eyebrow{font-weight:600;font-size:14px;color:var(--mint);letter-spacing:.08em}
 h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:.015em;line-height:1.3;margin:13px 0 14px;text-wrap:balance}
-.lead{font-size:17px;color:#daebf2;line-height:1.85}.lead strong{color:#ffca72;white-space:nowrap}.ship{position:absolute;width:45%;right:-3%;bottom:45px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);overflow:visible}
+.lead{font-size:17px;color:#daebf2;line-height:1.85}.lead strong{color:#ffca72;white-space:nowrap}.ship{position:absolute;width:40%;right:0;bottom:45px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 90%,transparent);overflow:visible}
 main.wrap{margin-top:-64px;position:relative}
-.panel{background:white;border-radius:20px;box-shadow:0 12px 36px #183f5311,0 2px 5px #183f5309;display:grid;grid-template-columns:46% 54%}
+.panel{background:white;border-radius:10px;border:1px solid var(--line);display:grid;grid-template-columns:46% 54%}
 .bill,.ledger{padding:30px 34px 28px;min-width:0}.bill{border-right:1px solid var(--line)}
 h2{font-size:21px;line-height:1.5;letter-spacing:.015em}
 .kicker{color:#617584;font-size:13px;letter-spacing:.04em}.code{font-family:Consolas,monospace;letter-spacing:.02em}
@@ -49,7 +49,7 @@ tr.warn td{background:#fff4de;color:var(--gold);border-color:#f2e3c2}tr.warn td:
 .actions a{font-size:14px;color:var(--teal);font-weight:600;padding:8px 0}
 #evidence{padding:35px 0 5px}
 #evidence .row{margin:0 0 15px}.links{display:flex;gap:10px;align-items:center;color:var(--teal);font-weight:600;font-size:14px}
-.records{border:1px solid #dbe5e7;border-radius:16px;background:#fff;overflow:hidden}
+.records{border:1px solid #dbe5e7;border-radius:9px;background:#fff;overflow:hidden}
 details+details{border-top:1px solid var(--line)}
 summary{display:flex;align-items:center;gap:20px;cursor:pointer;padding:18px 25px;list-style:none;font-size:16px;font-weight:600}summary::-webkit-details-marker{display:none}
 summary:hover{background:#f8fbfb}summary:focus-visible{outline-offset:-4px}
@@ -61,6 +61,7 @@ footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{w
 @media(max-width:890px){.wrap{width:min(92%,680px)}.panel{grid-template-columns:1fr}.bill{border:0;border-top:1px solid var(--line)}.ledger{grid-row:1}.lead{max-width:69%}.lead br{display:none}.ship{width:45%;right:-10%;bottom:44px}.hero{padding:26px 0 88px}.steps button{font-size:15px}.bill,.ledger{padding:24px 28px}td,th{padding:8px 10px}.calc b{font-size:18px}.metrics div+div{padding-left:21%}.metrics{padding-top:16px}#detail{min-height:74px}nav{height:64px}nav a{margin-left:15px}}
 @media(max-width:620px){.wrap{width:92%}nav{height:58px}.logo{gap:6px}.logo svg{width:30px}.logo b{font-size:19px}.logo span{display:none}nav a{font-size:13px;margin-left:10px}.hero{padding:24px 0 58px}.ship{display:none}.eyebrow{font-size:13px}h1{font-size:clamp(21px,6.2vw,31px);margin:9px 0 10px;letter-spacing:0}.lead br{display:block}.lead{max-width:100%;font-size:clamp(13px,4vw,16px);line-height:1.8}.panel{border-radius:16px}main.wrap{margin-top:-32px}.ledger,.bill{padding:20px 18px}h2{font-size:18px}.metrics div{font-size:13px}.metrics b{font-size:30px}.metrics{padding:13px 0}.metrics div+div{padding-left:18%}.steps{margin:17px 0 13px;gap:1px;padding:3px}.steps button{font-size:13px;padding:12px 0}.actions{margin-top:10px}.actions button{padding:11px 15px}.actions a{font-size:13px}#detail{min-height:77px}table{font-size:14px;margin-top:9px}td,th{padding:8px 4px}td:first-child{font-size:13px}.calc{font-size:13px}.calc b{font-size:16px;margin-left:2px}#evidence{padding-top:24px}summary{padding:15px 16px;font-size:14px;gap:12px}summary span{font-size:13px}details p{padding:0 16px 16px;font-size:14px}.kicker{font-size:12px}footer{align-items:start;font-size:12px;flex-direction:column;gap:8px}}
 @media(max-width:370px){.bill,.ledger{padding:16px 12px}.steps button{font-size:12px}table{font-size:13px}td,th{padding:8px 2px}.calc{font-size:12px}.calc b{font-size:14px}.actions button{padding:10px 12px}.metrics div+div{padding-left:13%}em{margin-left:3px;padding:1px 3px}#detail{min-height:101px}}
+details p a{display:inline-block;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -71,9 +72,9 @@ footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{w
 <div><a href="https://github.com/rubishma">刘霏的作品集 ↗</a><a href="https://github.com/rubishma/haishu">项目源码 ↗</a></div>
 </nav>
 <div class="hero">
-<div class="eyebrow">跨境电商 · 模拟账单交互回放</div>
-<h1>同一个包裹，运费收了两次？</h1>
-<p class="lead">海枢按包裹核对运费，查出一笔重复收费。<br>多收 6 美元，已抵 4 美元，<strong>待抵 2 美元。</strong></p>
+<div class="eyebrow">模拟订单 H1001　/　账单 INV11</div>
+<h1>包裹 P02 的运费核查单</h1>
+<p class="lead">仓库发了两个包裹，账单上有三笔基础运费。<br>核对出库记录后，服务商确认<strong>多收了 6 美元。</strong></p>
 <svg class="ship" viewBox="0 0 520 240" aria-hidden="true">
 <defs>
 <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fad695"/><stop offset="1" stop-color="#e88844"/></linearGradient>
@@ -102,7 +103,7 @@ footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{w
 <main class="wrap">
 <div class="panel">
 <section class="bill" id="bill">
-<div class="row"><h2>核对原始账单</h2><span class="kicker code">INV11 / USD</span></div>
+<div class="row"><h2>账单明细</h2><span class="kicker code">INV11 / USD</span></div>
 <table aria-label="运费账单 INV11，金额单位美元">
 <thead><tr><th>行号</th><th>包裹</th><th>收费项目</th><th>金额</th></tr></thead>
 <tbody>
@@ -113,10 +114,10 @@ footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{w
 </tbody>
 </table>
 <div class="calc"><span>账单<b>$20</b></span>−<span>应付<b>$14</b></span>＝<strong>多收<b>$6</b></strong></div>
-<p class="note">按出库日价卡，基础费每包收一次。P02 的偏远附加费正常，第 4 行的基础费重复。</p>
+<p class="note">P02 没有补发，基础费只收一次。第 4 行与第 2 行重复。第 3 行有偏远地区证明，按合同计费。</p>
 </section>
 <section class="ledger" id="replay" aria-label="财务交互回放">
-<div class="row"><h2>跟踪抵扣进度</h2><span class="status" id="status">部分抵扣</span></div>
+<div class="row"><h2>抵扣记录</h2><span class="status" id="status">部分抵扣</span></div>
 <div class="metrics"><div>确认多收<b>$6</b></div><div>已抵扣<b id="used">$4</b></div><div>待抵扣<b id="due">$2</b></div></div>
 <div class="track" aria-hidden="true"><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i></i><i></i></div>
 <div class="steps" role="group" aria-label="选择回放步骤">
@@ -125,30 +126,30 @@ footer{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px}footer a{w
 <button aria-pressed="false">再抵 $2</button>
 <button aria-pressed="true">撤销 $2</button>
 </div>
-<div id="detail" aria-live="polite" aria-atomic="true"><h3 id="title">撤销第二笔，仍需跟进 2 美元</h3>
-<p class="note" id="explain">财务修正结算单，撤销第二笔抵扣。第一笔仍有效，工单从“已结清”变回“部分抵扣”。</p></div>
-<div class="actions"><button id="next">从头回放 ↺</button><a href="#evidence">查看核查记录 ↓</a></div>
+<div id="detail" aria-live="polite" aria-atomic="true"><h3 id="title">撤销第二笔抵扣</h3>
+<p class="note" id="explain">结算单 SET2 有更正，财务撤销了这笔 2 美元的抵扣。第一笔 4 美元仍有效，余款留在工单里继续跟进。</p></div>
+<div class="actions"><button id="next">从头回放 ↺</button><a href="#evidence">查看凭证 ↓</a></div>
 </section>
 </div>
 <section id="evidence">
-<div class="row"><h2>本机验证记录</h2><span class="kicker">合成单据 · 2026-12-28</span></div>
+<div class="row"><h2>凭证与测试记录</h2><span class="kicker">本机测试 · 2026-12-28</span></div>
 <div class="records">
-<details><summary><span>账单核算</span>为何两次核对都剩 2 美元？</summary>
-<p>截至 12 月 7 日的命令行试算只计入第一笔 4 美元，第二笔还没生效。上面的网页回放则还原了另一次实测，先抵完 6 美元，再因结算单修正撤销第二笔。两次结果相同，过程不同。</p></details>
-<details><summary><span>操作追踪</span>撤销后能查到操作原因吗？</summary>
-<p>在 Edge 桌面端，操作员认领并提交工单，主管批准回执，财务先后核销两笔，再撤销第二笔。切换到 390 像素宽的手机视图，用结算单号 SET2 检索审计日志，能查到“模拟结算单修正，撤销 SET2。”</p></details>
-<details><summary><span>备份恢复</span>恢复后工单和余额还在吗？</summary>
-<p>在同一台电脑上重启服务，再把备份还原到新的 PostgreSQL 空库。逐一比对 13 张表和 8 份原始文件的摘要，未发现差异。工单仍为第 7 版，最后一条操作仍是撤销。按美分核算，确认 600，已抵 400，待抵 200。</p></details>
+<details><summary><span>账单核算</span>12 月 7 日的抵扣明细</summary>
+<p>12 月 7 日只有 SET4 入账，还差 2 美元。上方工单也显示待抵 2 美元，但这次是因为 SET2 入账后又被撤销。 <a href="https://github.com/rubishma/haishu/blob/main/evidence/balances.csv">查看当日余额表 ↗</a></p></details>
+<details><summary><span>操作记录</span>结算单 SET2 的撤销原因</summary>
+<p>在手机视图中用 SET2 查审计日志，撤销原因写的是“模拟结算单修正，撤销 SET2。”工单版本更新到第 7 版，状态回到部分抵扣。 <a href="https://github.com/rubishma/haishu/blob/main/evidence/narrow.png">查看工单截图 ↗</a></p></details>
+<details><summary><span>备份恢复</span>还原后的工单与原件核对</summary>
+<p>在同一台电脑上重启服务，将备份还原到 PostgreSQL 空库。13 张表和 8 份原件的校验值与备份前一致。工单最后一条记录仍是撤销 SET2，待抵 2 美元。 <a href="https://github.com/rubishma/haishu/blob/main/evidence/restore.json">查看对比结果 ↗</a></p></details>
 </div>
 </section>
-<footer><span>刘霏 · AI 辅助个人项目。本页为静态交互回放，未接入真实店铺或支付服务。</span><a href="https://github.com/rubishma/haishu">在 GitHub 查看海枢 ↗</a></footer>
+<footer><span>刘霏的个人项目，开发中使用了 AI 辅助。本页只回放模拟账单。</span><a href="https://github.com/rubishma/haishu">在 GitHub 查看海枢 ↗</a></footer>
 </main>
 <script>
 const byId = id => document.getElementById(id);
 const moments = [
-  [0, '待抵扣', '主管核实回执，确认多收 6 美元', '运营核对包裹 P02 的两笔基础费，提交重复收费记录。主管根据回执 ACK6 批准 6 美元，此时还没有实际抵扣。', '抵扣 4 美元 →'],
-  [4, '部分抵扣', '第一笔抵扣后，还剩 2 美元', '财务核对第一张结算单 SET4，抵扣 4 美元。剩下 2 美元还没有结清，工单继续保留。', '再抵 2 美元 →'],
-  [6, '已结清', '两笔合计抵扣 6 美元', '财务根据第二张结算单 SET2 再抵扣 2 美元，余额变为零。后来结算单发生修正，需要撤销这一笔。', '撤销第二笔 →'],
+  [0, '待抵扣', '服务商确认重复收费', '仓库确认 P02 没有补发。服务商在回执 ACK6 中认可了 6 美元的差额，财务还没收到抵扣凭证。', '抵扣 4 美元 →'],
+  [4, '部分抵扣', '第一张结算单 SET4 入账', '财务核对后抵扣 4 美元。余下 2 美元要等下一张结算单。', '再抵 2 美元 →'],
+  [6, '已结清', '第二张结算单 SET2 入账', 'SET2 抵扣了余下的 2 美元。两笔合计 6 美元，与服务商确认的差额相符，工单结清。', '撤销第二笔 →'],
   [4, '部分抵扣', byId('title').textContent, byId('explain').textContent, byId('next').textContent]
 ];
 let stage = 3;
