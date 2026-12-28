@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from haishu.web import backup, db
 
-PORTS={'qasizelegacy':8893,'qasizequality':8898,'qasizeback':8899}
+PORTS={'qasizelegacy':8893,'qasize09':8898,'qasizeback':8899}
 
 
 def log(event,**values):
@@ -19,7 +19,7 @@ def restore(name,path):
     check(name!='qasizelegacy','source cannot be modified')
     home=backup.home(name)
     check(not (home/'http.json').exists(),'fresh only')
-    bad=path.with_name('truncated-'+path.name)
+    bad=path.with_name('truncated-'+name+'-'+path.name)
     with bad.open('xb') as stream:
         stream.write(path.read_bytes()[:-12])
     for artifact,expected in [(bad,'checksum'),(path,None),(path,'not empty')]:
@@ -27,7 +27,7 @@ def restore(name,path):
             result=backup.restore(artifact,name)
             check(not expected and result['ok'],'unexpected restore')
             log('restored',schema=backup.verify(path)['version'],elapsed_ms=result['elapsed_ms'],
-                counts=result['counts'],balances=result['balances'],last=result['last_event']['id'])
+                counts=result['counts'],balances=result['balances'],last=result['last_event'][0]['id'])
         except ValueError as exc:
             check(expected and expected in str(exc),str(exc))
             with db.connect(True,home) as c:
@@ -99,8 +99,8 @@ def live(name,path,mode):
 
 if __name__=='__main__':
     op,target,filename=sys.argv[1:]
-    check((op,target) in {('restore','qasizequality'),('restore','qasizeback'),
-          ('upgrade','qasizequality'),('back','qasizeback'),('original','qasizelegacy')},'isolated only')
+    check((op,target) in {('restore','qasize09'),('restore','qasizeback'),
+          ('upgrade','qasize09'),('back','qasizeback'),('original','qasizelegacy')},'isolated only')
     path=Path(filename)
     check(backup.verify(path)['version']==6,'trusted synthetic v6 only')
     if op=='restore':
