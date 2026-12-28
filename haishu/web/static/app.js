@@ -61,13 +61,13 @@ function arr(x) {if(Array.isArray(x))return x;try{const y=JSON.parse(x);if(Array
 function select(name,options,attrs={}) {
   return h('select',{name,...attrs},options.map(([value,title])=>h('option',{value},title)));
 }
-function formTable(headers,items,format) {
+function formTable(headers,items,format,pageSize=30) {
   if(!items.length)return empty('暂无记录');
   const body=h('tbody'), page=h('div','pager');
   const show=(start=0)=>{
-    body.replaceChildren(...items.slice(start,start+30).map((item,i)=>h('tr','',format(item,start+i).map((cell,j)=>h('td',{'data-label':headers[j]},cell??'—')))));
+    body.replaceChildren(...items.slice(start,start+pageSize).map((item,i)=>h('tr','',format(item,start+i).map((cell,j)=>h('td',{'data-label':headers[j]},cell??'—')))));
     page.replaceChildren();
-    if(items.length>30)page.append(btn('上一页',()=>show(start-30),'mini',{disabled:start===0}),text(start+1)+'–'+Math.min(items.length,start+30)+' / '+items.length,btn('下一页',()=>show(start+30),'mini',{disabled:start+30>=items.length}));
+    if(items.length>pageSize)page.append(btn('上一页',()=>show(start-pageSize),'mini',{disabled:start===0}),text(start+1)+'–'+Math.min(items.length,start+pageSize)+' / '+items.length,btn('下一页',()=>show(start+pageSize),'mini',{disabled:start+pageSize>=items.length}));
   };
   show();
   return h('div','grid-wrap',h('div','scroller',h('table','',h('thead','',h('tr','',headers.map(n=>h('th','',n)))),body)),page);
@@ -120,6 +120,8 @@ async function mutate(task){
   finally{app.busy=false;root.inert=false;root.removeAttribute('aria-busy');}
 }
 function loginPage(){
+  app.list=null;
+  history.replaceState(null,'');
   Object.assign(app,{user:null,csrf:'',desk:null,screen:'工单台',id:null});app.epoch++;app.cache.clear();
   const name=h('input',{name:'name',required:true,autocomplete:'username',placeholder:'输入本地账号'});
   const pwd=h('input',{name:'password',required:true,type:'password',autocomplete:'current-password',placeholder:'输入密码'});
@@ -155,10 +157,14 @@ async function go(screen,id=null,ready=null) {
   const epoch=++app.epoch;
   Object.assign(app,{screen,id});
   const url=id==null?'#desk':'#'+(screen==='工单台'?'ticket':'batch')+'/'+esc(id);
-  history.replaceState(null,'',url);
+  if(screen==='工单台' && id!=null)app.list.selected=id;
+  saveList(url);
   const content=shell();
   try {
-    const desk=screen==='工单台'&&id!=null?null:await api('/api/desk');
+    let desk=null;
+    if(screen==='工单台'&&id==null)desk=await api(listUrl());
+    else if(screen==='批次记录'&&id!=null)desk=await api('/api/desk');
+    else if(screen==='批次记录'||screen==='审计日志')desk=await api('/api/desk?summary=true');
     if(epoch!==app.epoch)return;
     app.desk=desk;
     let page;
@@ -192,15 +198,92 @@ function filters(list,keys,choices,show){
   update();query.oninput=update;status.onchange=mine.onchange=update;
   return h('div','',h('div','filters',query,status,keys.includes('owner')&&h('label','check',mine,'只看我认领的')),body);
 }
+// The breadcrumb stores server cursors, never an inferred row offset.
+const ticketLimit=50;
+function newList(){
+  return {q:'',status:'',mine:false,cursors:[],selected:null};
+}
+function saveList(url){
+  const {tenant,shop,name}=app.user;
+  history.replaceState({tenant,shop,name,list:app.list},'',url||location.href);
+}
+function listUrl(){
+  const {q,status,mine,cursors}=app.list;
+  const params=new URLSearchParams({limit:ticketLimit});
+  if(q.trim())params.set('q',q.trim());
+  if(status)params.set('status',status);
+  if(mine)params.set('mine','true');
+  if(cursors.length)params.set('before',cursors[cursors.length-1]);
+  return '/api/desk/page?'+params;
+}
 function inbox(){
-  const data=app.desk.tickets;
-  const count=(...s)=>data.filter(t=>s.includes(t.status)).length;
-  return h('div','',heading('异常工单','按账单行追溯差异，记录每一次处理。',isWriter()&&btn('导入单据',()=>go('导入单据'),'primary')),
-    stats([['等待认领',count('open'),'需要跟单'],['待审核',count('submitted'),'主管复核'],['等待抵扣',count('approved','partial'),'含部分抵扣'],['已结清',count('closed'),'不含已排除']]),
-    card('全部工单',!data.length?empty('暂无工单。请由跟单员或主管导入并发布账单。'):
-      filters(data,['invoice','orders','parcel','owner','id','fee','lines','reason','code'],Object.keys(states).slice(0,8),rows=>formTable(
-       ['账单与包裹','费项','核查原因','差额上限','待抵扣','经办人','状态','操作'],rows,
-       t=>[h('div','dual',h('b','',t.invoice),h('small','',t.parcel)),label(t.fee),label(t.code),fmt(t.cap_cents),fmt(t.outstanding_cents),val(t.owner,'未认领'),tag(t.status),ticketLink(t.id)]))));
+  const epoch=app.epoch, state=app.list;
+  const query=h('input',{type:'search','aria-label':'搜索',maxlength:128,
+    placeholder:'搜索订单、账单行、包裹或经办人'});
+  const status=select('status',[['','全部状态'],...Object.keys(states).slice(0,8).map(k=>[k,states[k]])],
+    {'aria-label':'按状态筛选'});
+  const mine=h('input',{type:'checkbox'});
+  const metrics=h('div',''), body=h('div',{id:'ticket-results'});
+  const reset=btn('重置筛选',()=>{query.value='';status.value='';mine.checked=false;filter();},'mini');
+  query.value=state.q;status.value=state.status;mine.checked=state.mine;
+  let version=0, debounce;
+  function show(data){
+    const count=(...keys)=>keys.reduce((sum,k)=>sum+(data.stats[k]||0),0);
+    metrics.replaceChildren(stats([['等待认领',count('open'),'需要跟单'],['待审核',count('submitted'),'主管复核'],
+      ['等待抵扣',count('approved','partial'),'含部分抵扣'],['已结清',count('closed'),'不含已排除']]));
+    const previous=state.cursors.length;
+    const pager=h('div','pager ticket-pager',
+      h('span',{'aria-live':'polite'},'第 '+(previous+1)+' 页 · 共 '+data.total+' 条'),
+      btn('上一页',()=>{state.cursors.pop();load();},'mini',{disabled:!previous}),
+      btn('下一页',()=>{state.cursors.push(data.next_before);load();},'mini',{disabled:!data.next_before}));
+    let table;
+    if(data.tickets.length){
+      table=formTable(['账单与包裹','费项','核查原因','差额上限','待抵扣','经办人','状态','操作'],
+        data.tickets,t=>[h('div','dual',h('b','',t.invoice),h('small','',t.parcel)),label(t.fee),
+          label(t.code),fmt(t.cap_cents),fmt(t.outstanding_cents),val(t.owner,'未认领'),tag(t.status),
+          ticketLink(t.id)],ticketLimit);
+      const selected=data.tickets.findIndex(t=>String(t.id)===String(state.selected));
+      if(selected>=0)table.querySelectorAll('tbody tr')[selected].setAttribute('aria-current','true');
+    }else{
+      table=empty(previous?'本页已无工单，请返回上一页或重置筛选。':
+        state.q||state.status||state.mine?'没有符合条件的工单。':'暂无工单。请由跟单员或主管导入并发布账单。');
+    }
+    body.replaceChildren(pager,table);
+    body.removeAttribute('aria-busy');
+  }
+  function load(delay=0){
+    clearTimeout(debounce);
+    const revision=++version;
+    const current=()=>epoch===app.epoch && version===revision;
+    body.setAttribute('aria-busy','true');
+    body.replaceChildren(meta('正在查询工单…'));
+    saveList();
+    debounce=setTimeout(async()=>{
+      if(!current())return;
+      try{
+        const data=await api(listUrl());
+        if(!current())return;
+        app.desk=data;
+        show(data);
+      }catch(e){
+        if(!current())return;
+        body.removeAttribute('aria-busy');
+        body.replaceChildren(btn('重新查询',()=>load(),'mini'));
+        failure(e);
+      }
+    },delay);
+  }
+  function filter(delay=0){
+    Object.assign(state,{q:query.value,status:status.value,mine:mine.checked,cursors:[],selected:null});
+    load(delay);
+  }
+  query.oninput=()=>filter(180);
+  query.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)filter();};
+  status.onchange=mine.onchange=()=>filter();
+  show(app.desk);
+  return h('div','',heading('异常工单','按账单行追溯差异，记录每一次处理。',
+      isWriter()&&btn('导入单据',()=>go('导入单据'),'primary')),metrics,
+      card('全部工单',h('div','filters',query,status,h('label','check',mine,'只看我认领的'),reset),body));
 }
 function opsPage(m){
   const labels={queued:'排队中',running:'处理中',retry:'等待重试',failed:'未完成',done:'已完成'};
@@ -378,7 +461,7 @@ function batchPage(b){
     if(b.revision&&!reason.value.trim())return tell('请填写修订理由。',true);
     if(!confirm('确认发布批次 #'+b.id+'？发布后请在工单台查看并处理异常。'))return;
     await api(pathBatch(b.id)+'/publish',b.revision?{note:reason.value.trim()}:{});
-    await go('工单台');tell('批次已发布。');
+    app.list=newList();await go('工单台');tell('批次已发布。');
   }),'primary');
   const linked=app.desk.tickets.filter(t=>t.batch_id===b.id);
   return h('div','',btn([icon('back'),'批次记录'],()=>go('批次记录'),'ghost'),
@@ -457,6 +540,9 @@ function ticketPage(data,b){
     h('div','actions',decide(data,b),card('跟进时间线',timeline(data.events)))));
 }
 function resumePage(){
+  const saved=history.state, user=app.user;
+  app.list=saved?.tenant===user.tenant && saved.shop===user.shop && saved.name===user.name && saved.list
+    ?saved.list:newList();
   const m=/^#(ticket|batch)\/(\d+)$/.exec(location.hash);
   return m?go(m[1]==='ticket'?'工单台':'批次记录',m[2]):go('工单台');
 }

@@ -70,7 +70,8 @@ const record=(step,data={})=>{
     await page.goto(origin);
     await page.fill('[name=name]','clerk');
     await page.fill('[name=password]',JSON.parse(fs.readFileSync(path.join(home,'accounts.json'))).clerk);
-    const [desk]=await Promise.all([response('/api/desk'),button('登录工作台').click()]);
+    const pageResponse=()=>page.waitForResponse(r=>new URL(r.url()).pathname==='/api/desk/page');
+    const [desk]=await Promise.all([pageResponse(),button('登录工作台').click()]);
     const find=async r=>{
       const data=await r.json();
       const matches=data.batches.filter(b=>b.invoice===invoice && b.account==='AC1');
@@ -82,10 +83,12 @@ const record=(step,data={})=>{
       assert.equal(new Set(jobs).size,160);
       return {id:b.id,jobs};
     };
-    let effective=desk;
     if(fresh){
       const initial=await desk.json();
-      assert.equal(initial.batches.length+initial.tickets.length,0);
+      assert.equal(initial.total+initial.tickets.length,0);
+      const [brief]=await Promise.all([response('/api/desk?summary=true'),
+        page.locator('nav').getByRole('button',{name:'批次记录',exact:true}).click()]);
+      assert.equal((await brief.json()).batches.length,0);
       const upload=async()=>{
         await page.locator('nav').getByRole('button',{name:'导入单据',exact:true}).click();
         await page.fill('input[name=as_of]',cutoff);
@@ -97,7 +100,7 @@ const record=(step,data={})=>{
       const sent=()=>writes.filter(p=>p.includes('/parts/'));
       assert(interrupted && sent().length>0);
       record('interrupted',{accepted:sent().length});
-      await Promise.all([response('/api/desk'),page.reload()]);
+      await Promise.all([pageResponse(),page.reload()]);
       const [preview]=await Promise.all([
         page.waitForResponse(r=>/^\/api\/batches\/\d+$/.test(new URL(r.url()).pathname)),upload()
       ]);
@@ -108,13 +111,56 @@ const record=(step,data={})=>{
       assert.equal(new Set(sent()).size,6);
       release='/api/batches/'+b.id+'/publish';
       page.once('dialog',dialog=>dialog.accept());
-      [effective]=await Promise.all([response('/api/desk'),button('发布批次').click()]);
+      const [published]=await Promise.all([pageResponse(),button('发布批次').click()]);
+      assert.equal((await published.json()).total,160);
       assert.equal(writes.filter(p=>p===release).length,1);
       record('resumed',{parts:sent().length,release:b.id});
       release='';
     }
-    const before=await find(effective);
-    const bid=before.id;
+    // Read all four filtered pages through the same controls as the operator.
+    // Only the final batch-detail refresh uses the legacy full desk response.
+    const query=page.locator('input[aria-label="搜索"]');
+    const paged=async act=>{
+      const [r]=await Promise.all([pageResponse(),act()]);
+      const body=await r.json();
+      await page.locator('#ticket-results:not([aria-busy]) .ticket-pager').waitFor();
+      assert.equal(await page.locator('#ticket-results tbody tr').count(),body.tickets.length);
+      return body;
+    };
+    const pages=[], jobs=[];
+    for(let i=0;i<4;i++){
+      const body=await paged(()=>i?button('下一页').click():query.fill(invoice));
+      assert.equal(body.total,160);
+      assert.equal(body.tickets.length,i===3?10:50);
+      assert(body.tickets.every(t=>t.invoice===invoice));
+      assert.equal(await button('下一页').isDisabled(),i===3);
+      pages.push(body.tickets);
+      jobs.push(...body.tickets.map(t=>t.id));
+    }
+    assert.equal(new Set(jobs).size,160);
+    assert.deepEqual(jobs,[...jobs].sort((a,b)=>b-a));
+    const bid=pages[0][0].batch_id;
+    assert(pages.flat().every(t=>t.batch_id===bid));
+    const before={id:bid,jobs:[...jobs].reverse()};
+    await page.setViewportSize({width:390,height:844});
+    const previous=await paged(()=>button('上一页').click());
+    assert.deepEqual(previous.tickets.map(t=>t.id),pages[2].map(t=>t.id));
+    const reloaded=await paged(()=>page.reload());
+    assert.equal(await query.inputValue(),invoice);
+    assert.deepEqual(reloaded.tickets.map(t=>t.id),pages[2].map(t=>t.id));
+    await capture('desk-390');
+    await button('查看工单').click();
+    await page.locator('#content h1').filter({hasText:'工单 #'+jobs[100]}).waitFor();
+    const returned=await paged(()=>page.locator('#content').getByRole('button',{name:'工单台',exact:true}).click());
+    assert.equal(returned.tickets[0].id,jobs[100]);
+    assert.equal(await page.locator('#ticket-results tbody tr').first().getAttribute('aria-current'),'true');
+    const empty=await paged(()=>query.fill('NO-SUCH-BILL-'+invoice));
+    assert.equal(empty.total,0);
+    assert(await button('上一页').isDisabled());
+    const reset=await paged(()=>button('重置筛选').click());
+    assert(reset.total>=160 && await button('上一页').isDisabled());
+    assert.equal(await query.inputValue(),'');
+    record('pagination',{batch:bid,jobs:jobs.length,sizes:pages.map(t=>t.length),selected:jobs[100]});
     record('published',{batch:bid,jobs:before.jobs.length});
     for(const width of [1440,390]){
       await page.setViewportSize({width,height:width===390?844:920});
