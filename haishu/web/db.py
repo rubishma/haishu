@@ -47,9 +47,17 @@ def init():
         values=json.loads(keys.read_text(encoding='utf-8'))
         if not isinstance(values,dict):
             raise RuntimeError('本地账号文件格式无效，请还原本实例的原文件')
-        existing={row['name'] for row in c.execute('SELECT name FROM members').fetchall()}
+        members=c.execute('SELECT name,password_hash FROM members').fetchall()
+        existing={row['name'] for row in members}
         if any(not isinstance(values.get(n),str) or not values[n] for n in existing):
             raise RuntimeError('已有账号缺少凭据，请还原本实例的 accounts.json，未改写登录说明')
+        # A complete credential file may still belong to a different copy.
+        # Use the same verifier as login before writing any local files.
+        for row in members:
+            stored=row['password_hash']
+            candidate=password(values[row['name']],stored.split(':')[0])
+            if not secrets.compare_digest(candidate,stored):
+                raise RuntimeError('已有账号凭据不匹配，请还原本实例的 accounts.json，未改写登录说明')
         if set(USERS)-set(values):
             for name in set(USERS)-set(values):
                 values[name]=secrets.token_urlsafe(12)
