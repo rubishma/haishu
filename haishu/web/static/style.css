@@ -74,4 +74,8 @@ details{padding:12px 0}summary{cursor:pointer;font-size:13px;color:var(--accent)
 .ticket-pager:not(:empty){position:sticky;top:0;z-index:1;background:var(--paper);padding:8px 0;gap:6px}
 .ticket-pager span{margin-right:auto}
 #ticket-results tr[aria-current=true]{background:#e6f6f3;box-shadow:inset 3px 0 var(--accent)}
+@media(max-width:680px){
+  .filters:has(.check) select{flex-basis:100%;width:100%}
+  .filters .check{flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;min-height:40px}
+}
 @media(max-width:680px){.ticket-pager:not(:empty){font-size:12px}.ticket-pager button{padding:6px 9px}}
