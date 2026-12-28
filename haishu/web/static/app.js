@@ -123,6 +123,10 @@ function loginPage(){
   app.list=null;
   history.replaceState(null,'');
   Object.assign(app,{user:null,csrf:'',desk:null,screen:'工单台',id:null});app.epoch++;app.cache.clear();
+  const guide=h('code','','runs/当前实例/登录说明.txt');
+  api('/health').then(({instance})=>{
+    if(/^[a-z0-9]+$/i.test(instance))guide.textContent='runs/'+instance+'/登录说明.txt';
+  }).catch(()=>{});
   const name=h('input',{name:'name',required:true,autocomplete:'username',placeholder:'输入本地账号'});
   const pwd=h('input',{name:'password',required:true,type:'password',autocomplete:'current-password',placeholder:'输入密码'});
   const form=h('form',{onsubmit:e=>{
@@ -133,7 +137,7 @@ function loginPage(){
     });
   }},h('div','overline','海枢工作台'),h('h1','','登录'),meta('使用已分配的模拟账号进入本地工作区。'),
      field('账号',name),field('密码',pwd),h('button',{type:'submit',class:'primary wide'},'登录工作台'),
-     h('div','login-tip','演示账号与密码保存在项目目录下',h('code','','runs/phase6/登录说明.txt')));
+     h('div','login-tip','演示账号与密码保存在项目目录下',guide));
   root.replaceChildren(h('main','auth',h('div','authbox',
     h('div','pitch',tpl('brand'),h('div','',h('h2','','运费核查与结算'),h('p','','从包裹、价卡到每一笔抵扣。')),tpl('art'),h('small','','本机模拟环境　/　仅限合成单据')),
     form)));
@@ -226,7 +230,7 @@ function inbox(){
   const metrics=h('div',''), body=h('div',{id:'ticket-results'});
   const reset=btn('重置筛选',()=>{query.value='';status.value='';mine.checked=false;filter();},'mini');
   query.value=state.q;status.value=state.status;mine.checked=state.mine;
-  let version=0, debounce;
+  let version=0, debounce, readError;
   function show(data){
     const count=(...keys)=>keys.reduce((sum,k)=>sum+(data.stats[k]||0),0);
     metrics.replaceChildren(stats([['等待认领',count('open'),'需要跟单'],['待审核',count('submitted'),'主管复核'],
@@ -264,12 +268,14 @@ function inbox(){
         const data=await api(listUrl());
         if(!current())return;
         app.desk=data;
+        if(readError && readError===message.firstChild)message.replaceChildren();
         show(data);
       }catch(e){
         if(!current())return;
         body.removeAttribute('aria-busy');
         body.replaceChildren(btn('重新查询',()=>load(),'mini'));
         failure(e);
+        readError=message.firstChild;
       }
     },delay);
   }

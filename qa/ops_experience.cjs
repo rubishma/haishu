@@ -74,6 +74,7 @@ let step='launch';
     await page.goto(origin);
     await page.locator('[name=password]').waitFor();
     assert.equal(await page.inputValue('[name=password]'),'');
+    await page.getByText('runs/'+instance+'/登录说明.txt',{exact:true}).waitFor();
     await page.screenshot({path:artifact('01-login.png'),mask:[page.locator('[name=password]')]});
     const password=JSON.parse(fs.readFileSync(path.join(root,'runs',instance,'accounts.json'),'utf8')).clerk;
     await page.fill('[name=name]','clerk');
@@ -115,6 +116,7 @@ let step='launch';
     record('recovered',{status:retried.status(),filterRetained:true,
       staleError:await page.locator('#message.error').isVisible(),
       advice:await page.locator('#message').innerText()});
+    assert(!await page.locator('#message.error').isVisible(),'stale outage warning after recovery');
     await closeNotice();
     await Promise.all([response('/api/desk/page'),button('重置筛选').click()]);
     await page.locator('#ticket-results:not([aria-busy]) .ticket-pager').waitFor();
